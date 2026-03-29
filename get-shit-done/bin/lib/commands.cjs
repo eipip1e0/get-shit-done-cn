@@ -1,4 +1,8 @@
 /**
+ * Commands — 独立的工具命令集合
+ *
+ * 包含 slug 生成、时间戳、待办列表、路径验证、历史摘要、模型解析、
+ * Git 提交、摘要提取、网页搜索、进度渲染、脚手架生成、统计信息等命令。
  * Commands — Standalone utility commands
  */
 const fs = require('fs');
@@ -573,9 +577,9 @@ function cmdProgressRender(cwd, format, raw) {
 }
 
 /**
+ * 将待办事项与阶段的目标/名称/需求进行匹配。
+ * 返回基于关键词、区域和文件重叠的相关性评分。
  * Match pending todos against a phase's goal/name/requirements.
- * Returns todos with relevance scores based on keyword, area, and file overlap.
- * Used by discuss-phase to surface relevant todos before scope-setting.
  */
 function cmdTodoMatchPhase(cwd, phase, raw) {
   if (!phase) { error('phase required for todo match-phase'); }

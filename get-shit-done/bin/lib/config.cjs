@@ -1,4 +1,8 @@
 /**
+ * Config — 规划配置的增删改查操作
+ *
+ * 管理 .planning/config.json 配置文件：创建新项目配置、读写配置值、
+ * 设置模型配置档、配置键验证等。
  * Config — Planning config CRUD operations
  */
 
@@ -11,6 +15,7 @@ const {
   formatAgentToModelMapAsTable,
 } = require('./model-profiles.cjs');
 
+// 有效的配置键集合（白名单），用于验证用户输入
 const VALID_CONFIG_KEYS = new Set([
   'mode', 'granularity', 'parallelization', 'commit_docs', 'model_profile',
   'search_gitignored', 'brave_search', 'firecrawl', 'exa_search',
@@ -28,9 +33,8 @@ const VALID_CONFIG_KEYS = new Set([
 ]);
 
 /**
+ * 检查配置键路径是否有效。支持精确匹配和动态模式（如 agent_skills.<agent-type>）。
  * Check whether a config key path is valid.
- * Supports exact matches from VALID_CONFIG_KEYS plus dynamic patterns
- * like `agent_skills.<agent-type>` where the sub-key is freeform.
  */
 function isValidConfigKey(keyPath) {
   if (VALID_CONFIG_KEYS.has(keyPath)) return true;
@@ -55,12 +59,9 @@ function validateKnownConfigKeyPath(keyPath) {
 }
 
 /**
+ * 为新项目构建完整的配置对象。
+ * 按优先级合并：硬编码默认值 < 用户级默认值(~/.gsd/defaults.json) < 用户选择。
  * Build a fully-materialized config object for a new project.
- *
- * Merges (increasing priority):
- *   1. Hardcoded defaults — every key that loadConfig() resolves, plus mode/granularity
- *   2. User-level defaults from ~/.gsd/defaults.json (if present)
- *   3. userChoices — the settings the user explicitly selected during /gsd:new-project
  *
  * Uses the canonical `git` namespace for branching keys (consistent with VALID_CONFIG_KEYS
  * and the settings workflow). loadConfig() handles both flat and nested formats, so this
@@ -164,6 +165,7 @@ function buildNewProjectConfig(userChoices) {
 }
 
 /**
+ * 命令：为新项目创建完整的 .planning/config.json（幂等操作）。
  * Command: create a fully-materialized .planning/config.json for a new project.
  *
  * Accepts user-chosen settings as a JSON string (the keys the user explicitly
@@ -212,10 +214,9 @@ function cmdConfigNewProject(cwd, choicesJson, raw) {
 }
 
 /**
+ * 确保配置文件存在（不存在则创建）。
+ * 不调用 output()，可在命令链中安全使用。
  * Ensures the config file exists (creates it if needed).
- *
- * Does not call `output()`, so can be used as one step in a command without triggering `exit(0)` in
- * the happy path. But note that `error()` will still `exit(1)` out of the process.
  */
 function ensureConfigFile(cwd) {
   const planningBase = planningRoot(cwd);
@@ -261,11 +262,9 @@ function cmdConfigEnsureSection(cwd, raw) {
 }
 
 /**
- * Sets a value in the config file, allowing nested values via dot notation (e.g.,
- * "workflow.research").
- *
- * Does not call `output()`, so can be used as one step in a command without triggering `exit(0)` in
- * the happy path. But note that `error()` will still `exit(1)` out of the process.
+ * 通过点号分隔的路径设置配置值（如 "workflow.research"）。
+ * 不调用 output()，可在命令链中安全使用。
+ * Sets a value in the config file, allowing nested values via dot notation. But note that `error()` will still `exit(1)` out of the process.
  */
 function setConfigValue(cwd, keyPath, parsedValue) {
   const configPath = path.join(planningRoot(cwd), 'config.json');

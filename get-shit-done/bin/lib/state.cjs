@@ -1,4 +1,8 @@
 /**
+ * State — STATE.md 操作和进度推进引擎
+ *
+ * 管理项目状态文件：字段提取/替换、状态读写、进度推进、指标记录、
+ * 决策/阻碍管理、会话管理、信号机制、YAML frontmatter 同步。
  * State — STATE.md operations and progression engine
  */
 
@@ -8,12 +12,14 @@ const { escapeRegex, loadConfig, getMilestoneInfo, getMilestonePhaseFilter, norm
 const { extractFrontmatter, reconstructFrontmatter } = require('./frontmatter.cjs');
 
 /** Shorthand — every state command needs this path */
+// 获取 STATE.md 路径的快捷函数
 function getStatePath(cwd) {
   return planningPaths(cwd).state;
 }
 
 // Shared helper: extract a field value from STATE.md content.
 // Supports both **Field:** bold and plain Field: format.
+// 从 STATE.md 内容中提取字段值（支持 **Field:** 粗体和 Field: 普通格式）
 function stateExtractField(content, fieldName) {
   const escaped = escapeRegex(fieldName);
   const boldPattern = new RegExp(`\\*\\*${escaped}:\\*\\*\\s*(.+)`, 'i');
@@ -209,6 +215,7 @@ function cmdStateUpdate(cwd, field, value) {
 // ─── State Progression Engine ────────────────────────────────────────────────
 // stateExtractField is defined above (shared helper) — do not duplicate.
 
+// 替换 STATE.md 中的字段值
 function stateReplaceField(content, fieldName, newValue) {
   const escaped = escapeRegex(fieldName);
   // Try **Field:** bold format first, then plain Field: format
@@ -781,10 +788,10 @@ function syncStateFrontmatter(content, cwd) {
 }
 
 /**
+ * 写入 STATE.md 并同步 YAML frontmatter。
+ * 所有 STATE.md 写入都应使用此函数而非裸 writeFileSync。
+ * 使用简单锁文件防止并行代理互相覆盖更改。
  * Write STATE.md with synchronized YAML frontmatter.
- * All STATE.md writes should use this instead of raw writeFileSync.
- * Uses a simple lockfile to prevent parallel agents from overwriting
- * each other's changes (race condition with read-modify-write cycle).
  */
 function writeStateMd(statePath, content, cwd) {
   const synced = syncStateFrontmatter(content, cwd);
@@ -854,9 +861,9 @@ function cmdStateJson(cwd, raw) {
 }
 
 /**
+ * 当新阶段开始执行时更新 STATE.md。
+ * 更新正文字段（Current focus、Status、Last Activity 等）并同步 frontmatter。
  * Update STATE.md when a new phase begins execution.
- * Updates body text fields (Current focus, Status, Last Activity, Current Position)
- * and synchronizes frontmatter via writeStateMd.
  * Fixes: #1102 (plan counts), #1103 (status/last_activity), #1104 (body text).
  */
 function cmdStateBeginPhase(cwd, phaseNumber, phaseName, planCount, raw) {
@@ -961,8 +968,9 @@ function cmdStateBeginPhase(cwd, phaseNumber, phaseName, planCount, raw) {
 }
 
 /**
+ * 当 GSD 到达决策点时写入 WAITING.json 信号文件。
+ * 外部监视器（fswatch、轮询、编排器）可以检测到此信号。
  * Write a WAITING.json signal file when GSD hits a decision point.
- * External watchers (fswatch, polling, orchestrators) can detect this.
  * File is written to .planning/WAITING.json (or .gsd/WAITING.json if .gsd exists).
  * Fixes #1034.
  */

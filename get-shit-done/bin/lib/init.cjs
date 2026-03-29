@@ -1,4 +1,8 @@
 /**
+ * Init — 工作流引导的复合初始化命令
+ *
+ * 为各种 GSD 工作流提供初始化上下文：execute-phase、plan-phase、
+ * new-project、new-milestone、quick、resume、manager、progress 等。
  * Init — Compound init commands for workflow bootstrapping
  */
 

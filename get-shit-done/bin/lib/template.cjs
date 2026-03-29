@@ -1,4 +1,8 @@
 /**
+ * Template — 模板选择和填充操作
+ *
+ * 根据计划文件复杂度自动选择摘要模板（minimal/standard/complex），
+ * 并生成预填充的 SUMMARY.md、PLAN.md、VERIFICATION.md 文件。
  * Template — Template selection and fill operations
  */
 

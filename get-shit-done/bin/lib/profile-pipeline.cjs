@@ -1,11 +1,9 @@
 /**
- * Profile Pipeline — session scanning, message extraction, and sampling
+ * Profile Pipeline — 会话扫描、消息提取和采样
  *
- * Reads Claude Code session history (read-only) to extract user messages
- * for behavioral profiling. Three commands:
- *   - scan-sessions: list all projects and sessions
- *   - extract-messages: extract user messages from a specific project
- *   - profile-sample: multi-project sampling with recency weighting
+ * 读取 Claude Code 会话历史（只读），提取用户消息用于行为画像分析。
+ * 支持扫描项目、提取消息、跨项目采样（带时效加权）。
+ * Profile Pipeline — session scanning, message extraction, and sampling
  */
 
 const fs = require('fs');

@@ -1,6 +1,15 @@
 #!/usr/bin/env node
 
 /**
+ * GSD Tools — GSD 工作流操作的 CLI 工具
+ *
+ * GSD 的命令行入口点，将约 50 个命令/工作流/代理文件中重复的 bash 内联模式
+ * 替换为集中式的 Node.js 实现。功能覆盖：配置解析、模型解析、阶段查找、
+ * Git 提交、摘要验证等。
+ *
+ * 用法：node gsd-tools.cjs <command> [args] [--raw] [--pick <field>]
+ * 全局选项：--raw（原始输出）、--pick（提取字段）、--cwd（覆盖目录）、--ws（工作流）
+ *
  * GSD Tools — CLI utility for GSD workflow operations
  *
  * Replaces repetitive inline bash patterns across ~50 GSD command/workflow/agent files.
@@ -195,6 +204,7 @@ function parseMultiwordArg(args, flag) {
 
 // ─── CLI Router ───────────────────────────────────────────────────────────────
 
+// CLI 主入口：解析全局选项（--cwd、--ws、--raw、--pick），然后分发到对应命令
 async function main() {
   const args = process.argv.slice(2);
 
@@ -329,6 +339,7 @@ async function main() {
  * Extract a field from an object using dot-notation and bracket syntax.
  * Supports: 'field', 'parent.child', 'arr[-1]', 'arr[0]'
  */
+// 从对象中提取字段（支持点号和方括号语法，如 'parent.child'、'arr[-1]'）
 function extractField(obj, fieldPath) {
   const parts = fieldPath.split('.');
   let current = obj;
@@ -348,6 +359,7 @@ function extractField(obj, fieldPath) {
   return current;
 }
 
+// 命令分发器：根据 command 名称路由到对应的处理函数
 async function runCommand(command, args, cwd, raw) {
   switch (command) {
     case 'state': {

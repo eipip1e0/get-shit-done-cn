@@ -1,12 +1,9 @@
 /**
- * Profile Output — profile rendering, questionnaire, and artifact generation
+ * Profile Output — 用户画像渲染、问卷和产物生成
  *
- * Renders profiling analysis into user-facing artifacts:
- *   - write-profile: USER-PROFILE.md from analysis JSON
- *   - profile-questionnaire: fallback when no sessions available
- *   - generate-dev-preferences: dev-preferences.md command artifact
- *   - generate-claude-profile: Developer Profile section in CLAUDE.md
- *   - generate-claude-md: full CLAUDE.md with managed sections
+ * 将行为分析结果渲染为 USER-PROFILE.md、dev-preferences.md、
+ * CLAUDE.md 中的 Developer Profile 部分等产物。
+ * Profile Output — profile rendering, questionnaire, and artifact generation
  */
 
 const fs = require('fs');

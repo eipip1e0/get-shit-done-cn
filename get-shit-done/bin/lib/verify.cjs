@@ -1,4 +1,8 @@
 /**
+ * Verify — 验证套件、一致性检查和健康诊断
+ *
+ * 提供多层次验证：摘要验证、计划结构验证、阶段完整性、引用检查、
+ * 提交验证、产物验证、全局一致性、.planning/ 健康诊断、代理安装检查。
  * Verify — Verification suite, consistency, and health validation
  */
 

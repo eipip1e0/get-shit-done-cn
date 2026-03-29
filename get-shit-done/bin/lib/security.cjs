@@ -1,17 +1,9 @@
 /**
+ * Security — 输入验证、路径穿越防护和提示注入防护
+ *
+ * 集中化安全检查：路径穿越验证、提示注入检测与清理、Shell 参数验证、
+ * JSON 安全解析、阶段编号/字段名格式校验。
  * Security — Input validation, path traversal prevention, and prompt injection guards
- *
- * This module centralizes security checks for GSD tooling. Because GSD generates
- * markdown files that become LLM system prompts (agent instructions, workflow state,
- * phase plans), any user-controlled text that flows into these files is a potential
- * indirect prompt injection vector.
- *
- * Threat model:
- *   1. Path traversal: user-supplied file paths escape the project directory
- *   2. Prompt injection: malicious text in arguments/PRDs embeds LLM instructions
- *   3. Shell metacharacter injection: user text interpreted by shell
- *   4. JSON injection: malformed JSON crashes or corrupts state
- *   5. Regex DoS: crafted input causes catastrophic backtracking
  */
 'use strict';
 
@@ -21,8 +13,9 @@ const path = require('path');
 // ─── Path Traversal Prevention ──────────────────────────────────────────────
 
 /**
+ * 验证文件路径是否在允许的基础目录内。
+ * 防止通过 ../ 序列、符号链接或绝对路径的路径穿越攻击。
  * Validate that a file path resolves within an allowed base directory.
- * Prevents path traversal attacks via ../ sequences, symlinks, or absolute paths.
  *
  * @param {string} filePath - The user-supplied file path
  * @param {string} baseDir - The allowed base directory (e.g., project root)
@@ -111,9 +104,9 @@ function requireSafePath(filePath, baseDir, label, opts = {}) {
 // ─── Prompt Injection Detection ─────────────────────────────────────────────
 
 /**
+ * 检测用户文本中提示注入尝试的模式。
+ * 这些模式捕获常见的间接提示注入技术。
  * Patterns that indicate prompt injection attempts in user-supplied text.
- * These patterns catch common indirect prompt injection techniques where
- * an attacker embeds LLM instructions in text that will be read by an agent.
  *
  * Note: This is defense-in-depth — not a complete solution. The primary defense
  * is proper input/output boundaries in agent prompts.
@@ -153,8 +146,8 @@ const INJECTION_PATTERNS = [
 ];
 
 /**
+ * 扫描文本中潜在的提示注入模式。返回发现数组（空=安全）。
  * Scan text for potential prompt injection patterns.
- * Returns an array of findings (empty = clean).
  *
  * @param {string} text - The text to scan
  * @param {object} [opts] - Options
@@ -191,8 +184,9 @@ function scanForInjection(text, opts = {}) {
 }
 
 /**
+ * 清理将嵌入代理提示或规划文档的文本。
+ * 剥离已知注入标记同时保留合法内容。
  * Sanitize text that will be embedded in agent prompts or planning documents.
- * Strips known injection markers while preserving legitimate content.
  *
  * This does NOT alter user intent — it neutralizes control characters and
  * instruction-mimicking patterns that could hijack agent behavior.
@@ -280,8 +274,9 @@ function validateShellArg(value, label) {
 // ─── JSON Safety ────────────────────────────────────────────────────────────
 
 /**
+ * 安全解析 JSON，带错误处理和可选大小限制。
+ * 包装 JSON.parse 以防止未捕获异常。
  * Safely parse JSON with error handling and optional size limits.
- * Wraps JSON.parse to prevent uncaught exceptions from malformed input.
  *
  * @param {string} text - JSON string to parse
  * @param {object} [opts] - Options
@@ -312,9 +307,9 @@ function safeJsonParse(text, opts = {}) {
 // ─── Phase/Argument Validation ──────────────────────────────────────────────
 
 /**
+ * 验证阶段编号参数。必须匹配：整数、小数(2.1)或字母后缀(12A)。
+ * 拒绝可能用于注入的任意字符串。
  * Validate a phase number argument.
- * Phase numbers must match: integer, decimal (2.1), or letter suffix (12A).
- * Rejects arbitrary strings that could be used for injection.
  *
  * @param {string} phase - The phase number to validate
  * @returns {{ valid: boolean, normalized?: string, error?: string }}

@@ -1,8 +1,9 @@
 /**
- * UAT Audit — Cross-phase UAT/VERIFICATION scanner
+ * UAT Audit — 跨阶段的 UAT/VERIFICATION 扫描器
  *
- * Reads all *-UAT.md and *-VERIFICATION.md files across all phases.
- * Extracts non-passing items. Returns structured JSON for workflow consumption.
+ * 扫描所有阶段中的 UAT 和 VERIFICATION 文件，提取未通过的测试项，
+ * 支持渲染交互式检查点。
+ * UAT Audit — Cross-phase UAT/VERIFICATION scanner
  */
 
 const fs = require('fs');

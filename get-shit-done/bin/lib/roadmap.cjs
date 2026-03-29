@@ -1,4 +1,8 @@
 /**
+ * Roadmap — 路线图解析和更新操作
+ *
+ * 处理 ROADMAP.md 的读取和更新：提取阶段详情、完整解析路线图、
+ * 根据磁盘上的 PLAN/SUMMARY 计数更新进度表。
  * Roadmap — Roadmap parsing and update operations
  */
 

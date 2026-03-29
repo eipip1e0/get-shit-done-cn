@@ -1,4 +1,8 @@
 /**
+ * Frontmatter — YAML 前置元数据的解析、序列化和 CRUD 命令
+ *
+ * 处理 Markdown 文件中的 YAML frontmatter：解析、重建、拼接、
+ * must_haves 块解析，以及 get/set/merge/validate 命令。
  * Frontmatter — YAML frontmatter parsing, serialization, and CRUD commands
  */
 

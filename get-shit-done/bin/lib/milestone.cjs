@@ -1,4 +1,8 @@
 /**
+ * Milestone — 里程碑和需求的生命周期操作
+ *
+ * 管理里程碑的完成和归档：标记需求完成、归档路线图/需求/阶段目录、
+ * 更新 MILESTONES.md 和 STATE.md。
  * Milestone — Milestone and requirements lifecycle operations
  */
 

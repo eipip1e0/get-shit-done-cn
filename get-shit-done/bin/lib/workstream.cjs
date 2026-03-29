@@ -1,11 +1,9 @@
 /**
+ * Workstream — 工作流命名空间的 CRUD 操作
+ *
+ * 通过将文件作用域化到 .planning/workstreams/{name}/ 实现并行里程碑管理。
+ * 支持创建、列表、状态查看、完成归档、设置活动工作流等操作。
  * Workstream — CRUD operations for workstream namespacing
- *
- * Workstreams enable parallel milestones by scoping ROADMAP.md, STATE.md,
- * REQUIREMENTS.md, and phases/ into .planning/workstreams/{name}/ directories.
- *
- * When no workstreams/ directory exists, GSD operates in "flat mode" with
- * everything at .planning/ — backward compatible with pre-workstream installs.
  */
 
 const fs = require('fs');
@@ -430,9 +428,9 @@ function cmdWorkstreamProgress(cwd, raw) {
 // ─── Collision Detection ────────────────────────────────────────────────────
 
 /**
+ * 返回其他未完成的工作流。
+ * 用于在工作流完成最后阶段时检测里程碑是否有活跃的并行工作。
  * Return other workstreams that are NOT complete.
- * Used to detect whether the milestone has active parallel work
- * when a workstream finishes its last phase.
  */
 function getOtherActiveWorkstreams(cwd, excludeWs) {
   const wsRoot = path.join(planningRoot(cwd), 'workstreams');

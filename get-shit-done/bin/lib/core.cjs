@@ -1,4 +1,9 @@
 /**
+ * Core — 共享工具函数、常量和内部辅助方法
+ *
+ * GSD 的基础工具层，提供路径处理、输出控制、配置加载、Git 操作、
+ * Markdown 规范化、阶段（Phase）工具、路线图（Roadmap）工具、
+ * Workstream 支持、文件锁等核心功能。
  * Core — Shared utilities, constants, and internal helpers
  */
 
@@ -9,12 +14,14 @@ const { MODEL_PROFILES } = require('./model-profiles.cjs');
 
 // ─── Path helpers ────────────────────────────────────────────────────────────
 
-/** Normalize a relative path to always use forward slashes (cross-platform). */
+/** 将路径规范化为正斜杠格式（跨平台兼容）。
+ * Normalize a relative path to always use forward slashes (cross-platform). */
 function toPosixPath(p) {
   return p.split(path.sep).join('/');
 }
 
 /**
+ * 扫描直接子目录中独立的 Git 仓库，返回包含 .git 的子目录名排序数组。
  * Scan immediate child directories for separate git repos.
  * Returns a sorted array of directory names that have their own `.git`.
  * Excludes hidden directories and node_modules.
@@ -38,6 +45,8 @@ function detectSubRepos(cwd) {
 }
 
 /**
+ * 从 startDir 向上遍历，找到拥有 .planning/ 的项目根目录。
+ * 在多仓库工作区中防止 .planning/ 被错误创建在子仓库中。
  * Walk up from `startDir` to find the project root that owns `.planning/`.
  *
  * In multi-repo workspaces, Claude may open inside a sub-repo (e.g. `backend/`)
@@ -122,6 +131,8 @@ function findProjectRoot(startDir) {
 // ─── Output helpers ───────────────────────────────────────────────────────────
 
 /**
+ * 清理过期的 gsd-* 临时文件/目录（默认超过 5 分钟）。
+ * 在每次写入新临时文件前机会性执行，防止无限累积。
  * Remove stale gsd-* temp files/dirs older than maxAgeMs (default: 5 minutes).
  * Runs opportunistically before each new temp file write to prevent unbounded accumulation.
  * @param {string} prefix - filename prefix to match (e.g., 'gsd-')
@@ -155,6 +166,7 @@ function reapStaleTempFiles(prefix = 'gsd-', { maxAgeMs = 5 * 60 * 1000, dirsOnl
   }
 }
 
+// 将结果输出到 stdout（JSON 格式或原始值）。大文件写入临时文件后输出路径。
 function output(result, raw, rawValue) {
   let data;
   if (raw && rawValue !== undefined) {
@@ -179,6 +191,7 @@ function output(result, raw, rawValue) {
   fs.writeSync(1, data);
 }
 
+// 输出错误到 stderr 并以退出码 1 终止进程
 function error(message) {
   fs.writeSync(2, 'Error: ' + message + '\n');
   process.exit(1);
@@ -194,6 +207,7 @@ function safeReadFile(filePath) {
   }
 }
 
+// 加载 .planning/config.json 配置文件，支持旧格式迁移和子仓库同步
 function loadConfig(cwd) {
   const configPath = path.join(cwd, '.planning', 'config.json');
   const defaults = {
@@ -318,6 +332,7 @@ function loadConfig(cwd) {
 
 // ─── Git utilities ────────────────────────────────────────────────────────────
 
+// 检查路径是否被 .gitignore 忽略（使用 --no-index 检查已跟踪文件）
 function isGitIgnored(cwd, targetPath) {
   try {
     // --no-index checks .gitignore rules regardless of whether the file is tracked.
@@ -339,6 +354,8 @@ function isGitIgnored(cwd, targetPath) {
 // ─── Markdown normalization ─────────────────────────────────────────────────
 
 /**
+ * 规范化 Markdown 以修复常见的 markdownlint 违规。
+ * 在写入点应用，使 GSD 生成的 .planning/ 文件对 IDE 友好。
  * Normalize markdown to fix common markdownlint violations.
  * Applied at write points so GSD-generated .planning/ files are IDE-friendly.
  *
@@ -440,6 +457,7 @@ function isClosingFence(lines, i) {
   return fenceCount % 2 === 0;
 }
 
+// 执行 git 命令并返回 { exitCode, stdout, stderr }
 function execGit(cwd, args) {
   const result = spawnSync('git', args, {
     cwd,
@@ -456,6 +474,8 @@ function execGit(cwd, args) {
 // ─── Common path helpers ──────────────────────────────────────────────────────
 
 /**
+ * 解析 git worktree 中的主工作树根目录。
+ * 在链接的 worktree 中，.planning/ 位于主工作树中。
  * Resolve the main worktree root when running inside a git worktree.
  * In a linked worktree, .planning/ lives in the main worktree, not in the linked one.
  * Returns the main worktree path, or cwd if not in a worktree.
@@ -488,6 +508,9 @@ function resolveWorktreeRoot(cwd) {
 }
 
 /**
+ * 获取 .planning/ 写入的文件锁。
+ * 防止并发 worktree 损坏共享的规划文件。
+ * 回调完成后自动释放锁。
  * Acquire a file-based lock for .planning/ writes.
  * Prevents concurrent worktrees from corrupting shared planning files.
  * Lock is auto-released after the callback completes.
@@ -540,6 +563,8 @@ function withPlanningLock(cwd, fn) {
 }
 
 /**
+ * 获取 .planning 目录路径（感知 workstream）。
+ * 当 workstream 活跃时返回 `.planning/workstreams/{ws}/`，否则返回 `.planning/`。
  * Get the .planning directory path, workstream-aware.
  * When a workstream is active (via explicit ws arg or GSD_WORKSTREAM env var),
  * returns `.planning/workstreams/{ws}/`. Otherwise returns `.planning/`.
@@ -559,9 +584,10 @@ function planningRoot(cwd) {
 }
 
 /**
+ * 获取 .planning 的常用文件路径（感知 workstream）。
+ * 作用域路径（state、roadmap、phases、requirements）解析到活动 workstream。
+ * 共享路径（project、config）始终解析到根 .planning/。
  * Get common .planning file paths, workstream-aware.
- * Scoped paths (state, roadmap, phases, requirements) resolve to the active workstream.
- * Shared paths (project, config) always resolve to the root .planning/.
  */
 function planningPaths(cwd, ws) {
   const base = planningDir(cwd, ws);
@@ -617,6 +643,7 @@ function escapeRegex(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+// 将阶段编号规范化（如 "1" → "01"，"01a" → "01A"），自定义 ID 原样返回
 function normalizePhaseName(phase) {
   const str = String(phase);
   // Standard numeric phases: 1, 01, 12A, 12.1
@@ -631,6 +658,7 @@ function normalizePhaseName(phase) {
   return str;
 }
 
+// 比较两个阶段编号的大小（支持整数、小数、字母后缀和自定义 ID）
 function comparePhaseNum(a, b) {
   const pa = String(a).match(/^(\d+)([A-Z])?((?:\.\d+)*)/i);
   const pb = String(b).match(/^(\d+)([A-Z])?((?:\.\d+)*)/i);
@@ -785,8 +813,9 @@ function getArchivedPhaseDirs(cwd) {
 // ─── Roadmap milestone scoping ───────────────────────────────────────────────
 
 /**
+ * 去除 <details> 块中已交付的里程碑内容。
+ * 用于在搜索 ROADMAP.md 时隔离当前里程碑的阶段。
  * Strip shipped milestone content wrapped in <details> blocks.
- * Used to isolate current milestone phases when searching ROADMAP.md
  * for phase headings or checkboxes — prevents matching archived milestone
  * phases that share the same numbers as current milestone phases.
  */
@@ -795,6 +824,7 @@ function stripShippedMilestones(content) {
 }
 
 /**
+ * 通过正向查找从 ROADMAP.md 中提取当前里程碑部分。
  * Extract the current milestone section from ROADMAP.md by positive lookup.
  *
  * Instead of stripping <details> blocks (negative heuristic that breaks if
@@ -935,6 +965,7 @@ function getRoadmapPhaseInternal(cwd, phaseNum) {
 // ─── Agent installation validation (#1371) ───────────────────────────────────
 
 /**
+ * 从 GSD 安装位置解析 agents 目录路径。
  * Resolve the agents directory from the GSD install location.
  * gsd-tools.cjs lives at <configDir>/get-shit-done/bin/gsd-tools.cjs,
  * so agents/ is at <configDir>/agents/.
@@ -947,6 +978,8 @@ function getAgentsDir() {
 }
 
 /**
+ * 检查磁盘上安装了哪些 GSD 代理。
+ * 返回包含安装状态和详情的对象。
  * Check which GSD agents are installed on disk.
  * Returns an object with installation status and details.
  *
@@ -1102,9 +1135,10 @@ function getMilestoneInfo(cwd) {
 }
 
 /**
+ * 返回一个过滤函数，检查阶段目录是否属于当前里程碑。
+ * 如果不存在 ROADMAP 或未列出阶段，返回全通过过滤器。
  * Returns a filter function that checks whether a phase directory belongs
  * to the current milestone based on ROADMAP.md phase headings.
- * If no ROADMAP exists or no phases are listed, returns a pass-all filter.
  */
 function getMilestonePhaseFilter(cwd) {
   const milestonePhaseNums = new Set();

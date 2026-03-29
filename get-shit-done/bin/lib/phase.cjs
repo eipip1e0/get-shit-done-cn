@@ -1,4 +1,8 @@
 /**
+ * Phase — 阶段的增删改查和生命周期管理
+ *
+ * 管理阶段的列表、查找、添加、插入、删除、完成等操作，
+ * 包含十进制阶段编号计算和阶段重新编号逻辑。
  * Phase — Phase CRUD, query, and lifecycle operations
  */
 
@@ -193,6 +197,7 @@ function cmdFindPhase(cwd, phase, raw) {
   }
 }
 
+// 从计划内容中提取 <objective> 标签的内容
 function extractObjective(content) {
   const m = content.match(/<objective>\s*\n?\s*(.+)/);
   return m ? m[1].trim() : null;
