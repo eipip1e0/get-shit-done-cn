@@ -5,6 +5,8 @@
  * - SDKMessage → GSDEvent mapping
  * - Transport management (subscribe/unsubscribe handlers)
  * - Per-session cost tracking with cumulative totals
+ *
+ * GSD 事件流 — 将 SDKMessage 变体映射为类型化的 GSD 事件
  */
 
 import { EventEmitter } from 'node:events';

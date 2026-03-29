@@ -3,9 +3,12 @@
  *
  * These types model the YAML frontmatter + XML task bodies
  * that make up a GSD plan file.
+ *
+ * GSD-1 PLAN.md 结构的核心类型定义。
+ * 这些类型建模了组成 GSD 计划文件的 YAML 前置元数据 + XML 任务体。
  */
 
-// ─── Frontmatter types ───────────────────────────────────────────────────────
+// ─── Frontmatter types / 前置元数据类型 ────────────────────────────────────
 
 export interface MustHaveArtifact {
   path: string;
@@ -61,8 +64,9 @@ export interface PlanFrontmatter {
   [key: string]: unknown; // Allow additional fields
 }
 
-// ─── Task types ──────────────────────────────────────────────────────────────
+// ─── Task types / 任务类型 ─────────────────────────────────────────────────
 
+/** 计划中的单个任务定义 */
 export interface PlanTask {
   type: string;
   name: string;
@@ -74,8 +78,9 @@ export interface PlanTask {
   done: string;
 }
 
-// ─── Parsed plan ─────────────────────────────────────────────────────────────
+// ─── Parsed plan / 解析后的计划 ────────────────────────────────────────────
 
+/** 解析后的完整计划结构 */
 export interface ParsedPlan {
   frontmatter: PlanFrontmatter;
   objective: string;
@@ -85,11 +90,12 @@ export interface ParsedPlan {
   raw: string;
 }
 
-// ─── Init command types ──────────────────────────────────────────────────────
+// ─── Init command types / 初始化命令类型 ─────────────────────────────────────
 
 /**
  * JSON output from `gsd-tools.cjs init new-project`.
  * Describes project state and model configuration for the init workflow.
+ * 由 `gsd-tools.cjs init new-project` 返回的 JSON 输出，描述项目状态和模型配置
  */
 export interface InitNewProjectInfo {
   /** Model resolved for the gsd-project-researcher agent. */
@@ -138,10 +144,11 @@ export interface InitNewProjectInfo {
   [key: string]: unknown;
 }
 
-// ─── Session & execution types ───────────────────────────────────────────────
+// ─── Session & execution types / 会话与执行类型 ─────────────────────────────
 
 /**
  * Options for configuring a single plan execution session.
+ * 单个计划执行会话的配置选项
  */
 export interface SessionOptions {
   /** Maximum agentic turns before stopping. Default: 50. */
@@ -209,10 +216,11 @@ export interface GSDOptions {
   autoMode?: boolean;
 }
 
-// ─── S02: Event stream types ─────────────────────────────────────────────────
+// ─── S02: Event stream types / 事件流类型 ───────────────────────────────────
 
 /**
  * Phase types for GSD execution workflow.
+ * GSD 执行工作流中的阶段类型
  */
 export enum PhaseType {
   Discuss = 'discuss',
@@ -225,6 +233,7 @@ export enum PhaseType {
 /**
  * Event types emitted by the GSD event stream.
  * Maps from SDKMessage variants to domain-meaningful events.
+ * GSD 事件流发出的事件类型，从 SDKMessage 变体映射到有业务含义的事件
  */
 export enum GSDEventType {
   SessionInit = 'session_init',
@@ -472,7 +481,7 @@ export interface GSDPhaseCompleteEvent extends GSDEventBase {
   stepsCompleted: number;
 }
 
-// ─── S04: Plan index & wave event types ─────────────────────────────────────
+// ─── S04: Plan index & wave event types / 计划索引与波次事件类型 ────────────
 
 /**
  * Info about a single plan within a phase, as returned by phase-plan-index.
@@ -521,7 +530,7 @@ export interface GSDWaveCompleteEvent extends GSDEventBase {
   durationMs: number;
 }
 
-// ─── S05: Milestone-level types ──────────────────────────────────────────────
+// ─── S05: Milestone-level types / 里程碑级别类型 ────────────────────────────
 
 /**
  * Single phase entry from `gsd-tools.cjs roadmap analyze`.
@@ -580,7 +589,7 @@ export interface GSDMilestoneCompleteEvent extends GSDEventBase {
   phasesCompleted: number;
 }
 
-// ─── Init workflow types ─────────────────────────────────────────────────────
+// ─── Init workflow types / 初始化工作流类型 ──────────────────────────────────
 
 /**
  * Named steps in the init workflow.
@@ -763,7 +772,7 @@ export interface CostTracker {
   activeSessionId?: string;
 }
 
-// ─── S03: Phase lifecycle types ──────────────────────────────────────────────
+// ─── S03: Phase lifecycle types / 阶段生命周期类型 ──────────────────────────
 
 /**
  * Steps in the phase lifecycle state machine.

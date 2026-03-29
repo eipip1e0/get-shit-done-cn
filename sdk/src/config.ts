@@ -3,6 +3,8 @@
  *
  * Mirrors the default structure from `get-shit-done/bin/lib/config.cjs`
  * `buildNewProjectConfig()`.
+ *
+ * 配置读取器 — 加载 `.planning/config.json` 并与默认值合并
  */
 
 import { readFile } from 'node:fs/promises';

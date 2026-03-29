@@ -3,6 +3,8 @@
  *
  * All `.planning/` state operations go through gsd-tools.cjs rather than
  * reimplementing 12K+ lines of logic.
+ *
+ * GSD Tools 桥接层 — 通过子进程调用 `gsd-tools.cjs` 进行状态管理
  */
 
 import { execFile } from 'node:child_process';

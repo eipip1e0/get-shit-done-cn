@@ -4,6 +4,8 @@
  * Converts a ParsedPlan into a structured prompt that tells the
  * executor agent exactly what to do: follow the tasks sequentially,
  * verify each one, and produce a SUMMARY.md at the end.
+ *
+ * 提示构建器 — 从解析后的计划组装执行器提示
  */
 
 import type { ParsedPlan, PlanTask } from './types.js';

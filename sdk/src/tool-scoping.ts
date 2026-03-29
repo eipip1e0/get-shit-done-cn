@@ -7,6 +7,8 @@
  * - Verify: read-only (no Write/Edit)
  * - Discuss: read-only
  * - Plan: read/write + web (for creating plan files)
+ *
+ * 工具作用域 — 将阶段类型映射到允许的工具集合
  */
 
 import { PhaseType } from './types.js';

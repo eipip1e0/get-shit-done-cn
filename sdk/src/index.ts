@@ -4,6 +4,9 @@
  * The GSD class composes plan parsing, config loading, prompt building,
  * and session running into a single `executePlan()` call.
  *
+ * GSD SDK 公共 API — 以编程方式运行 GSD 计划
+ * GSD 类组合了计划解析、配置加载、提示构建和会话运行功能
+ *
  * @example
  * ```typescript
  * import { GSD } from '@gsd-build/sdk';

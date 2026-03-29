@@ -3,6 +3,8 @@
  *
  * Implements TransportHandler. Starts a WebSocketServer on a given port
  * and JSON-serializes each event to all connected clients.
+ *
+ * WebSocket 传输器 — 通过 WebSocket 广播 GSD 事件为 JSON
  */
 
 import { WebSocketServer, WebSocket } from 'ws';

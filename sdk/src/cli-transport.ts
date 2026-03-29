@@ -3,6 +3,9 @@
  *
  * Implements TransportHandler with colored banners, step indicators, spawn markers,
  * and running cost totals. No external dependencies — ANSI codes are inline constants.
+ *
+ * CLI Transport — 将 GSD 事件渲染为带 ANSI 颜色的富文本输出
+ * 实现 TransportHandler 接口，提供彩色横幅、步骤指示器和累计成本显示
  */
 
 import type { Writable } from 'node:stream';

@@ -9,6 +9,8 @@
  * - STOP directives in interactive contexts
  * - SlashCommand() calls
  * - 'wait for user' / 'ask the user' instructions
+ *
+ * 提示净化器 — 去除 GSD-1 提示中的交互式 CLI 模式，使其适用于无头 SDK
  */
 
 // ─── Pattern definitions ─────────────────────────────────────────────────────

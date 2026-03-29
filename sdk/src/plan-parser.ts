@@ -5,6 +5,8 @@
  * (<objective>, <execution_context>, <context>) from plan files.
  *
  * Ported from get-shit-done/bin/lib/frontmatter.cjs with TypeScript types.
+ *
+ * 计划解析器 — 将 GSD-1 PLAN.md 文件解析为结构化数据
  */
 
 import { readFile } from 'node:fs/promises';

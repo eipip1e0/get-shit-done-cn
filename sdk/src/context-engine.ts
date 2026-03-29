@@ -5,6 +5,8 @@
  * only needs STATE.md + config.json (minimal). Research needs STATE.md +
  * ROADMAP.md + CONTEXT.md. Plan needs all files. Verify needs STATE.md +
  * ROADMAP.md + REQUIREMENTS.md + PLAN/SUMMARY files.
+ *
+ * 上下文引擎 — 根据阶段类型解析 .planning/ 目录中存在的状态文件
  */
 
 import { readFile, access } from 'node:fs/promises';

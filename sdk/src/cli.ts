@@ -4,6 +4,9 @@
  *
  * Usage: gsd-sdk run "<prompt>" [--project-dir <dir>] [--ws-port <port>]
  *                                [--model <model>] [--max-budget <n>]
+ *
+ * GSD SDK 的 CLI 入口文件
+ * 支持三个命令：run（执行单个里程碑）、auto（自主生命周期）、init（初始化项目）
  */
 
 import { parseArgs } from 'node:util';
@@ -16,7 +19,7 @@ import { CLITransport } from './cli-transport.js';
 import { WSTransport } from './ws-transport.js';
 import { InitRunner } from './init-runner.js';
 
-// ─── Parsed CLI args ─────────────────────────────────────────────────────────
+// ─── Parsed CLI args / 解析后的 CLI 参数 ────────────────────────────────────
 
 export interface ParsedCliArgs {
   command: string | undefined;

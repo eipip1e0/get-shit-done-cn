@@ -6,6 +6,9 @@
  *
  * Each step calls Agent SDK `query()` via `runPhaseStepSession()` with
  * prompts derived from GSD-1 workflow/agent/template files on disk.
+ *
+ * InitRunner — 编排 GSD 新项目初始化工作流
+ * 工作流：setup → config → PROJECT.md → 并行研究（4 个会话）→ 综合 → 需求 → 路线图
  */
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';

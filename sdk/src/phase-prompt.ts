@@ -4,6 +4,8 @@
  * Reads workflow .md + agent .md files from disk (D006), extracts structured
  * blocks (<role>, <purpose>, <process>), and composes system prompts with
  * injected context files per phase type.
+ *
+ * 阶段感知的提示工厂 — 为每种阶段类型组装完整的提示
  */
 
 import { readFile } from 'node:fs/promises';

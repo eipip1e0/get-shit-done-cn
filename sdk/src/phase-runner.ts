@@ -4,6 +4,8 @@
  * Orchestrates: discuss → research → plan → execute → verify → advance
  * with config-driven step skipping, human gate callbacks, event emission,
  * and structured error handling per step.
+ *
+ * 阶段运行器 — 驱动完整阶段生命周期的核心状态机
  */
 
 import type {

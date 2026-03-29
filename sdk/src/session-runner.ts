@@ -3,6 +3,8 @@
  *
  * Takes a parsed plan, builds the executor prompt, configures query() options,
  * processes the message stream, and extracts results into a typed PlanResult.
+ *
+ * 会话运行器 — 编排 Agent SDK query() 调用以执行计划
  */
 
 import { query } from '@anthropic-ai/claude-agent-sdk';

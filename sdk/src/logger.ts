@@ -3,6 +3,8 @@
  *
  * Writes structured log entries to stderr (or configurable writable stream).
  * This is a debugging facility (R019), separate from the event stream.
+ *
+ * GSD 调试用的结构化 JSON 日志记录器
  */
 
 import type { Writable } from 'node:stream';
