@@ -1,12 +1,26 @@
 #!/usr/bin/env node
 
+/**
+ * GSD (Get Shit Done) 安装器主脚本
+ *
+ * 负责将 GSD 的 hooks、commands、agents、skills 等资源安装到各 AI 编码工具的配置目录中。
+ * 支持的运行时：Claude Code、OpenCode、Gemini、Codex、Copilot、Antigravity、Cursor、Windsurf。
+ *
+ * 主要功能：
+ * - 解析命令行参数，确定目标运行时和安装位置（全局/本地）
+ * - 将 hooks 脚本复制到配置目录并进行模板变量替换
+ * - 将 commands/agents/skills Markdown 文件转换为各运行时的格式
+ * - 修改各运行时的 settings.json 配置文件
+ * - 支持卸载操作（--uninstall）
+ */
+
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
 const readline = require('readline');
 const crypto = require('crypto');
 
-// Colors
+// Colors / ANSI 颜色码
 const cyan = '\x1b[36m';
 const green = '\x1b[32m';
 const yellow = '\x1b[33m';
@@ -14,13 +28,16 @@ const dim = '\x1b[2m';
 const reset = '\x1b[0m';
 
 // Codex config.toml constants
+// Codex 配置标记常量
 const GSD_CODEX_MARKER = '# GSD Agent Configuration \u2014 managed by get-shit-done installer';
 const GSD_CODEX_HOOKS_OWNERSHIP_PREFIX = '# GSD codex_hooks ownership: ';
 
 // Copilot instructions marker constants
+// Copilot instructions 标记常量
 const GSD_COPILOT_INSTRUCTIONS_MARKER = '<!-- GSD Configuration \u2014 managed by get-shit-done installer -->';
 const GSD_COPILOT_INSTRUCTIONS_CLOSE_MARKER = '<!-- /GSD Configuration -->';
 
+// Codex agent 沙箱权限映射（决定每个 agent 的文件系统访问权限）
 const CODEX_AGENT_SANDBOX = {
   'gsd-executor': 'workspace-write',
   'gsd-planner': 'workspace-write',
@@ -37,6 +54,8 @@ const CODEX_AGENT_SANDBOX = {
 
 // Copilot tool name mapping — Claude Code tools to GitHub Copilot tools
 // Tool mapping applies ONLY to agents, NOT to skills (per CONTEXT.md decision)
+// Copilot 工具名称映射 — Claude Code 工具到 GitHub Copilot 工具的映射
+// 工具映射仅适用于 agents，不适用于 skills（参见 CONTEXT.md 决策）
 const claudeToCopilotTools = {
   Read: 'read',
   Write: 'edit',
@@ -56,6 +75,7 @@ const claudeToCopilotTools = {
 const pkg = require('../package.json');
 
 // Parse args
+// 解析命令行参数
 const args = process.argv.slice(2);
 const hasGlobal = args.includes('--global') || args.includes('-g');
 const hasLocal = args.includes('--local') || args.includes('-l');
@@ -68,11 +88,12 @@ const hasAntigravity = args.includes('--antigravity');
 const hasCursor = args.includes('--cursor');
 const hasWindsurf = args.includes('--windsurf');
 const hasSdk = args.includes('--sdk');
-const hasBoth = args.includes('--both'); // Legacy flag, keeps working
+const hasBoth = args.includes('--both'); // Legacy flag, keeps working / 旧标志，仍然有效
 const hasAll = args.includes('--all');
 const hasUninstall = args.includes('--uninstall') || args.includes('-u');
 
 // Runtime selection - can be set by flags or interactive prompt
+// 运行时选择 - 可通过命令行标志或交互式提示设置
 let selectedRuntimes = [];
 if (hasAll) {
   selectedRuntimes = ['claude', 'opencode', 'gemini', 'codex', 'copilot', 'antigravity', 'cursor', 'windsurf'];
@@ -92,6 +113,9 @@ if (hasAll) {
 // WSL + Windows Node.js detection
 // When Windows-native Node runs on WSL, os.homedir() and path.join() produce
 // backslash paths that don't resolve correctly on the Linux filesystem.
+// WSL + Windows Node.js 检测
+// 当 Windows 原生 Node 在 WSL 上运行时，os.homedir() 和 path.join() 会生成
+// 反斜杠路径，在 Linux 文件系统上无法正确解析。
 if (process.platform === 'win32') {
   let isWSL = false;
   try {
@@ -124,6 +148,7 @@ Then re-run: npx get-shit-done-cc@latest
 }
 
 // Helper to get directory name for a runtime (used for local/project installs)
+// 获取运行时对应的目录名（用于本地/项目安装）
 function getDirName(runtime) {
   if (runtime === 'copilot') return '.github';
   if (runtime === 'opencode') return '.opencode';
@@ -138,8 +163,12 @@ function getDirName(runtime) {
 /**
  * Get the config directory path relative to home directory for a runtime
  * Used for templating hooks that use path.join(homeDir, '<configDir>', ...)
- * @param {string} runtime - 'claude', 'opencode', 'gemini', 'codex', or 'copilot'
- * @param {boolean} isGlobal - Whether this is a global install
+ *
+ * 获取运行时相对于 home 目录的配置目录路径
+ * 用于模板化 hooks 中 path.join(homeDir, '<configDir>', ...) 的替换
+ *
+ * @param {string} runtime - 'claude', 'opencode', 'gemini', 'codex', or 'copilot' / 运行时名称
+ * @param {boolean} isGlobal - Whether this is a global install / 是否为全局安装
  */
 function getConfigDirFromHome(runtime, isGlobal) {
   if (!isGlobal) {
@@ -168,6 +197,10 @@ function getConfigDirFromHome(runtime, isGlobal) {
  * Get the global config directory for OpenCode
  * OpenCode follows XDG Base Directory spec and uses ~/.config/opencode/
  * Priority: OPENCODE_CONFIG_DIR > dirname(OPENCODE_CONFIG) > XDG_CONFIG_HOME/opencode > ~/.config/opencode
+ *
+ * 获取 OpenCode 的全局配置目录
+ * OpenCode 遵循 XDG 基础目录规范，使用 ~/.config/opencode/
+ * 优先级：OPENCODE_CONFIG_DIR > dirname(OPENCODE_CONFIG) > XDG_CONFIG_HOME/opencode > ~/.config/opencode
  */
 function getOpencodeGlobalDir() {
   // 1. Explicit OPENCODE_CONFIG_DIR env var
@@ -191,8 +224,10 @@ function getOpencodeGlobalDir() {
 
 /**
  * Get the global config directory for a runtime
- * @param {string} runtime - 'claude', 'opencode', 'gemini', 'codex', or 'copilot'
- * @param {string|null} explicitDir - Explicit directory from --config-dir flag
+ * 获取运行时的全局配置目录
+ *
+ * @param {string} runtime - 'claude', 'opencode', 'gemini', 'codex', or 'copilot' / 运行时名称
+ * @param {string|null} explicitDir - Explicit directory from --config-dir flag / --config-dir 指定的目录
  */
 function getGlobalDir(runtime, explicitDir = null) {
   if (runtime === 'opencode') {
@@ -293,6 +328,7 @@ const banner = '\n' +
   '  development system for Claude Code, OpenCode, Gemini, Codex, Copilot, Antigravity, Cursor, and Windsurf by TÂCHES.\n';
 
 // Parse --config-dir argument
+// 解析 --config-dir 命令行参数
 function parseConfigDirArg() {
   const configDirIndex = args.findIndex(arg => arg === '--config-dir' || arg === '-c');
   if (configDirIndex !== -1) {
@@ -334,6 +370,10 @@ if (hasHelp) {
 
 /**
  * Expand ~ to home directory (shell doesn't expand in env vars passed to node)
+ * 将 ~ 展开为 home 目录（shell 不会展开传递给 node 的环境变量中的 ~）
+ *
+ * @param {string} filePath - 可能包含 ~ 的文件路径
+ * @returns {string} 展开后的完整路径
  */
 function expandTilde(filePath) {
   if (filePath && filePath.startsWith('~/')) {
@@ -345,15 +385,27 @@ function expandTilde(filePath) {
 /**
  * Build a hook command path using forward slashes for cross-platform compatibility.
  * On Windows, $HOME is not expanded by cmd.exe/PowerShell, so we use the actual path.
+ *
+ * 构建 hook 命令路径，使用正斜杠以保证跨平台兼容性。
+ * 在 Windows 上，$HOME 不会被 cmd.exe/PowerShell 展开，因此使用实际路径。
+ *
+ * @param {string} configDir - 配置目录路径
+ * @param {string} hookName - hook 文件名
+ * @returns {string} 完整的 node 命令字符串
  */
 function buildHookCommand(configDir, hookName) {
   // Use forward slashes for Node.js compatibility on all platforms
+  // 在所有平台上使用正斜杠以保证 Node.js 兼容性
   const hooksPath = configDir.replace(/\\/g, '/') + '/hooks/' + hookName;
   return `node "${hooksPath}"`;
 }
 
 /**
  * Resolve the opencode config file path, preferring .jsonc if it exists.
+ * 解析 opencode 配置文件路径，优先使用 .jsonc 格式。
+ *
+ * @param {string} configDir - OpenCode 配置目录
+ * @returns {string} 配置文件路径
  */
 function resolveOpencodeConfigPath(configDir) {
   const jsoncPath = path.join(configDir, 'opencode.jsonc');
@@ -365,13 +417,17 @@ function resolveOpencodeConfigPath(configDir) {
 
 /**
  * Read and parse settings.json, returning empty object if it doesn't exist
+ * 读取并解析 settings.json，不存在时返回空对象
+ *
+ * @param {string} settingsPath - settings.json 文件路径
+ * @returns {object} 解析后的配置对象
  */
 function readSettings(settingsPath) {
   if (fs.existsSync(settingsPath)) {
     try {
       return JSON.parse(fs.readFileSync(settingsPath, 'utf8'));
     } catch (e) {
-      return {};
+      return {}; // 解析失败返回空对象
     }
   }
   return {};
@@ -379,6 +435,10 @@ function readSettings(settingsPath) {
 
 /**
  * Write settings.json with proper formatting
+ * 以标准格式写入 settings.json
+ *
+ * @param {string} settingsPath - 目标文件路径
+ * @param {object} settings - 要写入的配置对象
  */
 function writeSettings(settingsPath, settings) {
   fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2) + '\n');
@@ -389,8 +449,10 @@ const attributionCache = new Map();
 
 /**
  * Get commit attribution setting for a runtime
- * @param {string} runtime - 'claude', 'opencode', 'gemini', 'codex', or 'copilot'
- * @returns {null|undefined|string} null = remove, undefined = keep default, string = custom
+ * 获取运行时的提交归属设置
+ *
+ * @param {string} runtime - 'claude', 'opencode', 'gemini', 'codex', or 'copilot' / 运行时名称
+ * @returns {null|undefined|string} null = 移除归属, undefined = 保留默认, string = 自定义归属
  */
 function getCommitAttribution(runtime) {
   // Return cached value if available
@@ -435,9 +497,11 @@ function getCommitAttribution(runtime) {
 
 /**
  * Process Co-Authored-By lines based on attribution setting
- * @param {string} content - File content to process
- * @param {null|undefined|string} attribution - null=remove, undefined=keep, string=replace
- * @returns {string} Processed content
+ * 根据归属设置处理 Co-Authored-By 行
+ *
+ * @param {string} content - File content to process / 待处理的文件内容
+ * @param {null|undefined|string} attribution - null=移除, undefined=保留, string=替换
+ * @returns {string} Processed content / 处理后的内容
  */
 function processAttribution(content, attribution) {
   if (attribution === null) {
@@ -455,10 +519,14 @@ function processAttribution(content, attribution) {
 /**
  * Convert Claude Code frontmatter to opencode format
  * - Converts 'allowed-tools:' array to 'permission:' object
- * @param {string} content - Markdown file content with YAML frontmatter
- * @returns {string} - Content with converted frontmatter
+ * 将 Claude Code frontmatter 转换为 opencode 格式
+ * - 将 'allowed-tools:' 数组转换为 'permission:' 对象
+ *
+ * @param {string} content - Markdown file content with YAML frontmatter / 包含 YAML frontmatter 的 Markdown 内容
+ * @returns {string} - Content with converted frontmatter / 转换后的内容
  */
 // Color name to hex mapping for opencode compatibility
+// opencode 颜色名称到十六进制值映射
 const colorNameToHex = {
   cyan: '#00FFFF',
   red: '#FF0000',
@@ -477,6 +545,8 @@ const colorNameToHex = {
 
 // Tool name mapping from Claude Code to OpenCode
 // OpenCode uses lowercase tool names; special mappings for renamed tools
+// Claude Code 到 OpenCode 的工具名称映射
+// OpenCode 使用小写工具名；对重命名的工具进行特殊映射
 const claudeToOpencodeTools = {
   AskUserQuestion: 'question',
   SlashCommand: 'skill',
@@ -487,6 +557,8 @@ const claudeToOpencodeTools = {
 
 // Tool name mapping from Claude Code to Gemini CLI
 // Gemini CLI uses snake_case built-in tool names
+// Claude Code 到 Gemini CLI 的工具名称映射
+// Gemini CLI 使用 snake_case 风格的内置工具名
 const claudeToGeminiTools = {
   Read: 'read_file',
   Write: 'write_file',
@@ -504,6 +576,13 @@ const claudeToGeminiTools = {
  * Convert a Claude Code tool name to OpenCode format
  * - Applies special mappings (AskUserQuestion -> question, etc.)
  * - Converts to lowercase (except MCP tools which keep their format)
+ *
+ * 将 Claude Code 工具名转换为 OpenCode 格式
+ * - 应用特殊映射（AskUserQuestion -> question 等）
+ * - 转换为小写（MCP 工具保持原格式）
+ *
+ * @param {string} claudeTool - Claude Code 工具名
+ * @returns {string} OpenCode 工具名
  */
 function convertToolName(claudeTool) {
   // Check for special mapping first
@@ -523,7 +602,14 @@ function convertToolName(claudeTool) {
  * - Applies Claude→Gemini mapping (Read→read_file, Bash→run_shell_command, etc.)
  * - Filters out MCP tools (mcp__*) — they are auto-discovered at runtime in Gemini
  * - Filters out Task — agents are auto-registered as tools in Gemini
- * @returns {string|null} Gemini tool name, or null if tool should be excluded
+ *
+ * 将 Claude Code 工具名转换为 Gemini CLI 格式
+ * - 应用 Claude→Gemini 映射（Read→read_file, Bash→run_shell_command 等）
+ * - 过滤掉 MCP 工具（mcp__*）— Gemini 运行时会自动发现
+ * - 过滤掉 Task — agents 在 Gemini 中自动注册为工具
+ *
+ * @param {string} claudeTool - Claude Code 工具名
+ * @returns {string|null} Gemini 工具名，或 null（表示应排除此工具）
  */
 function convertGeminiToolName(claudeTool) {
   // MCP tools: exclude — auto-discovered from mcpServers config at runtime
@@ -547,6 +633,14 @@ function convertGeminiToolName(claudeTool) {
  * - Applies explicit mapping from claudeToCopilotTools
  * - Handles mcp__context7__* prefix → io.github.upstash/context7/*
  * - Falls back to lowercase for unknown tools
+ *
+ * 将 Claude Code 工具名转换为 GitHub Copilot 格式。
+ * - 应用 claudeToCopilotTools 显式映射
+ * - 处理 mcp__context7__* 前缀 → io.github.upstash/context7/*
+ * - 未知工具回退为小写
+ *
+ * @param {string} claudeTool - Claude Code 工具名
+ * @returns {string} Copilot 工具名
  */
 function convertCopilotToolName(claudeTool) {
   // mcp__context7__* wildcard → io.github.upstash/context7/*
@@ -567,12 +661,20 @@ function convertCopilotToolName(claudeTool) {
  *   Global: ~/.claude/ → ~/.copilot/, ./.claude/ → ./.github/
  *   Local:  ~/.claude/ → ./.github/, ./.claude/ → ./.github/
  * Applied to ALL Copilot content (skills, agents, engine files).
- * @param {string} content - Source content to convert
- * @param {boolean} [isGlobal=false] - Whether this is a global install
+ *
+ * 应用 Copilot 专用的内容转换 — CONV-06（路径）+ CONV-07（命令名）。
+ * 路径映射取决于安装模式：
+ *   全局: ~/.claude/ → ~/.copilot/, ./.claude/ → ./.github/
+ *   本地: ~/.claude/ → ./.github/, ./.claude/ → ./.github/
+ * 应用于所有 Copilot 内容（skills, agents, engine 文件）。
+ *
+ * @param {string} content - Source content to convert / 待转换的源内容
+ * @param {boolean} [isGlobal=false] - Whether this is a global install / 是否为全局安装
  */
 function convertClaudeToCopilotContent(content, isGlobal = false) {
   let c = content;
   // CONV-06: Path replacement — most specific first to avoid substring matches
+  // CONV-06: 路径替换 — 最具体的路径优先，避免子串匹配错误
   if (isGlobal) {
     c = c.replace(/\$HOME\/\.claude\//g, '$HOME/.copilot/');
     c = c.replace(/~\/\.claude\//g, '~/.copilot/');
@@ -583,8 +685,10 @@ function convertClaudeToCopilotContent(content, isGlobal = false) {
   c = c.replace(/\.\/\.claude\//g, './.github/');
   c = c.replace(/\.claude\//g, '.github/');
   // CONV-07: Command name conversion (all gsd: references → gsd-)
+  // CONV-07: 命令名转换（所有 gsd: 引用 → gsd-）
   c = c.replace(/gsd:/g, 'gsd-');
   // Runtime-neutral agent name replacement (#766)
+  // 运行时无关的 agent 名称替换（#766）
   c = neutralizeAgentReferences(c, 'copilot-instructions.md');
   return c;
 }
@@ -593,6 +697,10 @@ function convertClaudeToCopilotContent(content, isGlobal = false) {
  * Convert a Claude command (.md) to a Copilot skill (SKILL.md).
  * Transforms frontmatter only — body passes through with CONV-06/07 applied.
  * Skills keep original tool names (no mapping) per CONTEXT.md decision.
+ *
+ * 将 Claude command (.md) 转换为 Copilot skill (SKILL.md)。
+ * 仅转换 frontmatter — 正文直接传递并应用 CONV-06/07。
+ * Skills 保留原始工具名称（不做映射），遵循 CONTEXT.md 决策。
  */
 function convertClaudeCommandToCopilotSkill(content, skillName, isGlobal = false) {
   const converted = convertClaudeToCopilotContent(content, isGlobal);
@@ -627,6 +735,10 @@ function convertClaudeCommandToCopilotSkill(content, skillName, isGlobal = false
  * Convert a Claude agent (.md) to a Copilot agent (.agent.md).
  * Applies tool mapping + deduplication, formats tools as JSON array.
  * CONV-04: JSON array format. CONV-05: Tool name mapping.
+ *
+ * 将 Claude agent (.md) 转换为 Copilot agent (.agent.md)。
+ * 应用工具映射 + 去重，以 JSON 数组格式格式化工具列表。
+ * CONV-04: JSON 数组格式。CONV-05: 工具名称映射。
  */
 function convertClaudeAgentToCopilotAgent(content, isGlobal = false) {
   const converted = convertClaudeToCopilotContent(content, isGlobal);
@@ -723,22 +835,43 @@ function convertClaudeAgentToAntigravityAgent(content, isGlobal = false) {
   return `${fm}\n${body}`;
 }
 
+/**
+ * 将多行文本压缩为单行（合并空白字符）
+ * @param {string} value - 输入文本
+ * @returns {string} 单行文本
+ */
 function toSingleLine(value) {
   return value.replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * 对 YAML 值进行 JSON 风格引用（确保特殊字符安全）
+ * @param {string} value - 待引用的值
+ * @returns {string} 带引号的字符串
+ */
 function yamlQuote(value) {
   return JSON.stringify(value);
 }
 
+/**
+ * 对 YAML 标识符进行安全处理（简单标识符不加引号）
+ * @param {string} value - 标识符值
+ * @returns {string} 安全的标识符或引用后的字符串
+ */
 function yamlIdentifier(value) {
   const text = String(value).trim();
+  // 简单标识符（字母数字开头，仅含字母数字和连字符）不需要引号
   if (/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(text)) {
     return text;
   }
   return yamlQuote(text);
 }
 
+/**
+ * 从 Markdown 内容中提取 YAML frontmatter 和正文
+ * @param {string} content - 包含 frontmatter 的 Markdown 内容
+ * @returns {{frontmatter: string|null, body: string}} frontmatter 和正文的分离结果
+ */
 function extractFrontmatterAndBody(content) {
   if (!content.startsWith('---')) {
     return { frontmatter: null, body: content };
@@ -755,6 +888,12 @@ function extractFrontmatterAndBody(content) {
   };
 }
 
+/**
+ * 从 frontmatter 中提取指定字段的值
+ * @param {string} frontmatter - YAML frontmatter 字符串
+ * @param {string} fieldName - 字段名称
+ * @returns {string|null} 字段值，不存在返回 null
+ */
 function extractFrontmatterField(frontmatter, fieldName) {
   const regex = new RegExp(`^${fieldName}:\\s*(.+)$`, 'm');
   const match = frontmatter.match(regex);
@@ -3297,6 +3436,13 @@ function validateHookFields(settings) {
  * @param {boolean} isGlobal - Whether to uninstall from global or local
  * @param {string} runtime - Target runtime ('claude', 'opencode', 'gemini', 'codex', 'copilot')
  */
+/**
+ * 卸载指定运行时的 GSD 安装
+ * 移除 hooks、commands、agents、skills、settings 配置等所有 GSD 相关文件
+ *
+ * @param {boolean} isGlobal - 是否为全局安装
+ * @param {string} runtime - 运行时名称（'claude', 'opencode', 'gemini' 等）
+ */
 function uninstall(isGlobal, runtime = 'claude') {
   const isOpencode = runtime === 'opencode';
   const isCodex = runtime === 'codex';
@@ -3307,6 +3453,7 @@ function uninstall(isGlobal, runtime = 'claude') {
   const dirName = getDirName(runtime);
 
   // Get the target directory based on runtime and install type
+  // 根据运行时和安装类型获取目标目录
   const targetDir = isGlobal
     ? getGlobalDir(runtime, explicitConfigDir)
     : path.join(process.cwd(), dirName);
@@ -4050,6 +4197,14 @@ function reportLocalPatches(configDir, runtime = 'claude') {
   return meta.files || [];
 }
 
+/**
+ * 为指定运行时安装 GSD
+ * 将 hooks、commands、agents、skills 等文件复制到目标配置目录，
+ * 并修改运行时的 settings.json 配置。
+ *
+ * @param {boolean} isGlobal - 是否为全局安装
+ * @param {string} runtime - 运行时名称（'claude', 'opencode', 'gemini' 等）
+ */
 function install(isGlobal, runtime = 'claude') {
   const isOpencode = runtime === 'opencode';
   const isGemini = runtime === 'gemini';
@@ -4062,6 +4217,7 @@ function install(isGlobal, runtime = 'claude') {
   const src = path.join(__dirname, '..');
 
   // Get the target directory based on runtime and install type
+  // 根据运行时和安装类型获取目标目录
   const targetDir = isGlobal
     ? getGlobalDir(runtime, explicitConfigDir)
     : path.join(process.cwd(), dirName);
@@ -4075,6 +4231,11 @@ function install(isGlobal, runtime = 'claude') {
   // For global installs: use $HOME/ so paths expand correctly inside double-quoted
   // shell commands (~ does NOT expand inside double quotes, causing MODULE_NOT_FOUND).
   // For local installs: use resolved absolute path (may be outside $HOME).
+  // Markdown 内容中文件引用的路径前缀（如 gsd-tools.cjs）。
+  // 替换 $HOME/.claude/ 或 ~/.claude/，结果为 <pathPrefix>get-shit-done/bin/...
+  // 全局安装：使用 $HOME/，使路径在双引号 shell 命令中正确展开
+  // （~ 在双引号内不会展开，会导致 MODULE_NOT_FOUND）。
+  // 本地安装：使用解析后的绝对路径（可能在 $HOME 之外）。
   const resolvedTarget = path.resolve(targetDir).replace(/\\/g, '/');
   const homeDir = os.homedir().replace(/\\/g, '/');
   const pathPrefix = isGlobal && resolvedTarget.startsWith(homeDir)
@@ -4692,7 +4853,9 @@ function handleStatusline(settings, isInteractive, callback) {
 
 /**
  * Install the GSD SDK globally via npm.
- * @returns {boolean} true if install succeeded
+ * 通过 npm 全局安装 GSD SDK。
+ *
+ * @returns {boolean} true if install succeeded / 安装成功返回 true
  */
 function installSdk() {
   const sdkVersion = pkg.version;
@@ -4713,7 +4876,10 @@ function installSdk() {
 /**
  * Prompt the user to optionally install the GSD SDK.
  * Called after runtime installation completes.
- * @param {Function} callback - called with true/false
+ * 交互式提示用户是否安装 GSD SDK。
+ * 在运行时安装完成后调用。
+ *
+ * @param {Function} callback - 回调函数，接收 true/false 参数
  */
 function promptSdk(callback) {
   if (!process.stdin.isTTY) {
@@ -4757,6 +4923,9 @@ function promptSdk(callback) {
 
 /**
  * Prompt for runtime selection
+ * 交互式提示用户选择目标运行时
+ *
+ * @param {Function} callback - 回调函数，接收选中的运行时数组
  */
 function promptRuntime(callback) {
   const rl = readline.createInterface({
@@ -4826,6 +4995,9 @@ function promptRuntime(callback) {
 
 /**
  * Prompt for install location
+ * 交互式提示用户选择安装位置（全局或本地）
+ *
+ * @param {string[]} runtimes - 已选择的运行时列表
  */
 function promptLocation(runtimes) {
   if (!process.stdin.isTTY) {
@@ -4871,6 +5043,11 @@ function promptLocation(runtimes) {
 
 /**
  * Install GSD for all selected runtimes
+ * 为所有选中的运行时安装 GSD
+ *
+ * @param {string[]} runtimes - 运行时列表
+ * @param {boolean} isGlobal - 是否为全局安装
+ * @param {boolean} isInteractive - 是否为交互式模式
  */
 function installAllRuntimes(runtimes, isGlobal, isInteractive) {
   const results = [];
@@ -4921,6 +5098,7 @@ function installAllRuntimes(runtimes, isGlobal, isInteractive) {
 }
 
 // Test-only exports — skip main logic when loaded as a module for testing
+// 测试专用导出 — 作为模块加载时跳过主逻辑
 if (process.env.GSD_TEST_MODE) {
   module.exports = {
     yamlIdentifier,
@@ -4969,14 +5147,18 @@ if (process.env.GSD_TEST_MODE) {
   };
 } else {
 
-// Main logic
+// Main logic / 主逻辑
+// 根据命令行参数决定安装/卸载行为
 if (hasGlobal && hasLocal) {
+  // 不能同时指定 --global 和 --local
   console.error(`  ${yellow}Cannot specify both --global and --local${reset}`);
   process.exit(1);
 } else if (explicitConfigDir && hasLocal) {
+  // --config-dir 与 --local 不能同时使用
   console.error(`  ${yellow}Cannot use --config-dir with --local${reset}`);
   process.exit(1);
 } else if (hasUninstall) {
+  // 卸载模式：需要指定 --global 或 --local
   if (!hasGlobal && !hasLocal) {
     console.error(`  ${yellow}--uninstall requires --global or --local${reset}`);
     process.exit(1);
@@ -4986,20 +5168,24 @@ if (hasGlobal && hasLocal) {
     uninstall(hasGlobal, runtime);
   }
 } else if (selectedRuntimes.length > 0) {
+  // 已通过标志选择运行时
   if (!hasGlobal && !hasLocal) {
-    promptLocation(selectedRuntimes);
+    promptLocation(selectedRuntimes); // 未指定位置，交互式询问
   } else {
     installAllRuntimes(selectedRuntimes, hasGlobal, false);
   }
 } else if (hasGlobal || hasLocal) {
   // Default to Claude if no runtime specified but location is
+  // 指定了位置但未指定运行时，默认使用 Claude
   installAllRuntimes(['claude'], hasGlobal, false);
 } else {
-  // Interactive
+  // Interactive / 交互式模式
   if (!process.stdin.isTTY) {
+    // 非交互式终端，默认全局安装 Claude Code
     console.log(`  ${yellow}Non-interactive terminal detected, defaulting to Claude Code global install${reset}\n`);
     installAllRuntimes(['claude'], true, false);
   } else {
+    // 交互式提示选择运行时和安装位置
     promptRuntime((runtimes) => {
       promptLocation(runtimes);
     });

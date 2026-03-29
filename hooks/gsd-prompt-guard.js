@@ -10,11 +10,22 @@
 // Why advisory-only: Blocking would prevent legitimate workflow operations.
 // The goal is to surface suspicious content so the orchestrator can inspect it,
 // not to create false-positive deadlocks.
+//
+// GSD 提示词注入防护 — PreToolUse hook
+// 扫描写入 .planning/ 目录的文件内容，检测提示词注入模式。
+// 纵深防御：在注入指令进入 Agent 上下文之前捕获它们。
+//
+// 触发条件：Write 和 Edit 工具调用，目标为 .planning/ 文件
+// 执行动作：建议性警告（不阻断）— 记录检测结果以供排查
+//
+// 仅为建议的原因：阻断会妨碍正常工作流操作。
+// 目标是将可疑内容暴露给编排器检查，而非制造误报死锁。
 
 const fs = require('fs');
 const path = require('path');
 
 // Prompt injection patterns (subset of security.cjs patterns, inlined for hook independence)
+// 提示词注入检测模式（security.cjs 模式的子集，内联以保证 hook 独立性）
 const INJECTION_PATTERNS = [
   /ignore\s+(all\s+)?previous\s+instructions/i,
   /ignore\s+(all\s+)?above\s+instructions/i,
@@ -32,6 +43,7 @@ const INJECTION_PATTERNS = [
 ];
 
 let input = '';
+// 超时守卫：3 秒内 stdin 未关闭则静默退出
 const stdinTimeout = setTimeout(() => process.exit(0), 3000);
 process.stdin.setEncoding('utf8');
 process.stdin.on('data', chunk => input += chunk);
@@ -42,6 +54,7 @@ process.stdin.on('end', () => {
     const toolName = data.tool_name;
 
     // Only scan Write and Edit operations
+    // 仅扫描 Write 和 Edit 操作
     if (toolName !== 'Write' && toolName !== 'Edit') {
       process.exit(0);
     }
@@ -49,17 +62,20 @@ process.stdin.on('end', () => {
     const filePath = data.tool_input?.file_path || '';
 
     // Only scan files going into .planning/ (agent context files)
+    // 仅扫描写入 .planning/ 目录的文件（Agent 上下文文件）
     if (!filePath.includes('.planning/') && !filePath.includes('.planning\\')) {
       process.exit(0);
     }
 
     // Get the content being written
+    // 获取待写入的内容
     const content = data.tool_input?.content || data.tool_input?.new_string || '';
     if (!content) {
       process.exit(0);
     }
 
     // Scan for injection patterns
+    // 扫描注入模式
     const findings = [];
     for (const pattern of INJECTION_PATTERNS) {
       if (pattern.test(content)) {
@@ -68,15 +84,17 @@ process.stdin.on('end', () => {
     }
 
     // Check for suspicious invisible Unicode
+    // 检查可疑的不可见 Unicode 字符
     if (/[\u200B-\u200F\u2028-\u202F\uFEFF\u00AD]/.test(content)) {
       findings.push('invisible-unicode-characters');
     }
 
     if (findings.length === 0) {
-      process.exit(0);
+      process.exit(0); // 未发现注入模式，安全退出
     }
 
     // Advisory warning — does not block the operation
+    // 建议性警告 — 不阻断操作
     const output = {
       hookSpecificOutput: {
         hookEventName: 'PreToolUse',
