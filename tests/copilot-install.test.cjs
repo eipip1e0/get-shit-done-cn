@@ -615,7 +615,7 @@ describe('copyCommandsAsCopilotSkills', () => {
     const dirs = fs.readdirSync(tempDir, { withFileTypes: true })
       .filter(e => e.isDirectory() && e.name.startsWith('gsd-'));
     const expectedSkillCount = fs.readdirSync(path.join(__dirname, '..', 'commands', 'gsd'))
-      .filter(f => f.endsWith('.md')).length;
+      .filter(f => f.endsWith('.md') && !f.includes('.zh-CN.')).length;
     assert.strictEqual(dirs.length, expectedSkillCount, `expected ${expectedSkillCount} skill folders, got ${dirs.length}`);
   });
 
@@ -721,9 +721,9 @@ describe('Copilot agent conversion - real files', () => {
 
   test('all 18 agents convert without error', () => {
     const agents = fs.readdirSync(agentsSrc)
-      .filter(f => f.startsWith('gsd-') && f.endsWith('.md'));
+      .filter(f => f.startsWith('gsd-') && f.endsWith('.md') && !f.includes('.zh-CN.'));
     const expectedAgentCount = fs.readdirSync(agentsSrc)
-      .filter(f => f.startsWith('gsd-') && f.endsWith('.md')).length;
+      .filter(f => f.startsWith('gsd-') && f.endsWith('.md') && !f.includes('.zh-CN.')).length;
     assert.strictEqual(agents.length, expectedAgentCount, `expected ${expectedAgentCount} agents, got ${agents.length}`);
 
     for (const agentFile of agents) {
@@ -1092,9 +1092,9 @@ const crypto = require('crypto');
 
 const INSTALL_PATH = path.join(__dirname, '..', 'bin', 'install.js');
 const EXPECTED_SKILLS = fs.readdirSync(path.join(__dirname, '..', 'commands', 'gsd'))
-  .filter(f => f.endsWith('.md')).length;
+  .filter(f => f.endsWith('.md') && !f.includes('.zh-CN.')).length;
 const EXPECTED_AGENTS = fs.readdirSync(path.join(__dirname, '..', 'agents'))
-  .filter(f => f.startsWith('gsd-') && f.endsWith('.md')).length;
+  .filter(f => f.startsWith('gsd-') && f.endsWith('.md') && !f.includes('.zh-CN.')).length;
 
 function runCopilotInstall(cwd) {
   const env = { ...process.env };
