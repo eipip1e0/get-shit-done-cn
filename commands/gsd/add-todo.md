@@ -1,7 +1,7 @@
 ---
 name: gsd:add-todo
-description: Capture idea or task as todo from current conversation context
-argument-hint: [optional description]
+description: 从当前会话上下文中捕获想法或任务为 todo
+argument-hint: [可选描述]
 allowed-tools:
   - Read
   - Write
@@ -10,16 +10,16 @@ allowed-tools:
 ---
 
 <objective>
-Capture an idea, task, or issue that surfaces during a GSD session as a structured todo for later work.
+在 GSD 会话中出现的想法、任务或问题作为结构化 todo 捕获，以便后续处理。
 
-Routes to the add-todo workflow which handles:
-- Directory structure creation
-- Content extraction from arguments or conversation
-- Area inference from file paths
-- Duplicate detection and resolution
-- Todo file creation with frontmatter
-- STATE.md updates
-- Git commits
+路由到 add-todo workflow，该 workflow 处理以下内容：
+- 目录结构创建
+- 从参数或会话中提取内容
+- 从文件路径推断区域
+- 重复检测与处理
+- 使用 frontmatter 创建 todo 文件
+- STATE.md 更新
+- Git 提交
 </objective>
 
 <execution_context>
@@ -27,21 +27,21 @@ Routes to the add-todo workflow which handles:
 </execution_context>
 
 <context>
-Arguments: $ARGUMENTS (optional todo description)
+参数：$ARGUMENTS（可选的 todo 描述）
 
-State is resolved in-workflow via `init todos` and targeted reads.
+State 在 workflow 内通过 `init todos` 和定向读取解析。
 </context>
 
 <process>
-**Follow the add-todo workflow** from `@~/.claude/get-shit-done/workflows/add-todo.md`.
+**按照 add-todo workflow 执行**，来自 `@~/.claude/get-shit-done/workflows/add-todo.md`。
 
-The workflow handles all logic including:
-1. Directory ensuring
-2. Existing area checking
-3. Content extraction (arguments or conversation)
-4. Area inference
-5. Duplicate checking
-6. File creation with slug generation
-7. STATE.md updates
-8. Git commits
+该 workflow 处理所有逻辑，包括：
+1. 目录确保
+2. 已有区域检查
+3. 内容提取（参数或会话）
+4. 区域推断
+5. 重复检查
+6. 使用 slug 生成创建文件
+7. STATE.md 更新
+8. Git 提交
 </process>

@@ -1,352 +1,352 @@
-# Phase Context Template
+# Phase Context 模板
 
-Template for `.planning/phases/XX-name/{phase_num}-CONTEXT.md` - captures implementation decisions for a phase.
+用于 `.planning/phases/XX-name/{phase_num}-CONTEXT.md` 的模板 — 记录 phase 的实现决策。
 
-**Purpose:** Document decisions that downstream agents need. Researcher uses this to know WHAT to investigate. Planner uses this to know WHAT choices are locked vs flexible.
+**目的：** 记录下游 agents 需要的决策。Researcher 使用它来知道要调查什么。Planner 使用它来知道哪些选择是锁定的、哪些是灵活的。
 
-**Key principle:** Categories are NOT predefined. They emerge from what was actually discussed for THIS phase. A CLI phase has CLI-relevant sections, a UI phase has UI-relevant sections.
+**关键原则：** 分类不是预定义的。它们从本 phase 实际讨论的内容中产生。CLI phase 有 CLI 相关的部分，UI phase 有 UI 相关的部分。
 
-**Downstream consumers:**
-- `gsd-phase-researcher` — Reads decisions to focus research (e.g., "card layout" → research card component patterns)
-- `gsd-planner` — Reads decisions to create specific tasks (e.g., "infinite scroll" → task includes virtualization)
+**下游消费者：**
+- `gsd-phase-researcher` — 读取决策以聚焦调查（例如，"card layout" → 调查 card 组件模式）
+- `gsd-planner` — 读取决策以创建具体任务（例如，"infinite scroll" → 任务包含虚拟化）
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
-# Phase [X]: [Name] - Context
+# Phase [X]: [名称] - Context
 
-**Gathered:** [date]
-**Status:** Ready for planning
+**收集日期：** [date]
+**状态：** 准备就绪，可供规划
 
 <domain>
-## Phase Boundary
+## Phase 边界
 
-[Clear statement of what this phase delivers — the scope anchor. This comes from ROADMAP.md and is fixed. Discussion clarifies implementation within this boundary.]
+[清晰描述本 phase 交付什么 — 范围锚点。来自 ROADMAP.md，固定不变。讨论在此边界内澄清实现。]
 
 </domain>
 
 <decisions>
-## Implementation Decisions
+## 实现决策
 
-### [Area 1 that was discussed]
-- **D-01:** [Specific decision made]
-- **D-02:** [Another decision if applicable]
+### [讨论的区域 1]
+- **D-01：** [做出的具体决策]
+- **D-02：** [另一决策（如适用）]
 
-### [Area 2 that was discussed]
-- **D-03:** [Specific decision made]
+### [讨论的区域 2]
+- **D-03：** [做出的具体决策]
 
-### [Area 3 that was discussed]
-- **D-04:** [Specific decision made]
+### [讨论的区域 3]
+- **D-04：** [做出的具体决策]
 
-### Claude's Discretion
-[Areas where user explicitly said "you decide" — Claude has flexibility here during planning/implementation]
+### Claude 自行决定
+[用户明确说 "你决定" 的领域 — Claude 在 planning/implementation 期间有灵活性]
 
 </decisions>
 
 <specifics>
-## Specific Ideas
+## 具体想法
 
-[Any particular references, examples, or "I want it like X" moments from discussion. Product references, specific behaviors, interaction patterns.]
+[讨论中的任何特定引用、示例或 "我想要像 X 那样" 的时刻。产品引用、特定行为、交互模式。]
 
-[If none: "No specific requirements — open to standard approaches"]
+[如果没有：「没有具体要求 — 对标准方案持开放态度」]
 
 </specifics>
 
 <canonical_refs>
-## Canonical References
+## 规范引用
 
-**Downstream agents MUST read these before planning or implementing.**
+**下游 agents 在 planning 或 implementing 之前必须阅读这些。**
 
-[List every spec, ADR, feature doc, or design doc that defines requirements or constraints for this phase. Use full relative paths so agents can read them directly. Group by topic area when the phase has multiple concerns.]
+[列出定义本 phase 需求或约束的每个 spec、ADR、feature doc 或 design doc。使用完整相对路径以便 agents 可以直接读取。当 phase 有多个关注点时按主题分组。]
 
-### [Topic area 1]
-- `path/to/spec-or-adr.md` — [What this doc decides/defines that's relevant]
-- `path/to/doc.md` §N — [Specific section and what it covers]
+### [主题区域 1]
+- `path/to/spec-or-adr.md` — [此文档决定/定义的与本 phase 相关的内容]
+- `path/to/doc.md` §N — [具体章节及其覆盖内容]
 
-### [Topic area 2]
-- `path/to/feature-doc.md` — [What capability this defines]
+### [主题区域 2]
+- `path/to/feature-doc.md` — [此文档定义的功能]
 
-[If the project has no external specs: "No external specs — requirements are fully captured in decisions above"]
+[如果项目没有外部 spec：「没有外部 spec — 需求完全在上述决策中捕获」]
 
 </canonical_refs>
 
 <code_context>
-## Existing Code Insights
+## 现有代码洞察
 
-### Reusable Assets
-- [Component/hook/utility]: [How it could be used in this phase]
+### 可复用资产
+- [组件/hook/工具]：[如何在本 phase 中使用]
 
-### Established Patterns
-- [Pattern]: [How it constrains/enables this phase]
+### 已建立的模式
+- [模式]：[如何约束/支持本 phase]
 
-### Integration Points
-- [Where new code connects to existing system]
+### 集成点
+- [新代码连接到现有系统的位置]
 
 </code_context>
 
 <deferred>
-## Deferred Ideas
+## 延迟的想法
 
-[Ideas that came up during discussion but belong in other phases. Captured here so they're not lost, but explicitly out of scope for this phase.]
+[讨论中出现但属于其他 phase 的想法。在此捕获以免丢失，但明确不在本 phase 范围内。]
 
-[If none: "None — discussion stayed within phase scope"]
+[如果没有：「无 — 讨论保持在 phase 范围内」]
 
 </deferred>
 
 ---
 
 *Phase: XX-name*
-*Context gathered: [date]*
+*Context 收集日期: [date]*
 ```
 
 <good_examples>
 
-**Example 1: Visual feature (Post Feed)**
+**示例 1：视觉功能（帖子 Feed）**
 
 ```markdown
 # Phase 3: Post Feed - Context
 
-**Gathered:** 2025-01-20
-**Status:** Ready for planning
+**收集日期：** 2025-01-20
+**状态：** 准备就绪，可供规划
 
 <domain>
-## Phase Boundary
+## Phase 边界
 
-Display posts from followed users in a scrollable feed. Users can view posts and see engagement counts. Creating posts and interactions are separate phases.
+在可滚动的 feed 中显示来自关注用户的帖子。用户可以查看帖子并查看互动计数。创建帖子和交互是单独的 phase。
 
 </domain>
 
 <decisions>
-## Implementation Decisions
+## 实现决策
 
-### Layout style
-- Card-based layout, not timeline or list
-- Each card shows: author avatar, name, timestamp, full post content, reaction counts
-- Cards have subtle shadows, rounded corners — modern feel
+### 布局风格
+- 基于卡片的布局，不是时间线或列表
+- 每张卡片显示：作者头像、名称、时间戳、完整帖子内容、反应计数
+- 卡片有微妙的阴影、圆角 — 现代感
 
-### Loading behavior
-- Infinite scroll, not pagination
-- Pull-to-refresh on mobile
-- New posts indicator at top ("3 new posts") rather than auto-inserting
+### 加载行为
+- 无限滚动，非分页
+- 移动端下拉刷新
+- 顶部新帖子指示器（"3 条新帖子"）而非自动插入
 
-### Empty state
-- Friendly illustration + "Follow people to see posts here"
-- Suggest 3-5 accounts to follow based on interests
+### 空状态
+- 友好的插图 + "关注的人才能看到帖子"
+- 根据兴趣推荐 3-5 个可关注的账户
 
-### Claude's Discretion
-- Loading skeleton design
-- Exact spacing and typography
-- Error state handling
+### Claude 自行决定
+- 加载骨架设计
+- 精确的间距和排版
+- 错误状态处理
 
 </decisions>
 
 <canonical_refs>
-## Canonical References
+## 规范引用
 
-### Feed display
-- `docs/features/social-feed.md` — Feed requirements, post card fields, engagement display rules
-- `docs/decisions/adr-012-infinite-scroll.md` — Scroll strategy decision, virtualization requirements
+### Feed 显示
+- `docs/features/social-feed.md` — Feed 需求、帖子卡片字段、互动显示规则
+- `docs/decisions/adr-012-infinite-scroll.md` — 滚动策略决策、虚拟化需求
 
-### Empty states
-- `docs/design/empty-states.md` — Empty state patterns, illustration guidelines
+### 空状态
+- `docs/design/empty-states.md` — 空状态模式、插图指南
 
 </canonical_refs>
 
 <specifics>
-## Specific Ideas
+## 具体想法
 
-- "I like how Twitter shows the new posts indicator without disrupting your scroll position"
-- Cards should feel like Linear's issue cards — clean, not cluttered
+- "我喜欢 Twitter 显示新帖子指示器的方式，不打断滚动位置"
+- 卡片应该像 Linear 的 issue 卡片那样 — 干净、不杂乱
 
 </specifics>
 
 <deferred>
-## Deferred Ideas
+## 延迟的想法
 
-- Commenting on posts — Phase 5
-- Bookmarking posts — add to backlog
+- 评论帖子 — Phase 5
+- 收藏帖子 — 添加到 backlog
 
 </deferred>
 
 ---
 
 *Phase: 03-post-feed*
-*Context gathered: 2025-01-20*
+*Context 收集日期: 2025-01-20*
 ```
 
-**Example 2: CLI tool (Database backup)**
+**示例 2：CLI 工具（数据库备份）**
 
 ```markdown
 # Phase 2: Backup Command - Context
 
-**Gathered:** 2025-01-20
-**Status:** Ready for planning
+**收集日期：** 2025-01-20
+**状态：** 准备就绪，可供规划
 
 <domain>
-## Phase Boundary
+## Phase 边界
 
-CLI command to backup database to local file or S3. Supports full and incremental backups. Restore command is a separate phase.
+CLI 命令将数据库备份到本地文件或 S3。支持全量和增量备份。还原命令是单独的 phase。
 
 </domain>
 
 <decisions>
-## Implementation Decisions
+## 实现决策
 
-### Output format
-- JSON for programmatic use, table format for humans
-- Default to table, --json flag for JSON
-- Verbose mode (-v) shows progress, silent by default
+### 输出格式
+- JSON 供程序使用，表格格式供人类使用
+- 默认为表格，--json 标志用于 JSON
+- 详细模式（-v）显示进度，默认静默
 
-### Flag design
-- Short flags for common options: -o (output), -v (verbose), -f (force)
-- Long flags for clarity: --incremental, --compress, --encrypt
-- Required: database connection string (positional or --db)
+### 标志设计
+- 常用选项的短标志：-o（输出）、-v（详细）、-f（强制）
+- 清晰的长标志：--incremental、--compress、--encrypt
+- 必需：数据库连接字符串（位置参数或 --db）
 
-### Error recovery
-- Retry 3 times on network failure, then fail with clear message
-- --no-retry flag to fail fast
-- Partial backups are deleted on failure (no corrupt files)
+### 错误恢复
+- 网络故障时重试 3 次，然后以清晰消息失败
+- --no-retry 标志快速失败
+- 失败时删除部分备份（无损坏文件）
 
-### Claude's Discretion
-- Exact progress bar implementation
-- Compression algorithm choice
-- Temp file handling
+### Claude 自行决定
+- 精确的进度条实现
+- 压缩算法选择
+- 临时文件处理
 
 </decisions>
 
 <canonical_refs>
-## Canonical References
+## 规范引用
 
-### Backup CLI
-- `docs/features/backup-restore.md` — Backup requirements, supported backends, encryption spec
-- `docs/decisions/adr-007-cli-conventions.md` — Flag naming, exit codes, output format standards
+### 备份 CLI
+- `docs/features/backup-restore.md` — 备份需求、支持的后端、加密 spec
+- `docs/decisions/adr-007-cli-conventions.md` — 标志命名、退出码、输出格式标准
 
 </canonical_refs>
 
 <specifics>
-## Specific Ideas
+## 具体想法
 
-- "I want it to feel like pg_dump — familiar to database people"
-- Should work in CI pipelines (exit codes, no interactive prompts)
+- "我希望它像 pg_dump — 数据库人员熟悉"
+- 应该在 CI pipeline 中工作（退出码、无交互式提示）
 
 </specifics>
 
 <deferred>
-## Deferred Ideas
+## 延迟的想法
 
-- Scheduled backups — separate phase
-- Backup rotation/retention — add to backlog
+- 定时备份 — 单独的 phase
+- 备份轮换/保留 — 添加到 backlog
 
 </deferred>
 
 ---
 
 *Phase: 02-backup-command*
-*Context gathered: 2025-01-20*
+*Context 收集日期: 2025-01-20*
 ```
 
-**Example 3: Organization task (Photo library)**
+**示例 3：组织任务（照片库）**
 
 ```markdown
 # Phase 1: Photo Organization - Context
 
-**Gathered:** 2025-01-20
-**Status:** Ready for planning
+**收集日期：** 2025-01-20
+**状态：** 准备就绪，可供规划
 
 <domain>
-## Phase Boundary
+## Phase 边界
 
-Organize existing photo library into structured folders. Handle duplicates and apply consistent naming. Tagging and search are separate phases.
+将现有照片库组织到结构化文件夹中。处理重复项并应用一致的命名。标记和搜索是单独的 phase。
 
 </domain>
 
 <decisions>
-## Implementation Decisions
+## 实现决策
 
-### Grouping criteria
-- Primary grouping by year, then by month
-- Events detected by time clustering (photos within 2 hours = same event)
-- Event folders named by date + location if available
+### 分组标准
+- 按年份、然后按月份主分组
+- 通过时间聚类检测事件（2 小时内的照片 = 同一事件）
+- 事件文件夹以日期 + 位置（如有）命名
 
-### Duplicate handling
-- Keep highest resolution version
-- Move duplicates to _duplicates folder (don't delete)
-- Log all duplicate decisions for review
+### 重复处理
+- 保留最高分辨率版本
+- 将重复项移动到 _duplicates 文件夹（不删除）
+- 记录所有重复决策以供审查
 
-### Naming convention
-- Format: YYYY-MM-DD_HH-MM-SS_originalname.ext
-- Preserve original filename as suffix for searchability
-- Handle name collisions with incrementing suffix
+### 命名规范
+- 格式：YYYY-MM-DD_HH-MM-SS_原始名称.ext
+- 保留原始文件名作为后缀以方便搜索
+- 使用递增后缀处理名称冲突
 
-### Claude's Discretion
-- Exact clustering algorithm
-- How to handle photos with no EXIF data
-- Folder emoji usage
+### Claude 自行决定
+- 精确的聚类算法
+- 如何处理没有 EXIF 数据的照片
+- 文件夹 emoji 使用
 
 </decisions>
 
 <canonical_refs>
-## Canonical References
+## 规范引用
 
-### Organization rules
-- `docs/features/photo-organization.md` — Grouping rules, duplicate policy, naming spec
-- `docs/decisions/adr-003-exif-handling.md` — EXIF extraction strategy, fallback for missing metadata
+### 组织规则
+- `docs/features/photo-organization.md` — 分组规则、重复策略、命名 spec
+- `docs/decisions/adr-003-exif-handling.md` — EXIF 提取策略、缺失元数据的回退方案
 
 </canonical_refs>
 
 <specifics>
-## Specific Ideas
+## 具体想法
 
-- "I want to be able to find photos by roughly when they were taken"
-- Don't delete anything — worst case, move to a review folder
+- "我希望能够大致按拍摄时间找到照片"
+- 不删除任何东西 — 最坏情况移动到审查文件夹
 
 </specifics>
 
 <deferred>
-## Deferred Ideas
+## 延迟的想法
 
-- Face detection grouping — future phase
-- Cloud sync — out of scope for now
+- 人脸检测分组 — 未来 phase
+- 云同步 — 目前不在范围内
 
 </deferred>
 
 ---
 
 *Phase: 01-photo-organization*
-*Context gathered: 2025-01-20*
+*Context 收集日期: 2025-01-20*
 ```
 
 </good_examples>
 
 <guidelines>
-**This template captures DECISIONS for downstream agents.**
+**此模板为下游 agents 捕获决策。**
 
-The output should answer: "What does the researcher need to investigate? What choices are locked for the planner?"
+输出应回答：「researcher 需要调查什么？对 planner 来说哪些选择是锁定的？」
 
-**Good content (concrete decisions):**
-- "Card-based layout, not timeline"
-- "Retry 3 times on network failure, then fail"
-- "Group by year, then by month"
-- "JSON for programmatic use, table for humans"
+**好的内容（具体决策）：**
+- "基于卡片的布局，不是时间线"
+- "网络故障时重试 3 次，然后失败"
+- "按年份分组，然后按月份"
+- "JSON 供程序使用，表格供人类使用"
 
-**Bad content (too vague):**
-- "Should feel modern and clean"
-- "Good user experience"
-- "Fast and responsive"
-- "Easy to use"
+**不好的内容（过于模糊）：**
+- "应该感觉现代和干净"
+- "好的用户体验"
+- "快速且响应灵敏"
+- "易于使用"
 
-**After creation:**
-- File lives in phase directory: `.planning/phases/XX-name/{phase_num}-CONTEXT.md`
-- `gsd-phase-researcher` uses decisions to focus investigation AND reads canonical_refs to know WHAT docs to study
-- `gsd-planner` uses decisions + research to create executable tasks AND reads canonical_refs to verify alignment
-- Downstream agents should NOT need to ask the user again about captured decisions
+**创建后：**
+- 文件位于 phase 目录：`.planning/phases/XX-name/{phase_num}-CONTEXT.md`
+- `gsd-phase-researcher` 使用决策聚焦调查，并读取 canonical_refs 以知道要研究哪些文档
+- `gsd-planner` 使用决策 + 研究结果创建可执行任务，并读取 canonical_refs 以验证一致性
+- 下游 agents 不应需要再次询问用户已捕获的决策
 
-**CRITICAL — Canonical references:**
-- The `<canonical_refs>` section is MANDATORY. Every CONTEXT.md must have one.
-- If your project has external specs, ADRs, or design docs, list them with full relative paths grouped by topic
-- If ROADMAP.md lists `Canonical refs:` per phase, extract and expand those
-- Inline mentions like "see ADR-019" scattered in decisions are useless to downstream agents — they need full paths and section references in a dedicated section they can find
-- If no external specs exist, say so explicitly — don't silently omit the section
+**关键 — 规范引用：**
+- `<canonical_refs>` 部分是强制的。每个 CONTEXT.md 必须有一个。
+- 如果你的项目有外部 spec、ADR 或 design doc，按主题分组列出完整相对路径
+- 如果 ROADMAP.md 每个 phase 列出了 `Canonical refs:`，提取并展开它们
+- 决策中散落的行内引用如 "see ADR-019" 对下游 agents 无用 — 他们需要在专门的部分中获取完整路径和章节引用
+- 如果没有外部 spec，明确说明 — 不要静默省略该部分
 </guidelines>

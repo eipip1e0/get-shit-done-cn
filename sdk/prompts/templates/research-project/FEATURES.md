@@ -1,147 +1,147 @@
-# Features Research Template
+# 功能研究模板
 
-Template for `.planning/research/FEATURES.md` — feature landscape for the project domain.
+用于 `.planning/research/FEATURES.md` 的模板 -- 项目领域的功能全景。
 
 <template>
 
 ```markdown
-# Feature Research
+# 功能研究
 
-**Domain:** [domain type]
-**Researched:** [date]
-**Confidence:** [HIGH/MEDIUM/LOW]
+**领域：** [领域类型]
+**研究时间：** [日期]
+**置信度：** [HIGH/MEDIUM/LOW]
 
-## Feature Landscape
+## 功能全景
 
-### Table Stakes (Users Expect These)
+### 必备功能（用户期望这些）
 
-Features users assume exist. Missing these = product feels incomplete.
+用户假设存在的功能。缺少这些 = 产品感觉不完整。
 
-| Feature | Why Expected | Complexity | Notes |
+| 功能 | 为何期望 | 复杂度 | 说明 |
 |---------|--------------|------------|-------|
-| [feature] | [user expectation] | LOW/MEDIUM/HIGH | [implementation notes] |
-| [feature] | [user expectation] | LOW/MEDIUM/HIGH | [implementation notes] |
-| [feature] | [user expectation] | LOW/MEDIUM/HIGH | [implementation notes] |
+| [功能] | [用户期望] | LOW/MEDIUM/HIGH | [实现说明] |
+| [功能] | [用户期望] | LOW/MEDIUM/HIGH | [实现说明] |
+| [功能] | [用户期望] | LOW/MEDIUM/HIGH | [实现说明] |
 
-### Differentiators (Competitive Advantage)
+### 差异化功能（竞争优势）
 
-Features that set the product apart. Not required, but valuable.
+使产品与众不同的功能。非必需，但有价值。
 
-| Feature | Value Proposition | Complexity | Notes |
+| 功能 | 价值主张 | 复杂度 | 说明 |
 |---------|-------------------|------------|-------|
-| [feature] | [why it matters] | LOW/MEDIUM/HIGH | [implementation notes] |
-| [feature] | [why it matters] | LOW/MEDIUM/HIGH | [implementation notes] |
-| [feature] | [why it matters] | LOW/MEDIUM/HIGH | [implementation notes] |
+| [功能] | [为何重要] | LOW/MEDIUM/HIGH | [实现说明] |
+| [功能] | [为何重要] | LOW/MEDIUM/HIGH | [实现说明] |
+| [功能] | [为何重要] | LOW/MEDIUM/HIGH | [实现说明] |
 
-### Anti-Features (Commonly Requested, Often Problematic)
+### 反功能（经常被要求但通常有问题）
 
-Features that seem good but create problems.
+看起来好但会制造问题的功能。
 
-| Feature | Why Requested | Why Problematic | Alternative |
+| 功能 | 为何被要求 | 为何有问题 | 替代方案 |
 |---------|---------------|-----------------|-------------|
-| [feature] | [surface appeal] | [actual problems] | [better approach] |
-| [feature] | [surface appeal] | [actual problems] | [better approach] |
+| [功能] | [表面吸引力] | [实际问题] | [更好的方法] |
+| [功能] | [表面吸引力] | [实际问题] | [更好的方法] |
 
-## Feature Dependencies
+## 功能依赖
 
 ```
-[Feature A]
-    └──requires──> [Feature B]
-                       └──requires──> [Feature C]
+[功能 A]
+    └──需要──> [功能 B]
+                   └──需要──> [功能 C]
 
-[Feature D] ──enhances──> [Feature A]
+[功能 D] --增强--> [功能 A]
 
-[Feature E] ──conflicts──> [Feature F]
+[功能 E] --冲突--> [功能 F]
 ```
 
-### Dependency Notes
+### 依赖说明
 
-- **[Feature A] requires [Feature B]:** [why the dependency exists]
-- **[Feature D] enhances [Feature A]:** [how they work together]
-- **[Feature E] conflicts with [Feature F]:** [why they're incompatible]
+- **[功能 A] 需要 [功能 B]：** [依赖存在的原因]
+- **[功能 D] 增强 [功能 A]：** [它们如何协同工作]
+- **[功能 E] 冲突 [功能 F]：** [它们为何不兼容]
 
-## MVP Definition
+## MVP 定义
 
-### Launch With (v1)
+### 首次发布包含（v1）
 
-Minimum viable product — what's needed to validate the concept.
+最小可行产品 -- 验证概念所需的最低限度。
 
-- [ ] [Feature] — [why essential]
-- [ ] [Feature] — [why essential]
-- [ ] [Feature] — [why essential]
+- [ ] [功能] -- [为何必要]
+- [ ] [功能] -- [为何必要]
+- [ ] [功能] -- [为何必要]
 
-### Add After Validation (v1.x)
+### 验证后添加（v1.x）
 
-Features to add once core is working.
+核心工作后添加的功能。
 
-- [ ] [Feature] — [trigger for adding]
-- [ ] [Feature] — [trigger for adding]
+- [ ] [功能] -- [添加触发条件]
+- [ ] [功能] -- [添加触发条件]
 
-### Future Consideration (v2+)
+### 未来考虑（v2+）
 
-Features to defer until product-market fit is established.
+推迟到产品市场匹配确立后的功能。
 
-- [ ] [Feature] — [why defer]
-- [ ] [Feature] — [why defer]
+- [ ] [功能] -- [为何推迟]
+- [ ] [功能] -- [为何推迟]
 
-## Feature Prioritization Matrix
+## 功能优先级矩阵
 
-| Feature | User Value | Implementation Cost | Priority |
+| 功能 | 用户价值 | 实现成本 | 优先级 |
 |---------|------------|---------------------|----------|
-| [feature] | HIGH/MEDIUM/LOW | HIGH/MEDIUM/LOW | P1/P2/P3 |
-| [feature] | HIGH/MEDIUM/LOW | HIGH/MEDIUM/LOW | P1/P2/P3 |
-| [feature] | HIGH/MEDIUM/LOW | HIGH/MEDIUM/LOW | P1/P2/P3 |
+| [功能] | HIGH/MEDIUM/LOW | HIGH/MEDIUM/LOW | P1/P2/P3 |
+| [功能] | HIGH/MEDIUM/LOW | HIGH/MEDIUM/LOW | P1/P2/P3 |
+| [功能] | HIGH/MEDIUM/LOW | HIGH/MEDIUM/LOW | P1/P2/P3 |
 
-**Priority key:**
-- P1: Must have for launch
-- P2: Should have, add when possible
-- P3: Nice to have, future consideration
+**优先级说明：**
+- P1：发布必须有
+- P2：应该有，可能时添加
+- P3：最好有，未来考虑
 
-## Competitor Feature Analysis
+## 竞品功能分析
 
-| Feature | Competitor A | Competitor B | Our Approach |
+| 功能 | 竞品 A | 竞品 B | 我们的方法 |
 |---------|--------------|--------------|--------------|
-| [feature] | [how they do it] | [how they do it] | [our plan] |
-| [feature] | [how they do it] | [how they do it] | [our plan] |
+| [功能] | [他们的做法] | [他们的做法] | [我们的计划] |
+| [功能] | [他们的做法] | [他们的做法] | [我们的计划] |
 
-## Sources
+## 来源
 
-- [Competitor products analyzed]
-- [User research or feedback sources]
-- [Industry standards referenced]
+- [分析的竞品]
+- [用户研究或反馈来源]
+- [参考的行业标准]
 
 ---
-*Feature research for: [domain]*
-*Researched: [date]*
+*功能研究：[领域]*
+*研究时间：[日期]*
 ```
 
 </template>
 
 <guidelines>
 
-**Table Stakes:**
-- These are non-negotiable for launch
-- Users don't give credit for having them, but penalize for missing them
-- Example: A community platform without user profiles is broken
+**必备功能：**
+- 这些是发布不可协商的
+- 用户不会因为有它们而给予好评，但会因缺失而扣分
+- 示例：没有用户个人资料的社区平台是有缺陷的
 
-**Differentiators:**
-- These are where you compete
-- Should align with the Core Value from PROJECT.md
-- Don't try to differentiate on everything
+**差异化功能：**
+- 这些是你的竞争点
+- 应与 PROJECT.md 中的核心价值一致
+- 不要试图在所有方面都差异化
 
-**Anti-Features:**
-- Prevent scope creep by documenting what seems good but isn't
-- Include the alternative approach
-- Example: "Real-time everything" often creates complexity without value
+**反功能：**
+- 通过记录看起来好但实际不好的内容来防止范围蔓延
+- 包含替代方案
+- 示例："实时一切"通常制造复杂度而无价值
 
-**Feature Dependencies:**
-- Critical for roadmap phase ordering
-- If A requires B, B must be in an earlier phase
-- Conflicts inform what NOT to combine in same phase
+**功能依赖：**
+- 对 roadmap phase 排序至关重要
+- 如果 A 需要 B，B 必须在更早的 phase 中
+- 冲突告知不要在同一 phase 中组合什么
 
-**MVP Definition:**
-- Be ruthless about what's truly minimum
-- "Nice to have" is not MVP
-- Launch with less, validate, then expand
+**MVP 定义：**
+- 对什么真正是最小化要果断
+- "最好有"不是 MVP
+- 以更少发布，验证，然后扩展
 
 </guidelines>

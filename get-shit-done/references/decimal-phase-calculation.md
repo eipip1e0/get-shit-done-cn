@@ -1,15 +1,15 @@
-# Decimal Phase Calculation
+# Decimal Phase 计算
 
-Calculate the next decimal phase number for urgent insertions.
+计算用于紧急插入的下一个 decimal phase 编号。
 
-## Using gsd-tools
+## 使用 gsd-tools
 
 ```bash
-# Get next decimal phase after phase 6
+# 获取 phase 6 之后的下一个 decimal phase
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase next-decimal 6
 ```
 
-Output:
+输出：
 ```json
 {
   "found": true,
@@ -19,7 +19,7 @@ Output:
 }
 ```
 
-With existing decimals:
+已存在 decimals 时：
 ```json
 {
   "found": true,
@@ -29,31 +29,31 @@ With existing decimals:
 }
 ```
 
-## Extract Values
+## 提取值
 
 ```bash
 DECIMAL_PHASE=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase next-decimal "${AFTER_PHASE}" --pick next)
 BASE_PHASE=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase next-decimal "${AFTER_PHASE}" --pick base_phase)
 ```
 
-Or with --raw flag:
+或使用 --raw 标志：
 ```bash
 DECIMAL_PHASE=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase next-decimal "${AFTER_PHASE}" --raw)
-# Returns just: 06.1
+# 仅返回：06.1
 ```
 
-## Examples
+## 示例
 
-| Existing Phases | Next Phase |
-|-----------------|------------|
-| 06 only | 06.1 |
+| 已有 Phases | 下一个 Phase |
+|-------------|-------------|
+| 仅 06 | 06.1 |
 | 06, 06.1 | 06.2 |
 | 06, 06.1, 06.2 | 06.3 |
-| 06, 06.1, 06.3 (gap) | 06.4 |
+| 06, 06.1, 06.3（有间隔） | 06.4 |
 
-## Directory Naming
+## 目录命名
 
-Decimal phase directories use the full decimal number:
+Decimal phase 目录使用完整的 decimal 编号：
 
 ```bash
 SLUG=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" generate-slug "$DESCRIPTION" --raw)
@@ -61,4 +61,4 @@ PHASE_DIR=".planning/phases/${DECIMAL_PHASE}-${SLUG}"
 mkdir -p "$PHASE_DIR"
 ```
 
-Example: `.planning/phases/06.1-fix-critical-auth-bug/`
+示例：`.planning/phases/06.1-fix-critical-auth-bug/`

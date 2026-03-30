@@ -5,16 +5,16 @@ Executed by a verification subagent spawned from execute-phase.md.
 </purpose>
 
 <core_principle>
-**Task completion ≠ Goal achievement**
+**任务完成 ≠ 目标达成**
 
-A task "create chat component" can be marked complete when the component is a placeholder. The task was done — but the goal "working chat interface" was not achieved.
+任务"创建聊天组件"可以在组件是占位符时标记为完成。 任务完成了——但目标"工作的聊天界面"未达成。
 
-Goal-backward verification:
-1. What must be TRUE for the goal to be achieved?
-2. What must EXIST for those truths to hold?
-3. What must be WIRED for those artifacts to function?
+目标逆向验证：
+1. 目标达成必须什么为真？
+2. 那些真理成立必须存在什么？
+3. 那些产物运行必须连接什么？
 
-Then verify each level against the actual codebase.
+然后对照实际代码库验证每个层级。
 </core_principle>
 
 <required_reading>
@@ -89,7 +89,7 @@ If no must_haves in frontmatter AND no Success Criteria in ROADMAP:
 <step name="verify_truths">
 For each observable truth, determine if the codebase enables it.
 
-**Status:** ✓ VERIFIED (all supporting artifacts pass) | ✗ FAILED (artifact missing/stub/unwired) | ? UNCERTAIN (needs human)
+**状态：** ✓ VERIFIED (all supporting artifacts pass) | ✗ FAILED (artifact missing/stub/unwired) | ? UNCERTAIN (needs human)
 
 For each truth: identify supporting artifacts → check artifact status → check wiring → determine truth status.
 

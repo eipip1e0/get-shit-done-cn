@@ -226,7 +226,7 @@ Archive completed milestone and prepare for next version.
 
 Usage: `/gsd:complete-milestone 1.0.0`
 
-### Progress Tracking
+### 进度 Tracking
 
 **`/gsd:progress`**
 Check project status and intelligently route to next action.
@@ -304,9 +304,9 @@ Usage: `/gsd:add-todo` (infers from conversation)
 Usage: `/gsd:add-todo Add auth token refresh`
 
 **`/gsd:check-todos [area]`**
-List pending todos and select one to work on.
+List 个待处理 todos and select one to work on.
 
-- Lists all pending todos with title, area, age
+- Lists all 个待处理 todos with title, area, age
 - Optional area filter (e.g., `/gsd:check-todos api`)
 - Loads full context for selected todo
 - Routes to appropriate action (work now, add to phase, brainstorm)
@@ -344,7 +344,7 @@ Usage: `/gsd:ship 4` or `/gsd:ship 4 --draft`
 ---
 
 **`/gsd:review --phase N [--gemini] [--claude] [--codex] [--all]`**
-Cross-AI peer review — invoke external AI CLIs to independently review phase plans.
+跨 AI 同行评审——调用外部 AI CLIs 独立审查 phase 计划。
 
 - Detects available CLIs (gemini, claude, codex)
 - Each CLI reviews plans independently with the same structured prompt
@@ -425,7 +425,7 @@ Quick switch model profile for GSD agents.
 - `quality` — Opus everywhere except verification
 - `balanced` — Opus for planning, Sonnet for execution (default)
 - `budget` — Sonnet for writing, Haiku for research/verification
-- `inherit` — Use current session model for all agents (OpenCode `/model`)
+- `inherit` — 对所有 agent 使用当前 session 模型 (OpenCode `/model`)
 
 Usage: `/gsd:set-profile budget`
 

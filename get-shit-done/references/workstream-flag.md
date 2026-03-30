@@ -1,35 +1,34 @@
-# Workstream Flag (`--ws`)
+# Workstream 标志（`--ws`）
 
-## Overview
+## 概述
 
-The `--ws <name>` flag scopes GSD operations to a specific workstream, enabling
-parallel milestone work by multiple Claude Code instances on the same codebase.
+`--ws <name>` 标志将 GSD 操作范围限定到特定 workstream，允许多个 Claude Code 实例在同一代码库上并行处理 milestone 工作。
 
-## Resolution Priority
+## 解析优先级
 
-1. `--ws <name>` flag (explicit, highest priority)
-2. `GSD_WORKSTREAM` environment variable (per-instance)
-3. `.planning/active-workstream` file (shared, last-writer-wins)
-4. `null` — flat mode (no workstreams)
+1. `--ws <name>` 标志（显式，最高优先级）
+2. `GSD_WORKSTREAM` 环境变量（per-instance）
+3. `.planning/active-workstream` 文件（共享，最后写入者优先）
+4. `null` — 扁平模式（无 workstreams）
 
-## Routing Propagation
+## 路由传播
 
-All workflow routing commands include `${GSD_WS}` which:
-- Expands to `--ws <name>` when a workstream is active
-- Expands to empty string in flat mode (backward compatible)
+所有 workflow 路由 commands 包含 `${GSD_WS}`，它：
+- 当 workstream 活跃时展开为 `--ws <name>`
+- 在扁平模式下展开为空字符串（向后兼容）
 
-This ensures workstream scope chains automatically through the workflow:
+这确保 workstream 范围自动贯穿 workflow：
 `new-milestone → discuss-phase → plan-phase → execute-phase → transition`
 
-## Directory Structure
+## 目录结构
 
 ```
 .planning/
-├── PROJECT.md          # Shared
-├── config.json         # Shared
-├── milestones/         # Shared
-├── codebase/           # Shared
-├── active-workstream   # Points to current ws
+├── PROJECT.md          # 共享
+├── config.json         # 共享
+├── milestones/         # 共享
+├── codebase/           # 共享
+├── active-workstream   # 指向当前 ws
 └── workstreams/
     ├── feature-a/      # Workstream A
     │   ├── STATE.md
@@ -43,10 +42,10 @@ This ensures workstream scope chains automatically through the workflow:
         └── phases/
 ```
 
-## CLI Usage
+## CLI 使用
 
 ```bash
-# All gsd-tools commands accept --ws
+# 所有 gsd-tools commands 都接受 --ws
 node gsd-tools.cjs state json --ws feature-a
 node gsd-tools.cjs find-phase 3 --ws feature-b
 

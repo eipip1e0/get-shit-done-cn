@@ -1,74 +1,74 @@
-# Planner Subagent Prompt Template
+# Planner Subagent Prompt 模板
 
-Template for spawning gsd-planner agent. The agent contains all planning expertise - this template provides planning context only.
+用于生成 gsd-planner agent 的模板。agent 包含所有 planning 专业知识 — 此模板仅提供 planning 上下文。
 
 ---
 
-## Template
+## 模板
 
 ```markdown
 <planning_context>
 
-**Phase:** {phase_number}
-**Mode:** {standard | gap_closure}
+**Phase：** {phase_number}
+**模式：** {standard | gap_closure}
 
-**Project State:**
+**项目状态：**
 @.planning/STATE.md
 
-**Roadmap:**
+**Roadmap：**
 @.planning/ROADMAP.md
 
-**Requirements (if exists):**
+**Requirements（如存在）：**
 @.planning/REQUIREMENTS.md
 
-**Phase Context (if exists):**
+**Phase Context（如存在）：**
 @.planning/phases/{phase_dir}/{phase_num}-CONTEXT.md
 
-**Research (if exists):**
+**Research（如存在）：**
 @.planning/phases/{phase_dir}/{phase_num}-RESEARCH.md
 
-**Gap Closure (if --gaps mode):**
+**Gap Closure（如为 --gaps 模式）：**
 @.planning/phases/{phase_dir}/{phase_num}-VERIFICATION.md
 @.planning/phases/{phase_dir}/{phase_num}-UAT.md
 
 </planning_context>
 
 <downstream_consumer>
-Output consumed by /gsd:execute-phase
-Plans must be executable prompts with:
-- Frontmatter (wave, depends_on, files_modified, autonomous)
-- Tasks in XML format
-- Verification criteria
-- must_haves for goal-backward verification
+输出供 /gsd:execute-phase 消费
+Plans 必须是可执行的 prompts，包含：
+- Frontmatter（wave, depends_on, files_modified, autonomous）
+- XML 格式的 Tasks
+- 验证标准
+- 用于目标逆向验证的 must_haves
 </downstream_consumer>
 
 <quality_gate>
-Before returning PLANNING COMPLETE:
-- [ ] PLAN.md files created in phase directory
-- [ ] Each plan has valid frontmatter
-- [ ] Tasks are specific and actionable
-- [ ] Dependencies correctly identified
-- [ ] Waves assigned for parallel execution
-- [ ] must_haves derived from phase goal
+返回 PLANNING COMPLETE 前：
+- [ ] PLAN.md 文件已创建在 phase 目录中
+- [ ] 每个 plan 有有效的 frontmatter
+- [ ] Tasks 具体且可操作
+- [ ] 依赖关系正确识别
+- [ ] 为并行执行分配了 waves
+- [ ] must_haves 从 phase 目标派生
 </quality_gate>
 ```
 
 ---
 
-## Placeholders
+## 占位符
 
-| Placeholder | Source | Example |
-|-------------|--------|---------|
-| `{phase_number}` | From roadmap/arguments | `5` or `2.1` |
-| `{phase_dir}` | Phase directory name | `05-user-profiles` |
-| `{phase}` | Phase prefix | `05` |
-| `{standard \| gap_closure}` | Mode flag | `standard` |
+| 占位符 | 来源 | 示例 |
+|--------|------|------|
+| `{phase_number}` | 来自 roadmap/参数 | `5` 或 `2.1` |
+| `{phase_dir}` | Phase 目录名 | `05-user-profiles` |
+| `{phase}` | Phase 前缀 | `05` |
+| `{standard \| gap_closure}` | 模式标志 | `standard` |
 
 ---
 
-## Usage
+## 用法
 
-**From /gsd:plan-phase (standard mode):**
+**来自 /gsd:plan-phase（标准模式）：**
 ```python
 Task(
   prompt=filled_template,
@@ -77,10 +77,10 @@ Task(
 )
 ```
 
-**From /gsd:plan-phase --gaps (gap closure mode):**
+**来自 /gsd:plan-phase --gaps（gap closure 模式）：**
 ```python
 Task(
-  prompt=filled_template,  # with mode: gap_closure
+  prompt=filled_template,  # 带 mode: gap_closure
   subagent_type="gsd-planner",
   description="Plan gaps for Phase {phase}"
 )
@@ -88,30 +88,30 @@ Task(
 
 ---
 
-## Continuation
+## 续接
 
-For checkpoints, spawn fresh agent with:
+对于 checkpoint，用以下内容生成新的 agent：
 
 ```markdown
 <objective>
-Continue planning for Phase {phase_number}: {phase_name}
+继续规划 Phase {phase_number}: {phase_name}
 </objective>
 
 <prior_state>
-Phase directory: @.planning/phases/{phase_dir}/
-Existing plans: @.planning/phases/{phase_dir}/*-PLAN.md
+Phase 目录：@.planning/phases/{phase_dir}/
+现有 plans：@.planning/phases/{phase_dir}/*-PLAN.md
 </prior_state>
 
 <checkpoint_response>
-**Type:** {checkpoint_type}
-**Response:** {user_response}
+**类型：** {checkpoint_type}
+**回复：** {user_response}
 </checkpoint_response>
 
 <mode>
-Continue: {standard | gap_closure}
+继续：{standard | gap_closure}
 </mode>
 ```
 
 ---
 
-**Note:** Planning methodology, task breakdown, dependency analysis, wave assignment, TDD detection, and goal-backward derivation are baked into the gsd-planner agent. This template only passes context.
+**注意：** Planning 方法论、task 拆分、依赖分析、wave 分配、TDD 检测和目标逆向派生都已内置于 gsd-planner agent 中。此模板仅传递上下文。

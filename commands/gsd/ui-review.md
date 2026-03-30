@@ -1,6 +1,6 @@
 ---
 name: gsd:ui-review
-description: Retroactive 6-pillar visual audit of implemented frontend code
+description: 已实现前端代码的回顾性 6 柱视觉审计
 argument-hint: "[phase]"
 allowed-tools:
   - Read
@@ -12,9 +12,8 @@ allowed-tools:
   - AskUserQuestion
 ---
 <objective>
-Conduct a retroactive 6-pillar visual audit. Produces UI-REVIEW.md with
-graded assessment (1-4 per pillar). Works on any project.
-Output: {phase_num}-UI-REVIEW.md
+进行回顾性 6 柱视觉审计。生成带等级评估（每柱 1-4 分）的 UI-REVIEW.md。适用于任何项目。
+输出：{phase_num}-UI-REVIEW.md
 </objective>
 
 <execution_context>
@@ -23,10 +22,10 @@ Output: {phase_num}-UI-REVIEW.md
 </execution_context>
 
 <context>
-Phase: $ARGUMENTS — optional, defaults to last completed phase.
+Phase: $ARGUMENTS——可选，默认为最后一个已完成的 phase。
 </context>
 
 <process>
-Execute @~/.claude/get-shit-done/workflows/ui-review.md end-to-end.
-Preserve all workflow gates.
+执行 @~/.claude/get-shit-done/workflows/ui-review.md，端到端执行。
+保留所有 workflow 关卡。
 </process>

@@ -1,244 +1,244 @@
-# Continuation Format
+# 续接格式
 
-Standard format for presenting next steps after completing a command or workflow.
+完成 command 或 workflow 后展示下一步的标准格式。
 
-## Core Structure
-
-```
----
-
-## ▶ Next Up
-
-**{identifier}: {name}** — {one-line description}
-
-`{command to copy-paste}`
-
-<sub>`/clear` first → fresh context window</sub>
-
----
-
-**Also available:**
-- `{alternative option 1}` — description
-- `{alternative option 2}` — description
-
----
-```
-
-## Format Rules
-
-1. **Always show what it is** — name + description, never just a command path
-2. **Pull context from source** — ROADMAP.md for phases, PLAN.md `<objective>` for plans
-3. **Command in inline code** — backticks, easy to copy-paste, renders as clickable link
-4. **`/clear` explanation** — always include, keeps it concise but explains why
-5. **"Also available" not "Other options"** — sounds more app-like
-6. **Visual separators** — `---` above and below to make it stand out
-
-## Variants
-
-### Execute Next Plan
+## 核心结构
 
 ```
 ---
 
-## ▶ Next Up
+## ▶ 下一步
 
-**02-03: Refresh Token Rotation** — Add /api/auth/refresh with sliding expiry
+**{标识符}: {名称}** — {单行描述}
+
+`{可复制粘贴的 command}`
+
+<sub>先 `/clear` → 清空上下文窗口</sub>
+
+---
+
+**也可选择：**
+- `{备选方案 1}` — 描述
+- `{备选方案 2}` — 描述
+
+---
+```
+
+## 格式规则
+
+1. **始终展示它是什么** — 名称 + 描述，绝不仅仅是一个 command 路径
+2. **从源文件拉取上下文** — ROADMAP.md 获取 phases，PLAN.md `<objective>` 获取 plans
+3. **command 用行内代码** — 反引号，易于复制粘贴，渲染为可点击链接
+4. **`/clear` 说明** — 始终包含，保持简洁但解释原因
+5. **用"也可选择"而非"其他选项"** — 更像应用风格
+6. **视觉分隔符** — 上下用 `---` 使其突出
+
+## 变体
+
+### 执行下一个 Plan
+
+```
+---
+
+## ▶ 下一步
+
+**02-03: Refresh Token Rotation** — 添加 /api/auth/refresh 及滑动过期
 
 `/gsd:execute-phase 2`
 
-<sub>`/clear` first → fresh context window</sub>
+<sub>先 `/clear` → 清空上下文窗口</sub>
 
 ---
 
-**Also available:**
-- Review plan before executing
-- `/gsd:list-phase-assumptions 2` — check assumptions
+**也可选择：**
+- 执行前审查 plan
+- `/gsd:list-phase-assumptions 2` — 检查假设
 
 ---
 ```
 
-### Execute Final Plan in Phase
+### 执行 Phase 中最后一个 Plan
 
-Add note that this is the last plan and what comes after:
+添加说明这是最后一个 plan 及后续内容：
 
 ```
 ---
 
-## ▶ Next Up
+## ▶ 下一步
 
-**02-03: Refresh Token Rotation** — Add /api/auth/refresh with sliding expiry
-<sub>Final plan in Phase 2</sub>
+**02-03: Refresh Token Rotation** — 添加 /api/auth/refresh 及滑动过期
+<sub>Phase 2 的最后一个 plan</sub>
 
 `/gsd:execute-phase 2`
 
-<sub>`/clear` first → fresh context window</sub>
+<sub>先 `/clear` → 清空上下文窗口</sub>
 
 ---
 
-**After this completes:**
-- Phase 2 → Phase 3 transition
-- Next: **Phase 3: Core Features** — User dashboard and settings
+**此步骤完成后：**
+- Phase 2 → Phase 3 过渡
+- 下一步：**Phase 3: Core Features** — 用户 dashboard 和设置
 
 ---
 ```
 
-### Plan a Phase
+### Plan 一个 Phase
 
 ```
 ---
 
-## ▶ Next Up
+## ▶ 下一步
 
-**Phase 2: Authentication** — JWT login flow with refresh tokens
+**Phase 2: Authentication** — 带 refresh token 的 JWT 登录流程
 
 `/gsd:plan-phase 2`
 
-<sub>`/clear` first → fresh context window</sub>
+<sub>先 `/clear` → 清空上下文窗口</sub>
 
 ---
 
-**Also available:**
-- `/gsd:discuss-phase 2` — gather context first
-- `/gsd:research-phase 2` — investigate unknowns
-- Review roadmap
+**也可选择：**
+- `/gsd:discuss-phase 2` — 先收集上下文
+- `/gsd:research-phase 2` — 调研未知项
+- 审查 roadmap
 
 ---
 ```
 
-### Phase Complete, Ready for Next
+### Phase 完成，准备进入下一个
 
-Show completion status before next action:
+在下一步操作前展示完成状态：
 
 ```
 ---
 
-## ✓ Phase 2 Complete
+## ✓ Phase 2 完成
 
-3/3 plans executed
+3/3 个 plan 已执行
 
-## ▶ Next Up
+## ▶ 下一步
 
-**Phase 3: Core Features** — User dashboard, settings, and data export
+**Phase 3: Core Features** — 用户 dashboard、设置和数据导出
 
 `/gsd:plan-phase 3`
 
-<sub>`/clear` first → fresh context window</sub>
+<sub>先 `/clear` → 清空上下文窗口</sub>
 
 ---
 
-**Also available:**
-- `/gsd:discuss-phase 3` — gather context first
-- `/gsd:research-phase 3` — investigate unknowns
-- Review what Phase 2 built
-
----
-```
-
-### Multiple Equal Options
-
-When there's no clear primary action:
-
-```
----
-
-## ▶ Next Up
-
-**Phase 3: Core Features** — User dashboard, settings, and data export
-
-**To plan directly:** `/gsd:plan-phase 3`
-
-**To discuss context first:** `/gsd:discuss-phase 3`
-
-**To research unknowns:** `/gsd:research-phase 3`
-
-<sub>`/clear` first → fresh context window</sub>
+**也可选择：**
+- `/gsd:discuss-phase 3` — 先收集上下文
+- `/gsd:research-phase 3` — 调研未知项
+- 回顾 Phase 2 构建的内容
 
 ---
 ```
 
-### Milestone Complete
+### 多个等权选项
+
+当没有明确的主要操作时：
 
 ```
 ---
 
-## 🎉 Milestone v1.0 Complete
+## ▶ 下一步
 
-All 4 phases shipped
+**Phase 3: Core Features** — 用户 dashboard、设置和数据导出
 
-## ▶ Next Up
+**直接 plan：** `/gsd:plan-phase 3`
 
-**Start v1.1** — questioning → research → requirements → roadmap
+**先讨论上下文：** `/gsd:discuss-phase 3`
+
+**调研未知项：** `/gsd:research-phase 3`
+
+<sub>先 `/clear` → 清空上下文窗口</sub>
+
+---
+```
+
+### Milestone 完成
+
+```
+---
+
+## Milestone v1.0 完成
+
+全部 4 个 phase 已交付
+
+## ▶ 下一步
+
+**开始 v1.1** — questioning → research → requirements → roadmap
 
 `/gsd:new-milestone`
 
-<sub>`/clear` first → fresh context window</sub>
+<sub>先 `/clear` → 清空上下文窗口</sub>
 
 ---
 ```
 
-## Pulling Context
+## 拉取上下文
 
-### For phases (from ROADMAP.md):
+### 对于 phases（从 ROADMAP.md）：
 
 ```markdown
 ### Phase 2: Authentication
-**Goal**: JWT login flow with refresh tokens
+**目标**：带 refresh token 的 JWT 登录流程
 ```
 
-Extract: `**Phase 2: Authentication** — JWT login flow with refresh tokens`
+提取：`**Phase 2: Authentication** — 带 refresh token 的 JWT 登录流程`
 
-### For plans (from ROADMAP.md):
+### 对于 plans（从 ROADMAP.md）：
 
 ```markdown
 Plans:
-- [ ] 02-03: Add refresh token rotation
+- [ ] 02-03: 添加 refresh token rotation
 ```
 
-Or from PLAN.md `<objective>`:
+或从 PLAN.md `<objective>`：
 
 ```xml
 <objective>
-Add refresh token rotation with sliding expiry window.
+添加带滑动过期窗口的 refresh token rotation。
 
-Purpose: Extend session lifetime without compromising security.
+目的：在不牺牲安全性的前提下延长会话生命周期。
 </objective>
 ```
 
-Extract: `**02-03: Refresh Token Rotation** — Add /api/auth/refresh with sliding expiry`
+提取：`**02-03: Refresh Token Rotation** — 添加 /api/auth/refresh 及滑动过期`
 
-## Anti-Patterns
+## 反模式
 
-### Don't: Command-only (no context)
+### 不要：只有 command（无上下文）
 
 ```
-## To Continue
+## 继续
 
-Run `/clear`, then paste:
+运行 `/clear`，然后粘贴：
 /gsd:execute-phase 2
 ```
 
-User has no idea what 02-03 is about.
+用户不知道 02-03 是关于什么的。
 
-### Don't: Missing /clear explanation
+### 不要：缺少 /clear 说明
 
 ```
 `/gsd:plan-phase 3`
 
-Run /clear first.
+先运行 /clear。
 ```
 
-Doesn't explain why. User might skip it.
+没有解释原因。用户可能跳过它。
 
-### Don't: "Other options" language
+### 不要：使用"其他选项"措辞
 
 ```
-Other options:
-- Review roadmap
+其他选项：
+- 审查 roadmap
 ```
 
-Sounds like an afterthought. Use "Also available:" instead.
+听起来像是附带的。改用"也可选择："。
 
-### Don't: Fenced code blocks for commands
+### 不要：command 使用围栏代码块
 
 ```
 ```
@@ -246,4 +246,4 @@ Sounds like an afterthought. Use "Also available:" instead.
 ```
 ```
 
-Fenced blocks inside templates create nesting ambiguity. Use inline backticks instead.
+围栏块在模板中会产生嵌套歧义。改用行内反引号。

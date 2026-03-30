@@ -1,7 +1,7 @@
 <purpose>
-Generate a UI design contract (UI-SPEC.md) for frontend phases. Orchestrates gsd-ui-researcher and gsd-ui-checker with a revision loop. Inserts between discuss-phase and plan-phase in the lifecycle.
+为前端 phases 生成 UI 设计合约（UI-SPEC.md）。 编排 gsd-ui-researcher 和 gsd-ui-checker，带有修订循环。 在生命周期中插入在 discuss-phase 和 plan-phase 之间。
 
-UI-SPEC.md locks spacing, typography, color, copywriting, and design system decisions before the planner creates tasks. This prevents design debt caused by ad-hoc styling decisions during execution.
+UI-SPEC.md 在 planner 创建任务前锁定间距、排版、颜色、文案和设计系统决策。 This prevents design debt caused by ad-hoc styling decisions during execution.
 </purpose>
 
 <required_reading>
@@ -36,19 +36,19 @@ UI_RESEARCHER_MODEL=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" resol
 UI_CHECKER_MODEL=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" resolve-model gsd-ui-checker --raw)
 ```
 
-Check config:
+检查配置：
 
 ```bash
 UI_ENABLED=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" config-get workflow.ui_phase 2>/dev/null || echo "true")
 ```
 
-**If `UI_ENABLED` is `false`:**
+**如果 `UI_ENABLED` 为 `false`：**
 ```
 UI phase is disabled in config. Enable via /gsd:settings.
 ```
 Exit workflow.
 
-**If `planning_exists` is false:** Error — run `/gsd:new-project` first.
+**如果 `planning_exists` 为 false：** Error — run `/gsd:new-project` first.
 
 ## 2. Parse and Validate Phase
 
@@ -62,7 +62,7 @@ PHASE_INFO=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" roadmap get-ph
 
 ## 3. Check Prerequisites
 
-**If `has_context` is false:**
+**如果 `has_context` 为 false：**
 ```
 No CONTEXT.md found for Phase {N}.
 Recommended: run /gsd:discuss-phase {N} first to capture design preferences.
@@ -70,7 +70,7 @@ Continuing without user decisions — UI researcher will ask all questions.
 ```
 Continue (non-blocking).
 
-**If `has_research` is false:**
+**如果 `has_research` 为 false：**
 ```
 No RESEARCH.md found for Phase {N}.
 Note: stack decisions (component library, styling approach) will be asked during UI research.
@@ -83,21 +83,21 @@ Continue (non-blocking).
 UI_SPEC_FILE=$(ls "${PHASE_DIR}"/*-UI-SPEC.md 2>/dev/null | head -1)
 ```
 
-**If exists:** Use AskUserQuestion:
+**如果存在：** Use AskUserQuestion:
 - header: "Existing UI-SPEC"
 - question: "UI-SPEC.md already exists for Phase {N}. What would you like to do?"
 - options:
-  - "Update — re-run researcher with existing as baseline"
-  - "View — display current UI-SPEC and exit"
-  - "Skip — keep current UI-SPEC, proceed to verification"
+  - "更新——以现有为基线重新运行 researcher"
+  - "查看——展示当前 UI-SPEC 并退出"
+  - "跳过——保留当前 UI-SPEC，继续验证"
 
-If "View": display file contents, exit.
+If "查看": display file contents, exit.
 If "Skip": proceed to step 7 (checker).
 If "Update": continue to step 5.
 
 ## 5. Spawn gsd-ui-researcher
 
-Display:
+展示：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► UI DESIGN CONTRACT — PHASE {N}
@@ -151,15 +151,15 @@ Task(
 
 ## 6. Handle Researcher Return
 
-**If `## UI-SPEC COMPLETE`:**
+**如果 `## UI-SPEC COMPLETE`：**
 Display confirmation. Continue to step 7.
 
-**If `## UI-SPEC BLOCKED`:**
+**如果 `## UI-SPEC BLOCKED`：**
 Display blocker details and options. Exit workflow.
 
 ## 7. Spawn gsd-ui-checker
 
-Display:
+展示：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► VERIFYING UI-SPEC
@@ -202,10 +202,10 @@ Task(
 
 ## 8. Handle Checker Return
 
-**If `## UI-SPEC VERIFIED`:**
+**如果 `## UI-SPEC VERIFIED`：**
 Display dimension results. Proceed to step 10.
 
-**If `## ISSUES FOUND`:**
+**如果 `## ISSUES FOUND`：**
 Display blocking issues. Proceed to step 9.
 
 ## 9. Revision Loop (Max 2 Iterations)
@@ -246,7 +246,7 @@ Use AskUserQuestion for the choice.
 
 ## 10. Present Final Status
 
-Display:
+展示：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► UI-SPEC READY ✓

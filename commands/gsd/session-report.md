@@ -1,13 +1,13 @@
 ---
 name: gsd:session-report
-description: Generate a session report with token usage estimates, work summary, and outcomes
+description: 生成带有 token 使用量估算、工作总结和结果的会话报告
 allowed-tools:
   - Read
   - Bash
   - Write
 ---
 <objective>
-Generate a structured SESSION_REPORT.md document capturing session outcomes, work performed, and estimated resource usage. Provides a shareable artifact for post-session review.
+生成结构化的 SESSION_REPORT.md 文档，捕获会话结果、执行的工作和估算的资源使用量。提供可共享的会话后审查产物。
 </objective>
 
 <execution_context>
@@ -15,5 +15,5 @@ Generate a structured SESSION_REPORT.md document capturing session outcomes, wor
 </execution_context>
 
 <process>
-Execute the session-report workflow from @~/.claude/get-shit-done/workflows/session-report.md end-to-end.
+执行 session-report workflow，来自 @~/.claude/get-shit-done/workflows/session-report.md，端到端执行。
 </process>

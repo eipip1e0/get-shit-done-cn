@@ -1,5 +1,5 @@
 <purpose>
-Remove a GSD workspace, cleaning up git worktrees and deleting the workspace directory.
+移除 GSD workspace，清理 git worktrees 并删除 workspace 目录。
 </purpose>
 
 <required_reading>
@@ -10,7 +10,7 @@ Read all files referenced by the invoking prompt's execution_context before star
 
 ## 1. Setup
 
-Extract workspace name from $ARGUMENTS.
+从 $ARGUMENTS 提取 workspace 名称。
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init remove-workspace "$WORKSPACE_NAME")
@@ -19,9 +19,9 @@ if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
 
 Parse JSON for: `workspace_name`, `workspace_path`, `has_manifest`, `strategy`, `repos`, `repo_count`, `dirty_repos`, `has_dirty_repos`.
 
-**If no workspace name provided:**
+**如果未提供 workspace 名称：**
 
-First run `/gsd:list-workspaces` to show available workspaces, then ask:
+先运行 `/gsd:list-workspaces` 显示可用 workspaces，然后询问：
 
 Use AskUserQuestion:
 - header: "Remove Workspace"
@@ -32,7 +32,7 @@ Re-run init with the provided name.
 
 ## 2. Safety Checks
 
-**If `has_dirty_repos` is true:**
+**如果 `has_dirty_repos` 为 true：**
 
 ```
 Cannot remove workspace "$WORKSPACE_NAME" — the following repos have uncommitted changes:
@@ -45,7 +45,7 @@ Commit or stash changes in these repos before removing the workspace:
   git stash   # or git commit
 ```
 
-Exit. Do NOT proceed.
+退出。不要继续。
 
 ## 3. Confirm Removal
 
@@ -58,16 +58,16 @@ Use AskUserQuestion:
 
 ## 4. Clean Up Worktrees
 
-**If strategy is `worktree`:**
+**如果策略是 `worktree`：**
 
-For each repo in the workspace:
+对 workspace 中的每个 repo：
 
 ```bash
 cd "$SOURCE_REPO_PATH"
 git worktree remove "$WORKSPACE_PATH/$REPO_NAME" 2>&1 || true
 ```
 
-If `git worktree remove` fails, warn but continue:
+如果 `git worktree remove` 失败，警告但继续：
 ```
 Warning: Could not remove worktree for $REPO_NAME — source repo may have been moved or deleted.
 ```

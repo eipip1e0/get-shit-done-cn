@@ -1,5 +1,5 @@
 <purpose>
-Interactive configuration of GSD workflow agents (research, plan_check, verifier) and model profile selection via multi-question prompt. Updates .planning/config.json with user preferences. Optionally saves settings as global defaults (~/.gsd/defaults.json) for future projects.
+通过多问题提示交互式配置 GSD workflow agents（research、plan_check、verifier）和模型配置选择。 使用用户偏好更新 .planning/config.json。 可选地将设置保存为全局默认值（~/.gsd/defaults.json）供未来项目使用。
 </purpose>
 
 <required_reading>
@@ -9,7 +9,7 @@ Read all files referenced by the invoking prompt's execution_context before star
 <process>
 
 <step name="ensure_and_load_config">
-Ensure config exists and load current state:
+确保配置存在并加载当前状态：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" config-ensure-section
@@ -25,19 +25,19 @@ Creates `.planning/config.json` with defaults if missing and loads current confi
 cat .planning/config.json
 ```
 
-Parse current values (default to `true` if not present):
-- `workflow.research` — spawn researcher during plan-phase
-- `workflow.plan_check` — spawn plan checker during plan-phase
-- `workflow.verifier` — spawn verifier during execute-phase
+解析当前值（不存在时默认为 `true`）：
+- `workflow.research` — 在 plan-phase 期间生成 researcher
+- `workflow.plan_check` — 在 plan-phase 期间生成 plan checker
+- `workflow.verifier` — 在 execute-phase 期间生成 verifier
 - `workflow.nyquist_validation` — validation architecture research during plan-phase (default: true if absent)
 - `workflow.ui_phase` — generate UI-SPEC.md design contracts for frontend phases (default: true if absent)
 - `workflow.ui_safety_gate` — prompt to run /gsd:ui-phase before planning frontend phases (default: true if absent)
-- `model_profile` — which model each agent uses (default: `balanced`)
-- `git.branching_strategy` — branching approach (default: `"none"`)
+- `model_profile` — 每个 agent 使用的模型 (default: `balanced`)
+- `git.branching_strategy` — 分支策略 (default: `"none"`)
 </step>
 
 <step name="present_settings">
-Use AskUserQuestion with current values pre-selected:
+使用 AskUserQuestion，预选当前值：
 
 ```
 AskUserQuestion([
@@ -159,7 +159,7 @@ AskUserQuestion([
 </step>
 
 <step name="update_config">
-Merge new settings into existing config.json:
+将新设置合并到现有 config.json：
 
 ```json
 {
@@ -189,11 +189,11 @@ Merge new settings into existing config.json:
 }
 ```
 
-Write updated config to `.planning/config.json`.
+将更新的配置写入 `.planning/config.json`。
 </step>
 
 <step name="save_as_defaults">
-Ask whether to save these settings as global defaults for future projects:
+询问是否将这些设置保存为未来项目的全局默认值：
 
 ```
 AskUserQuestion([
@@ -240,7 +240,7 @@ Write `~/.gsd/defaults.json` with:
 </step>
 
 <step name="confirm">
-Display:
+展示：
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

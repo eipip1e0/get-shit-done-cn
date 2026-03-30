@@ -9,9 +9,9 @@ Read all files referenced by the invoking prompt's execution_context before star
 <process>
 
 <step name="parse_args">
-**Parse arguments:**
+**解析参数：**
 
-Check if `--repair` flag is present in the command arguments.
+检查命令参数中是否存在 `--repair` 标志。
 
 ```
 REPAIR_FLAG=""
@@ -28,13 +28,13 @@ fi
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" validate health $REPAIR_FLAG
 ```
 
-Parse JSON output:
+解析 JSON 输出：
 - `status`: "healthy" | "degraded" | "broken"
-- `errors[]`: Critical issues (code, message, fix, repairable)
-- `warnings[]`: Non-critical issues
-- `info[]`: Informational notes
-- `repairable_count`: Number of auto-fixable issues
-- `repairs_performed[]`: Actions taken if --repair was used
+- `errors[]`: 关键问题（代码、消息、修复、可修复）
+- `warnings[]`: 非关键问题
+- `info[]`: 信息性说明
+- `repairable_count`: 可自动修复的问题数量
+- `repairs_performed[]`: 如果使用了 --repair 则采取的操作
 </step>
 
 <step name="format_output">
@@ -124,21 +124,21 @@ Report final status.
 
 | Code | Severity | Description | Repairable |
 |------|----------|-------------|------------|
-| E001 | error | .planning/ directory not found | No |
-| E002 | error | PROJECT.md not found | No |
-| E003 | error | ROADMAP.md not found | No |
-| E004 | error | STATE.md not found | Yes |
-| E005 | error | config.json parse error | Yes |
-| W001 | warning | PROJECT.md missing required section | No |
-| W002 | warning | STATE.md references invalid phase | No |
-| W003 | warning | config.json not found | Yes |
-| W004 | warning | config.json invalid field value | No |
-| W005 | warning | Phase directory naming mismatch | No |
-| W006 | warning | Phase in ROADMAP but no directory | No |
-| W007 | warning | Phase on disk but not in ROADMAP | No |
+| E001 | error | 未找到 .planning/ 目录 | No |
+| E002 | error | 未找到 PROJECT.md | No |
+| E003 | error | 未找到 ROADMAP.md | No |
+| E004 | error | 未找到 STATE.md | Yes |
+| E005 | error | config.json 解析错误 | Yes |
+| W001 | warning | PROJECT.md 缺少必需部分 | No |
+| W002 | warning | STATE.md 引用了无效 phase | No |
+| W003 | warning | 未找到 config.json | Yes |
+| W004 | warning | config.json 无效字段值 | No |
+| W005 | warning | Phase 目录命名不匹配 | No |
+| W006 | warning | ROADMAP 中有 Phase 但无目录 | No |
+| W007 | warning | 磁盘上有 Phase 但 ROADMAP 中没有 | No |
 | W008 | warning | config.json: workflow.nyquist_validation absent (defaults to enabled but agents may skip) | Yes |
 | W009 | warning | Phase has Validation Architecture in RESEARCH.md but no VALIDATION.md | No |
-| I001 | info | Plan without SUMMARY (may be in progress) | No |
+| I001 | info | 无 SUMMARY 的 Plan（可能进行中） | No |
 
 </error_codes>
 

@@ -1,18 +1,18 @@
-# Materialize new-project config on initialization
+# 初始化时物化 new-project 配置
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **面向自动化工作器：** 必需子技能：使用 superpowers:subagent-driven-development（推荐）或 superpowers:executing-plans 逐任务执行本计划。步骤使用复选框（`- [ ]`）语法进行跟踪。
 
-**Goal:** When `/gsd:new-project` creates `.planning/config.json`, the file contains all effective defaults — not just the 6 user-chosen keys — so developers can see every setting without reading source code.
+**目标：** 当 `/gsd:new-project` 创建 `.planning/config.json` 时，该文件包含所有有效默认值——不仅仅是用户选择的 6 个键——这样开发者无需阅读源码即可查看每个设置。
 
-**Architecture:** Add a single JS function `buildNewProjectConfig(cwd, userChoices)` in `config.cjs` as the one source of truth for a new project's full config. Expose it as a CLI command `config-new-project`. Update the `new-project.md` workflow to call this command instead of writing a partial JSON inline.
+**架构：** 在 `config.cjs` 中添加一个 JS 函数 `buildNewProjectConfig(cwd, userChoices)` 作为新项目完整配置的唯一数据源。将其暴露为 CLI 命令 `config-new-project`。更新 `new-project.md` 工作流以调用此命令，而不是内联写入部分 JSON。
 
-**Tech Stack:** Node.js/CommonJS, existing gsd-tools CLI, `node:test` for tests.
+**技术栈：** Node.js/CommonJS，现有 gsd-tools CLI，`node:test` 用于测试。
 
 ---
 
-## Background: what exists today
+## 背景：现状
 
-`new-project.md` Step 5 writes this partial config (the AI fills the template):
+`new-project.md` 第 5 步写入以下部分配置（AI 填充模板）：
 
 ```json
 {
@@ -22,15 +22,15 @@
 }
 ```
 
-Missing keys silently resolved by `loadConfig()` at runtime:
+缺失的键由 `loadConfig()` 在运行时静默解析：
 
 - `search_gitignored: false`
-- `brave_search: false` (or env-detected `true`)
+- `brave_search: false`（或环境检测的 `true`）
 - `git.branching_strategy: "none"`
 - `git.phase_branch_template: "gsd/phase-{phase}-{slug}"`
 - `git.milestone_branch_template: "gsd/{milestone}-{slug}"`
 
-Full config that should exist from the start:
+从一开始就应存在的完整配置：
 
 ```json
 {
@@ -44,7 +44,7 @@ Full config that should exist from the start:
   "git": {
     "branching_strategy": "none",
     "phase_branch_template": "gsd/phase-{phase}-{slug}",
-    "milestone_branch_template": "gsd/{milestone}-{slug}"
+    "milestone_branch_template: "gsd/{milestone}-{slug}"
   },
   "workflow": {
     "research": true,
@@ -57,26 +57,26 @@ Full config that should exist from the start:
 
 ---
 
-## File map
+## 文件映射
 
-| File | Action | Purpose |
-|------|--------|---------|
-| `get-shit-done/bin/lib/config.cjs` | Modify | Add `buildNewProjectConfig()` + `cmdConfigNewProject()` |
-| `get-shit-done/bin/gsd-tools.cjs` | Modify | Register `config-new-project` case + update usage string |
-| `get-shit-done/workflows/new-project.md` | Modify | Steps 2a + 5: replace inline JSON write with CLI call |
-| `tests/config.test.cjs` | Modify | Add `config-new-project` test suite |
+| 文件 | 操作 | 目的 |
+|------|------|------|
+| `get-shit-done/bin/lib/config.cjs` | 修改 | 添加 `buildNewProjectConfig()` + `cmdConfigNewProject()` |
+| `get-shit-done/bin/gsd-tools.cjs` | 修改 | 注册 `config-new-project` case + 更新 usage 字符串 |
+| `get-shit-done/workflows/new-project.md` | 修改 | 第 2a 步 + 第 5 步：用 CLI 调用替换内联 JSON 写入 |
+| `tests/config.test.cjs` | 修改 | 添加 `config-new-project` 测试套件 |
 
 ---
 
-## Task 1: Add `buildNewProjectConfig` and `cmdConfigNewProject` to config.cjs
+## 任务 1：向 config.cjs 添加 `buildNewProjectConfig` 和 `cmdConfigNewProject`
 
-**Files:**
+**文件：**
 
-- Modify: `get-shit-done/bin/lib/config.cjs`
+- 修改：`get-shit-done/bin/lib/config.cjs`
 
-- [ ] **Step 1.1: Write the failing tests first**
+- [ ] **步骤 1.1：先编写失败的测试**
 
-Add to `tests/config.test.cjs` (after the `config-get` suite, before `module.exports`):
+在 `tests/config.test.cjs` 中添加（在 `config-get` 套件之后，`module.exports` 之前）：
 
 ```js
 // ─── config-new-project ──────────────────────────────────────────────────────
@@ -224,45 +224,45 @@ describe('config-new-project command', () => {
 });
 ```
 
-- [ ] **Step 1.2: Run failing tests to confirm they fail**
+- [ ] **步骤 1.2：运行失败的测试以确认它们失败**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
 node --test tests/config.test.cjs 2>&1 | grep -E "config-new-project|FAIL|Error"
 ```
 
-Expected: All `config-new-project` tests fail with "config-new-project is not a valid command" or similar.
+预期结果：所有 `config-new-project` 测试失败，提示 "config-new-project is not a valid command" 或类似信息。
 
-- [ ] **Step 1.3: Implement `buildNewProjectConfig` and `cmdConfigNewProject` in config.cjs**
+- [ ] **步骤 1.3：在 config.cjs 中实现 `buildNewProjectConfig` 和 `cmdConfigNewProject`**
 
-In `get-shit-done/bin/lib/config.cjs`, add the following after the `validateKnownConfigKeyPath` function (around line 35) and before `ensureConfigFile`:
+在 `get-shit-done/bin/lib/config.cjs` 中，在 `validateKnownConfigKeyPath` 函数之后（约第 35 行）和 `ensureConfigFile` 之前添加以下代码：
 
 ```js
 /**
- * Build a fully-materialized config for a new project.
+ * 构建新项目的完全物化配置。
  *
- * Merges (in order of increasing priority):
- *   1. Hardcoded defaults
- *   2. User-level defaults from ~/.gsd/defaults.json (if present)
- *   3. userChoices (the settings the user explicitly selected during new-project)
+ * 按优先级递增顺序合并：
+ *   1. 硬编码默认值
+ *   2. 用户级默认值（来自 ~/.gsd/defaults.json，如果存在）
+ *   3. userChoices（用户在 new-project 期间明确选择的设置）
  *
- * Returns a plain object — does NOT write any files.
+ * 返回普通对象——不写入任何文件。
  */
 function buildNewProjectConfig(cwd, userChoices) {
   const choices = userChoices || {};
   const homedir = require('os').homedir();
 
-  // Detect Brave Search API key availability
+  // 检测 Brave Search API 密钥可用性
   const braveKeyFile = path.join(homedir, '.gsd', 'brave_api_key');
   const hasBraveSearch = !!(process.env.BRAVE_API_KEY || fs.existsSync(braveKeyFile));
 
-  // Load user-level defaults from ~/.gsd/defaults.json if available
+  // 从 ~/.gsd/defaults.json 加载用户级默认值
   const globalDefaultsPath = path.join(homedir, '.gsd', 'defaults.json');
   let userDefaults = {};
   try {
     if (fs.existsSync(globalDefaultsPath)) {
       userDefaults = JSON.parse(fs.readFileSync(globalDefaultsPath, 'utf-8'));
-      // Migrate deprecated "depth" key to "granularity"
+      // 迁移已弃用的 "depth" 键到 "granularity"
       if ('depth' in userDefaults && !('granularity' in userDefaults)) {
         const depthToGranularity = { quick: 'coarse', standard: 'standard', comprehensive: 'fine' };
         userDefaults.granularity = depthToGranularity[userDefaults.depth] || userDefaults.depth;
@@ -273,7 +273,7 @@ function buildNewProjectConfig(cwd, userChoices) {
       }
     }
   } catch {
-    // Ignore malformed global defaults
+    // 忽略格式错误的全局默认值
   }
 
   const hardcoded = {
@@ -295,7 +295,7 @@ function buildNewProjectConfig(cwd, userChoices) {
     },
   };
 
-  // Three-level merge: hardcoded <- userDefaults <- choices
+  // 三级合并：hardcoded <- userDefaults <- choices
   return {
     ...hardcoded,
     ...userDefaults,
@@ -314,25 +314,24 @@ function buildNewProjectConfig(cwd, userChoices) {
 }
 
 /**
- * Command: create a fully-materialized .planning/config.json for a new project.
+ * 命令：为新项目创建完全物化的 .planning/config.json。
  *
- * Accepts user-chosen settings as a JSON string (the keys the user explicitly
- * configured during /gsd:new-project). All remaining keys are filled from
- * hardcoded defaults and optional ~/.gsd/defaults.json.
+ * 接受用户选择的设置作为 JSON 字符串（用户在 /gsd:new-project 期间
+ * 明确配置的键）。所有剩余键从硬编码默认值和可选的 ~/.gsd/defaults.json 填充。
  *
- * Idempotent: if config.json already exists, returns { created: false }.
+ * 幂等性：如果 config.json 已存在，返回 { created: false }。
  */
 function cmdConfigNewProject(cwd, choicesJson, raw) {
   const configPath = path.join(cwd, '.planning', 'config.json');
   const planningDir = path.join(cwd, '.planning');
 
-  // Idempotent: don't overwrite existing config
+  // 幂等性：不覆盖现有配置
   if (fs.existsSync(configPath)) {
     output({ created: false, reason: 'already_exists' }, raw, 'exists');
     return;
   }
 
-  // Parse user choices
+  // 解析用户选择
   let userChoices = {};
   if (choicesJson && choicesJson.trim() !== '') {
     try {
@@ -342,7 +341,7 @@ function cmdConfigNewProject(cwd, choicesJson, raw) {
     }
   }
 
-  // Ensure .planning directory exists
+  // 确保 .planning 目录存在
   try {
     if (!fs.existsSync(planningDir)) {
       fs.mkdirSync(planningDir, { recursive: true });
@@ -362,18 +361,18 @@ function cmdConfigNewProject(cwd, choicesJson, raw) {
 }
 ```
 
-Also add `cmdConfigNewProject` to the `module.exports` at the bottom of `config.cjs`.
+同时将 `cmdConfigNewProject` 添加到 `config.cjs` 底部的 `module.exports` 中。
 
-- [ ] **Step 1.4: Run tests to verify they pass**
+- [ ] **步骤 1.4：运行测试验证通过**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
 node --test tests/config.test.cjs 2>&1 | tail -20
 ```
 
-Expected: All `config-new-project` tests pass. Existing tests still pass.
+预期结果：所有 `config-new-project` 测试通过。现有测试仍然通过。
 
-- [ ] **Step 1.5: Commit**
+- [ ] **步骤 1.5：提交**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
@@ -383,15 +382,15 @@ git commit -m "feat: add config-new-project command for full config materializat
 
 ---
 
-## Task 2: Register `config-new-project` in gsd-tools.cjs
+## 任务 2：在 gsd-tools.cjs 中注册 `config-new-project`
 
-**Files:**
+**文件：**
 
-- Modify: `get-shit-done/bin/gsd-tools.cjs`
+- 修改：`get-shit-done/bin/gsd-tools.cjs`
 
-- [ ] **Step 2.1: Add the case to the switch in gsd-tools.cjs**
+- [ ] **步骤 2.1：在 gsd-tools.cjs 的 switch 中添加 case**
 
-After the `config-get` case (around line 401), add:
+在 `config-get` case 之后（约第 401 行），添加：
 
 ```js
     case 'config-new-project': {
@@ -400,32 +399,32 @@ After the `config-get` case (around line 401), add:
     }
 ```
 
-Also update the usage string on line 178 to include `config-new-project`:
+同时更新第 178 行的 usage 字符串以包含 `config-new-project`：
 
-Current: `...config-ensure-section, init`
-New: `...config-ensure-section, config-new-project, init`
+当前：`...config-ensure-section, init`
+新的：`...config-ensure-section, config-new-project, init`
 
-- [ ] **Step 2.2: Smoke-test the CLI registration**
+- [ ] **步骤 2.2：冒烟测试 CLI 注册**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
 node get-shit-done/bin/gsd-tools.cjs config-new-project '{"mode":"interactive","granularity":"standard"}' --cwd /tmp/gsd-smoke-$(date +%s)
 ```
 
-Expected: outputs `{"created":true,"path":".planning/config.json"}` (or similar).
+预期结果：输出 `{"created":true,"path":".planning/config.json"}`（或类似内容）。
 
-Clean up: `rm -rf /tmp/gsd-smoke-*`
+清理：`rm -rf /tmp/gsd-smoke-*`
 
-- [ ] **Step 2.3: Run full test suite**
+- [ ] **步骤 2.3：运行完整测试套件**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
 node --test tests/config.test.cjs 2>&1 | tail -10
 ```
 
-Expected: All pass.
+预期结果：全部通过。
 
-- [ ] **Step 2.4: Commit**
+- [ ] **步骤 2.4：提交**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
@@ -435,23 +434,23 @@ git commit -m "feat: register config-new-project in gsd-tools CLI router"
 
 ---
 
-## Task 3: Update new-project.md workflow to use config-new-project
+## 任务 3：更新 new-project.md 工作流以使用 config-new-project
 
-**Files:**
+**文件：**
 
-- Modify: `get-shit-done/workflows/new-project.md`
+- 修改：`get-shit-done/workflows/new-project.md`
 
-This is the core change. Two places need updating:
+这是核心变更。有两个地方需要更新：
 
-- **Step 2a** (auto mode config creation, around line 168–195)
-- **Step 5** (interactive mode config creation, around line 470–498)
+- **第 2a 步**（自动模式配置创建，约第 168-195 行）
+- **第 5 步**（交互模式配置创建，约第 470-498 行）
 
-- [ ] **Step 3.1: Update Step 2a (auto mode)**
+- [ ] **步骤 3.1：更新第 2a 步（自动模式）**
 
-Find the block in Step 2a that creates config.json:
+在第 2a 步中找到创建 config.json 的代码块：
 
 ```markdown
-Create `.planning/config.json` with mode set to "yolo":
+创建 `.planning/config.json`，mode 设为 "yolo"：
 
 ```json
 {
@@ -460,13 +459,12 @@ Create `.planning/config.json` with mode set to "yolo":
   ...
 }
 ```
-
 ```
 
-Replace the inline JSON write instruction with:
+将内联 JSON 写入指令替换为：
 
 ```markdown
-Create `.planning/config.json` using the CLI (fills in all defaults automatically):
+使用 CLI 创建 `.planning/config.json`（自动填充所有默认值）：
 
 ```bash
 mkdir -p .planning
@@ -489,16 +487,15 @@ CHOICES
 )"
 ```
 
-The command merges your selections with all runtime defaults (`search_gitignored`, `brave_search`, `git` section), producing a fully-materialized config.
-
+该命令将你的选择与所有运行时默认值（`search_gitignored`、`brave_search`、`git` 部分）合并，生成完全物化的配置。
 ```
 
-- [ ] **Step 3.2: Update Step 5 (interactive mode)**
+- [ ] **步骤 3.2：更新第 5 步（交互模式）**
 
-Find the block in Step 5 that creates config.json:
+在第 5 步中找到创建 config.json 的代码块：
 
 ```markdown
-Create `.planning/config.json` with all settings:
+创建包含所有设置的 `.planning/config.json`：
 
 ```json
 {
@@ -506,13 +503,12 @@ Create `.planning/config.json` with all settings:
   ...
 }
 ```
-
 ```
 
-Replace with:
+替换为：
 
 ```markdown
-Create `.planning/config.json` using the CLI (fills in all defaults automatically):
+使用 CLI 创建 `.planning/config.json`（自动填充所有默认值）：
 
 ```bash
 mkdir -p .planning
@@ -534,20 +530,19 @@ CHOICES
 )"
 ```
 
-The command merges your selections with all runtime defaults (`search_gitignored`, `brave_search`, `git` section), producing a fully-materialized config.
-
+该命令将你的选择与所有运行时默认值（`search_gitignored`、`brave_search`、`git` 部分）合并，生成完全物化的配置。
 ```
 
-- [ ] **Step 3.3: Verify the workflow file reads correctly**
+- [ ] **步骤 3.3：验证工作流文件读取正确**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
 grep -n "config-new-project\|config\.json\|CHOICES" get-shit-done/workflows/new-project.md
 ```
 
-Expected: 2 occurrences of `config-new-project` (one per step), no more inline JSON templates for config creation.
+预期结果：2 处 `config-new-project`（每步一处），不再有用于配置创建的内联 JSON 模板。
 
-- [ ] **Step 3.4: Commit**
+- [ ] **步骤 3.4：提交**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
@@ -557,30 +552,30 @@ git commit -m "feat: use config-new-project in new-project workflow for full con
 
 ---
 
-## Task 4: Validation
+## 任务 4：验证
 
-- [ ] **Step 4.1: Run the full test suite**
+- [ ] **步骤 4.1：运行完整测试套件**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
 node --test tests/ 2>&1 | tail -30
 ```
 
-Expected: All tests pass (no regressions).
+预期结果：所有测试通过（无回归）。
 
-- [ ] **Step 4.2: Manual end-to-end validation**
+- [ ] **步骤 4.2：手动端到端验证**
 
-Simulate what `new-project.md` does for a new project:
+模拟 `new-project.md` 为新项目执行的操作：
 
 ```bash
-# Create a fresh project dir
+# 创建一个新的项目目录
 TMP=$(mktemp -d)
 cd "$TMP"
 
-# Step 1 simulation: what init new-project returns
+# 第 1 步模拟：init new-project 返回的内容
 node /Users/diego/Dev/get-shit-done/get-shit-done/bin/gsd-tools.cjs init new-project --cwd "$TMP"
 
-# Step 5 simulation: create full config
+# 第 5 步模拟：创建完整配置
 node /Users/diego/Dev/get-shit-done/get-shit-done/bin/gsd-tools.cjs config-new-project '{
   "mode": "interactive",
   "granularity": "standard",
@@ -595,17 +590,17 @@ node /Users/diego/Dev/get-shit-done/get-shit-done/bin/gsd-tools.cjs config-new-p
   }
 }' --cwd "$TMP"
 
-# Verify the file has all 12 expected keys
-echo "=== Generated config.json ==="
+# 验证文件具有全部 12 个预期键
+echo "=== 生成的 config.json ==="
 cat "$TMP/.planning/config.json"
 
-# Clean up
+# 清理
 rm -rf "$TMP"
 ```
 
-Expected output: a config.json with `mode`, `granularity`, `model_profile`, `commit_docs`, `parallelization`, `search_gitignored`, `brave_search`, `git` (3 sub-keys), `workflow` (4 sub-keys) — 12 top-level keys total (or 10 if counting `git` and `workflow` as single keys).
+预期输出：一个包含 `mode`、`granularity`、`model_profile`、`commit_docs`、`parallelization`、`search_gitignored`、`brave_search`、`git`（3 个子键）、`workflow`（4 个子键）的 config.json——共 12 个顶级键（或将 `git` 和 `workflow` 各算作一个键则为 10 个）。
 
-- [ ] **Step 4.3: Verify idempotency**
+- [ ] **步骤 4.3：验证幂等性**
 
 ```bash
 TMP=$(mktemp -d)
@@ -614,7 +609,7 @@ CHOICES='{"mode":"yolo","granularity":"coarse"}'
 node /Users/diego/Dev/get-shit-done/get-shit-done/bin/gsd-tools.cjs config-new-project "$CHOICES" --cwd "$TMP"
 FIRST=$(cat "$TMP/.planning/config.json")
 
-# Second call should be no-op
+# 第二次调用应为无操作
 node /Users/diego/Dev/get-shit-done/get-shit-done/bin/gsd-tools.cjs config-new-project "$CHOICES" --cwd "$TMP"
 SECOND=$(cat "$TMP/.planning/config.json")
 
@@ -622,9 +617,9 @@ SECOND=$(cat "$TMP/.planning/config.json")
 rm -rf "$TMP"
 ```
 
-Expected: `IDEMPOTENT: OK`
+预期结果：`IDEMPOTENT: OK`
 
-- [ ] **Step 4.4: Verify loadConfig still reads the new format correctly**
+- [ ] **步骤 4.4：验证 loadConfig 仍能正确读取新格式**
 
 ```bash
 TMP=$(mktemp -d)
@@ -634,67 +629,66 @@ node /Users/diego/Dev/get-shit-done/get-shit-done/bin/gsd-tools.cjs config-new-p
   "workflow":{"research":true,"plan_check":false,"verifier":true,"nyquist_validation":true}
 }' --cwd "$TMP"
 
-# loadConfig should correctly read plan_check (nested as workflow.plan_check)
+# loadConfig 应正确读取 plan_check（嵌套为 workflow.plan_check）
 node /Users/diego/Dev/get-shit-done/get-shit-done/bin/gsd-tools.cjs config-get workflow.plan_check --cwd "$TMP"
-# Expected: false
+# 预期：false
 
 node /Users/diego/Dev/get-shit-done/get-shit-done/bin/gsd-tools.cjs config-get git.branching_strategy --cwd "$TMP"
-# Expected: "none"
+# 预期："none"
 
 rm -rf "$TMP"
 ```
 
-- [ ] **Step 4.5: Final full test suite + commit**
+- [ ] **步骤 4.5：最终完整测试套件 + 提交**
 
 ```bash
 cd /Users/diego/Dev/get-shit-done
 node --test tests/ 2>&1 | grep -E "pass|fail|error" | tail -5
 ```
 
-Expected: All pass, 0 failures.
+预期结果：全部通过，0 失败。
 
 ---
 
-## Appendix: PR description for upstream
+## 附录：上游 PR 描述
 
 ```
-feat: materialize all config defaults at new-project initialization
+feat: 在 new-project 初始化时物化所有配置默认值
 
-**Problem:**
-`/gsd:new-project` creates `.planning/config.json` with only the 6 keys
-the user explicitly chose during onboarding. Five additional keys
-(`search_gitignored`, `brave_search`, `git.branching_strategy`,
-`git.phase_branch_template`, `git.milestone_branch_template`) are resolved
-silently by `loadConfig()` at runtime but never written to disk.
+**问题：**
+`/gsd:new-project` 创建的 `.planning/config.json` 仅包含用户在引导期间
+明确选择的 6 个键。另外 5 个键（`search_gitignored`、`brave_search`、
+`git.branching_strategy`、`git.phase_branch_template`、
+`git.milestone_branch_template`）由 `loadConfig()` 在运行时静默解析但
+从未写入磁盘。
 
-This creates two problems:
-1. **Discoverability**: users can't see or understand `git.branching_strategy`
-   without reading source code — it doesn't appear in their config.
-2. **Implicit expansion**: the first time `/gsd:settings` or `config-set`
-   writes to the config, those keys still aren't added. The config only
-   reflects a fraction of the effective configuration.
+这造成两个问题：
+1. **可发现性**：用户不阅读源码就无法看到或理解 `git.branching_strategy`——
+   它不会出现在配置中。
+2. **隐式扩展**：当 `/gsd:settings` 或 `config-set` 首次写入配置时，
+   这些键仍然不会被添加。配置只反映有效配置的一小部分。
 
-**Solution:**
-Add `config-new-project` CLI command to `gsd-tools.cjs`. The command:
-- Accepts user-chosen values as JSON
-- Merges them with all runtime defaults (including env-detected `brave_search`)
-- Writes the fully-materialized config in one shot
+**解决方案：**
+在 `gsd-tools.cjs` 中添加 `config-new-project` CLI 命令。该命令：
+- 接受用户选择的值作为 JSON
+- 将它们与所有运行时默认值（包括环境检测的 `brave_search`）合并
+- 一次性写入完全物化的配置
 
-Update `new-project.md` workflow (Steps 2a and 5) to call this command
-instead of writing a hardcoded partial JSON template. Defaults now live in
-exactly one place: `buildNewProjectConfig()` in `config.cjs`.
+更新 `new-project.md` 工作流（第 2a 步和第 5 步）以调用此命令，
+而不是写入硬编码的部分 JSON 模板。默认值现在只存在于一个地方：
+`config.cjs` 中的 `buildNewProjectConfig()`。
 
-**Why this is conservative:**
-- No changes to `loadConfig()`, `ensureConfigFile()`, or any read path
-- No new config keys introduced
-- No semantic changes — same values the system was already resolving silently
-- Fully backward-compatible: `loadConfig()` continues to handle both the old
-  partial format (existing projects) and the new full format
-- Idempotent: calling `config-new-project` twice is safe
-- No new user-facing flags
+**为什么这是保守的：**
+- 不修改 `loadConfig()`、`ensureConfigFile()` 或任何读取路径
+- 不引入新的配置键
+- 无语义变更——与系统之前静默解析的值相同
+- 完全向后兼容：`loadConfig()` 继续同时处理旧的部分格式（现有项目）
+  和新的完整格式
+- 幂等性：重复调用 `config-new-project` 是安全的
+- 无新的用户可见标志
 
-**Why this improves discoverability:**
-A developer opening `.planning/config.json` for the first time can now see
-`git.branching_strategy: "none"` and immediately understand that branching
-is available and configurable, without reading the GSD source.
+**为什么这提高了可发现性：**
+开发者首次打开 `.planning/config.json` 时，现在可以看到
+`git.branching_strategy: "none"`，并立即理解分支策略是可用且可配置的，
+无需阅读 GSD 源码。
 ```

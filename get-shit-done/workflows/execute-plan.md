@@ -176,15 +176,15 @@ Auth errors during execution are NOT failures — they're expected interaction p
 
 <deviation_rules>
 
-## Deviation Rules
+## 偏差规则
 
-You WILL discover unplanned work. Apply automatically, track all for Summary.
+你将会发现计划外工作。 自动应用，在摘要中跟踪所有。
 
-| Rule | Trigger | Action | Permission |
+| 规则 | 触发条件 | 操作 | 权限 |
 |------|---------|--------|------------|
-| **1: Bug** | Broken behavior, errors, wrong queries, type errors, security vulns, race conditions, leaks | Fix → test → verify → track `[Rule 1 - Bug]` | Auto |
-| **2: Missing Critical** | Missing essentials: error handling, validation, auth, CSRF/CORS, rate limiting, indexes, logging | Add → test → verify → track `[Rule 2 - Missing Critical]` | Auto |
-| **3: Blocking** | Prevents completion: missing deps, wrong types, broken imports, missing env/config/files, circular deps | Fix blocker → verify proceeds → track `[Rule 3 - Blocking]` | Auto |
+| **1：Bug** | 损坏行为、错误、错误查询、类型错误、安全漏洞、竞争条件、泄漏 | 修复→测试→验证→跟踪 `[Rule 1 - Bug]` | 自动 |
+| **2：缺失关键** | 缺失要点：错误处理、验证、认证、CSRF/CORS、速率限制、索引、日志 | 添加→测试→验证→跟踪 `[Rule 2 - Missing Critical]` | 自动 |
+| **3：阻塞** | 阻止完成：缺失依赖、错误类型、损坏导入、缺失环境/配置/文件、循环依赖 | 修复阻塞→验证继续→跟踪 `[Rule 3 - Blocking]` | 自动 |
 | **4: Architectural** | Structural change: new DB table, schema change, new service, switching libs, breaking API, new infra | STOP → present decision (below) → track `[Rule 4 - Architectural]` | Ask user |
 
 **Rule 4 format:**
@@ -201,9 +201,9 @@ Alternatives: [other approaches]
 Proceed with proposed change? (yes / different approach / defer)
 ```
 
-**Priority:** Rule 4 (STOP) > Rules 1-3 (auto) > unsure → Rule 4
-**Edge cases:** missing validation → R2 | null crash → R1 | new table → R4 | new column → R1/2
-**Heuristic:** Affects correctness/security/completion? → R1-3. Maybe? → R4.
+**优先级：** Rule 4 (STOP) > Rules 1-3 (auto) > unsure → Rule 4
+**边界情况：** missing validation → R2 | null crash → R1 | new table → R4 | new column → R1/2
+**启发式：** 影响正确性/安全性/完成？ → R1-3. Maybe? → R4.
 
 </deviation_rules>
 
@@ -315,7 +315,7 @@ If new untracked files appeared after running scripts or tools, decide for each:
 <step name="checkpoint_protocol">
 On `type="checkpoint:*"`: automate everything possible first. Checkpoints are for verification/decisions only.
 
-Display: `CHECKPOINT: [Type]` box → Progress {X}/{Y} → Task name → type-specific content → `YOUR ACTION: [signal]`
+展示： `CHECKPOINT: [Type]` box → Progress {X}/{Y} → Task name → type-specific content → `YOUR ACTION: [signal]`
 
 | Type | Content | Resume signal |
 |------|---------|---------------|
@@ -352,7 +352,7 @@ If `NODE_REPAIR` is `true`: invoke `@./.claude/get-shit-done/workflows/node-repa
 
 Node repair will attempt RETRY, DECOMPOSE, or PRUNE autonomously. Only reaches this gate again if repair budget is exhausted (ESCALATE).
 
-If `NODE_REPAIR` is `false` OR repair returns ESCALATE: STOP. Present: "Verification failed for Task [X]: [name]. Expected: [criteria]. Actual: [result]. Repair attempted: [summary of what was tried]." Options: Retry | Skip (mark incomplete) | Stop (investigate). If skipped → SUMMARY "Issues Encountered".
+If `NODE_REPAIR` is `false` OR repair returns ESCALATE: STOP. Present: "Verification failed for Task [X]: [name]. Expected: [criteria]. Actual: [result]. Repair attempted: [summary of what was tried]." 选项： Retry | Skip (mark incomplete) | Stop (investigate). If skipped → SUMMARY "Issues Encountered".
 </step>
 
 <step name="record_completion_time">
@@ -396,7 +396,7 @@ Next: more plans → "Ready for {next-plan}" | last → "Phase complete, ready f
 </step>
 
 <step name="update_current_position">
-Update STATE.md using gsd-tools:
+更新 STATE.md using gsd-tools:
 
 ```bash
 # Advance plan counter (handles last-plan edge case)

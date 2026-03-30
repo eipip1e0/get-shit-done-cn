@@ -1,25 +1,25 @@
 <overview>
-Git integration for GSD framework.
+GSD 框架的 Git 集成。
 </overview>
 
 <core_principle>
 
-**Commit outcomes, not process.**
+**提交成果，而非过程。**
 
-The git log should read like a changelog of what shipped, not a diary of planning activity.
+Git 日志应像已交付内容的变更日志，而不是规划活动的日记。
 </core_principle>
 
 <commit_points>
 
-| Event                   | Commit? | Why                                              |
-| ----------------------- | ------- | ------------------------------------------------ |
-| BRIEF + ROADMAP created | YES     | Project initialization                           |
-| PLAN.md created         | NO      | Intermediate - commit with plan completion       |
-| RESEARCH.md created     | NO      | Intermediate                                     |
-| DISCOVERY.md created    | NO      | Intermediate                                     |
-| **Task completed**      | YES     | Atomic unit of work (1 commit per task)         |
-| **Plan completed**      | YES     | Metadata commit (SUMMARY + STATE + ROADMAP)     |
-| Handoff created         | YES     | WIP state preserved                              |
+| 事件 | 提交？ | 原因 |
+|------|--------|------|
+| BRIEF + ROADMAP 创建 | 是 | 项目初始化 |
+| PLAN.md 创建 | 否 | 中间产物 — 随 plan 完成一起提交 |
+| RESEARCH.md 创建 | 否 | 中间产物 |
+| DISCOVERY.md 创建 | 否 | 中间产物 |
+| **Task 完成** | 是 | 原子工作单元（每个 task 1 次提交） |
+| **Plan 完成** | 是 | 元数据提交（SUMMARY + STATE + ROADMAP） |
+| Handoff 创建 | 是 | WIP 状态已保存 |
 
 </commit_points>
 
@@ -29,26 +29,26 @@ The git log should read like a changelog of what shipped, not a diary of plannin
 [ -d .git ] && echo "GIT_EXISTS" || echo "NO_GIT"
 ```
 
-If NO_GIT: Run `git init` silently. GSD projects always get their own repo.
+如果 NO_GIT：静默运行 `git init`。GSD 项目始终拥有自己的仓库。
 </git_check>
 
 <commit_formats>
 
 <format name="initialization">
-## Project Initialization (brief + roadmap together)
+## 项目初始化（brief + roadmap 一起）
 
 ```
 docs: initialize [project-name] ([N] phases)
 
-[One-liner from PROJECT.md]
+[PROJECT.md 的一句话描述]
 
 Phases:
-1. [phase-name]: [goal]
-2. [phase-name]: [goal]
-3. [phase-name]: [goal]
+1. [phase-name]: [目标]
+2. [phase-name]: [目标]
+3. [phase-name]: [目标]
 ```
 
-What to commit:
+提交内容：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: initialize [project-name] ([N] phases)" --files .planning/
@@ -57,34 +57,34 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: initialize [p
 </format>
 
 <format name="task-completion">
-## Task Completion (During Plan Execution)
+## Task 完成（Plan 执行期间）
 
-Each task gets its own commit immediately after completion.
+每个 task 在完成后立即提交。
 
-> **Parallel agents:** When running as a parallel executor (spawned by execute-phase),
-> use `--no-verify` on all commits to avoid pre-commit hook lock contention.
-> The orchestrator validates hooks once after all agents complete.
+> **并行 agent：** 当作为并行执行器运行时（由 execute-phase 生成），
+> 在所有提交中使用 `--no-verify` 以避免 pre-commit hook 锁竞争。
+> 编排器在所有 agent 完成后统一验证 hooks。
 
 ```
 {type}({phase}-{plan}): {task-name}
 
-- [Key change 1]
-- [Key change 2]
-- [Key change 3]
+- [关键变更 1]
+- [关键变更 2]
+- [关键变更 3]
 ```
 
-**Commit types:**
-- `feat` - New feature/functionality
-- `fix` - Bug fix
-- `test` - Test-only (TDD RED phase)
-- `refactor` - Code cleanup (TDD REFACTOR phase)
-- `perf` - Performance improvement
-- `chore` - Dependencies, config, tooling
+**提交类型：**
+- `feat` — 新功能/特性
+- `fix` — Bug 修复
+- `test` — 仅测试（TDD RED phase）
+- `refactor` — 代码清理（TDD REFACTOR phase）
+- `perf` — 性能改进
+- `chore` — 依赖、配置、工具
 
-**Examples:**
+**示例：**
 
 ```bash
-# Standard task
+# 标准 task
 git add src/api/auth.ts src/types/user.ts
 git commit -m "feat(08-02): create user registration endpoint
 
@@ -115,42 +115,42 @@ git commit -m "feat(07-02): implement JWT generation
 </format>
 
 <format name="plan-completion">
-## Plan Completion (After All Tasks Done)
+## Plan 完成（所有 Task 完成后）
 
-After all tasks committed, one final metadata commit captures plan completion.
+所有 task 提交后，一个最终的元数据提交捕获 plan 完成状态。
 
 ```
 docs({phase}-{plan}): complete [plan-name] plan
 
 Tasks completed: [N]/[N]
-- [Task 1 name]
-- [Task 2 name]
-- [Task 3 name]
+- [Task 1 名称]
+- [Task 2 名称]
+- [Task 3 名称]
 
 SUMMARY: .planning/phases/XX-name/{phase}-{plan}-SUMMARY.md
 ```
 
-What to commit:
+提交内容：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs({phase}-{plan}): complete [plan-name] plan" --files .planning/phases/XX-name/{phase}-{plan}-PLAN.md .planning/phases/XX-name/{phase}-{plan}-SUMMARY.md .planning/STATE.md .planning/ROADMAP.md
 ```
 
-**Note:** Code files NOT included - already committed per-task.
+**注意：** 代码文件不包含在内 — 已按 task 提交。
 
 </format>
 
 <format name="handoff">
-## Handoff (WIP)
+## Handoff（WIP）
 
 ```
 wip: [phase-name] paused at task [X]/[Y]
 
-Current: [task name]
-[If blocked:] Blocked: [reason]
+Current: [task 名称]
+[如果被阻塞：] Blocked: [原因]
 ```
 
-What to commit:
+提交内容：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "wip: [phase-name] paused at task [X]/[Y]" --files .planning/
@@ -161,7 +161,7 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "wip: [phase-name] p
 
 <example_log>
 
-**Old approach (per-plan commits):**
+**旧方案（按 plan 提交）：**
 ```
 a7f2d1 feat(checkout): Stripe payments with webhook verification
 3e9c4b feat(products): catalog with search, filters, and pagination
@@ -170,7 +170,7 @@ a7f2d1 feat(checkout): Stripe payments with webhook verification
 2f4a8d docs: initialize ecommerce-app (5 phases)
 ```
 
-**New approach (per-task commits):**
+**新方案（按 task 提交）：**
 ```
 # Phase 04 - Checkout
 1a2b3c docs(04-01): complete checkout flow plan
@@ -202,64 +202,64 @@ a7f2d1 feat(checkout): Stripe payments with webhook verification
 5c6d7e docs: initialize ecommerce-app (5 phases)
 ```
 
-Each plan produces 2-4 commits (tasks + metadata). Clear, granular, bisectable.
+每个 plan 产生 2-4 次提交（tasks + 元数据）。清晰、细粒度、可二分查找。
 
 </example_log>
 
 <anti_patterns>
 
-**Still don't commit (intermediate artifacts):**
-- PLAN.md creation (commit with plan completion)
-- RESEARCH.md (intermediate)
-- DISCOVERY.md (intermediate)
-- Minor planning tweaks
-- "Fixed typo in roadmap"
+**仍然不要提交的（中间产物）：**
+- PLAN.md 创建（随 plan 完成一起提交）
+- RESEARCH.md（中间产物）
+- DISCOVERY.md（中间产物）
+- 微小的规划调整
+- "修复 roadmap 中的拼写错误"
 
-**Do commit (outcomes):**
-- Each task completion (feat/fix/test/refactor)
-- Plan completion metadata (docs)
-- Project initialization (docs)
+**要提交的（成果）：**
+- 每个 task 完成（feat/fix/test/refactor）
+- Plan 完成元数据（docs）
+- 项目初始化（docs）
 
-**Key principle:** Commit working code and shipped outcomes, not planning process.
+**关键原则：** 提交可运行的代码和已交付的成果，而非规划过程。
 
 </anti_patterns>
 
 <commit_strategy_rationale>
 
-## Why Per-Task Commits?
+## 为什么按 Task 提交？
 
-**Context engineering for AI:**
-- Git history becomes primary context source for future Claude sessions
-- `git log --grep="{phase}-{plan}"` shows all work for a plan
-- `git diff <hash>^..<hash>` shows exact changes per task
-- Less reliance on parsing SUMMARY.md = more context for actual work
+**AI 上下文工程：**
+- Git 历史成为未来 Claude session 的主要上下文来源
+- `git log --grep="{phase}-{plan}"` 显示某个 plan 的所有工作
+- `git diff <hash>^..<hash>` 显示每个 task 的确切变更
+- 减少对解析 SUMMARY.md 的依赖 = 为实际工作提供更多上下文
 
-**Failure recovery:**
-- Task 1 committed ✅, Task 2 failed ❌
-- Claude in next session: sees task 1 complete, can retry task 2
-- Can `git reset --hard` to last successful task
+**失败恢复：**
+- Task 1 已提交，Task 2 失败
+- Claude 在下一个 session 中：看到 task 1 已完成，可以重试 task 2
+- 可以 `git reset --hard` 到最后一个成功的 task
 
-**Debugging:**
-- `git bisect` finds exact failing task, not just failing plan
-- `git blame` traces line to specific task context
-- Each commit is independently revertable
+**调试：**
+- `git bisect` 找到确切的失败 task，而不仅是失败的 plan
+- `git blame` 将代码行追溯到具体的 task 上下文
+- 每次提交都可以独立回退
 
-**Observability:**
-- Solo developer + Claude workflow benefits from granular attribution
-- Atomic commits are git best practice
-- "Commit noise" irrelevant when consumer is Claude, not humans
+**可观测性：**
+- 独立开发者 + Claude workflow 受益于细粒度的归属
+- 原子提交是 git 最佳实践
+- 当消费者是 Claude 而非人类时，"提交噪音"无关紧要
 
 </commit_strategy_rationale>
 
 <sub_repos_support>
 
-## Multi-Repo Workspace Support (sub_repos)
+## 多仓库 Workspace 支持（sub_repos）
 
-For workspaces with separate git repos (e.g., `backend/`, `frontend/`, `shared/`), GSD routes commits to each repo independently.
+对于拥有独立 git 仓库的 workspace（例如 `backend/`、`frontend/`、`shared/`），GSD 将提交路由到每个仓库独立执行。
 
-### Configuration
+### 配置
 
-In `.planning/config.json`, list sub-repo directories under `planning.sub_repos`:
+在 `.planning/config.json` 中，在 `planning.sub_repos` 下列出子仓库目录：
 
 ```json
 {
@@ -270,26 +270,26 @@ In `.planning/config.json`, list sub-repo directories under `planning.sub_repos`
 }
 ```
 
-Set `commit_docs: false` so planning docs stay local and are not committed to any sub-repo.
+设置 `commit_docs: false` 使规划文档保留在本地，不提交到任何子仓库。
 
-### How It Works
+### 工作原理
 
-1. **Auto-detection:** During `/gsd:new-project`, directories with their own `.git` folder are detected and offered for selection as sub-repos. On subsequent runs, `loadConfig` auto-syncs the `sub_repos` list with the filesystem — adding newly created repos and removing deleted ones. This means `config.json` may be rewritten automatically when repos change on disk.
-2. **File grouping:** Code files are grouped by their sub-repo prefix (e.g., `backend/src/api/users.ts` belongs to the `backend/` repo).
-3. **Independent commits:** Each sub-repo receives its own atomic commit via `gsd-tools.cjs commit-to-subrepo`. File paths are made relative to the sub-repo root before staging.
-4. **Planning stays local:** The `.planning/` directory is not committed; it acts as cross-repo coordination.
+1. **自动检测：** 在 `/gsd:new-project` 期间，检测拥有独立 `.git` 文件夹的目录并提供选择作为子仓库。后续运行时，`loadConfig` 自动将 `sub_repos` 列表与文件系统同步 — 添加新创建的仓库并移除已删除的。这意味着当磁盘上的仓库发生变化时，`config.json` 可能会被自动重写。
+2. **文件分组：** 代码文件按其子仓库前缀分组（例如 `backend/src/api/users.ts` 属于 `backend/` 仓库）。
+3. **独立提交：** 每个子仓库通过 `gsd-tools.cjs commit-to-subrepo` 接收自己的原子提交。文件路径在暂存前被转换为相对于子仓库根目录的路径。
+4. **规划保持本地：** `.planning/` 目录不被提交；它充当跨仓库协调的角色。
 
-### Commit Routing
+### 提交路由
 
-Instead of the standard `commit` command, use `commit-to-subrepo` when `sub_repos` is configured:
+当配置了 `sub_repos` 时，使用 `commit-to-subrepo` 替代标准 `commit` 命令：
 
 ```bash
 node ~/.claude/get-shit-done/bin/gsd-tools.cjs commit-to-subrepo "feat(02-01): add user API" \
   --files backend/src/api/users.ts backend/src/types/user.ts frontend/src/components/UserForm.tsx
 ```
 
-This stages `src/api/users.ts` and `src/types/user.ts` in the `backend/` repo, and `src/components/UserForm.tsx` in the `frontend/` repo, then commits each independently with the same message.
+这将 `src/api/users.ts` 和 `src/types/user.ts` 暂存到 `backend/` 仓库，将 `src/components/UserForm.tsx` 暂存到 `frontend/` 仓库，然后以相同消息独立提交每个仓库。
 
-Files that don't match any configured sub-repo are reported as unmatched.
+不匹配任何已配置子仓库的文件将被报告为未匹配。
 
 </sub_repos_support>

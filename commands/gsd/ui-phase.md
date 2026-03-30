@@ -1,6 +1,6 @@
 ---
 name: gsd:ui-phase
-description: Generate UI design contract (UI-SPEC.md) for frontend phases
+description: 为前端 phase 生成 UI 设计合约（UI-SPEC.md）
 argument-hint: "[phase]"
 allowed-tools:
   - Read
@@ -14,9 +14,9 @@ allowed-tools:
   - mcp__context7__*
 ---
 <objective>
-Create a UI design contract (UI-SPEC.md) for a frontend phase.
-Orchestrates gsd-ui-researcher and gsd-ui-checker.
-Flow: Validate → Research UI → Verify UI-SPEC → Done
+为前端 phase 创建 UI 设计合约（UI-SPEC.md）。
+编排 gsd-ui-researcher 和 gsd-ui-checker。
+流程：验证 → 研究 UI → 验证 UI-SPEC → 完成
 </objective>
 
 <execution_context>
@@ -25,10 +25,10 @@ Flow: Validate → Research UI → Verify UI-SPEC → Done
 </execution_context>
 
 <context>
-Phase number: $ARGUMENTS — optional, auto-detects next unplanned phase if omitted.
+Phase 编号：$ARGUMENTS——可选，省略时自动检测下一个未规划的 phase。
 </context>
 
 <process>
-Execute @~/.claude/get-shit-done/workflows/ui-phase.md end-to-end.
-Preserve all workflow gates.
+执行 @~/.claude/get-shit-done/workflows/ui-phase.md，端到端执行。
+保留所有 workflow 关卡。
 </process>

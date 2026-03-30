@@ -20,18 +20,18 @@ If no active phase detected, ask user which phase they're pausing work on.
 </step>
 
 <step name="gather">
-**Collect complete state for handoff:**
+**收集完整的交接状态：**
 
-1. **Current position**: Which phase, which plan, which task
-2. **Work completed**: What got done this session
-3. **Work remaining**: What's left in current plan/phase
-4. **Decisions made**: Key decisions and rationale
-5. **Blockers/issues**: Anything stuck
-6. **Human actions pending**: Things that need manual intervention (MCP setup, API keys, approvals, manual testing)
-7. **Background processes**: Any running servers/watchers that were part of the workflow
-8. **Files modified**: What's changed but not committed
+1. **当前位置**：哪个 phase、哪个计划、哪个任务
+2. **已完成工作**：本 session 完成了什么
+3. **剩余工作**：当前计划/phase 中剩余什么
+4. **做出的决策**：关键决策和理由
+5. **阻塞项/问题**：任何卡住的内容
+6. **待人工操作**：需要手动干预的内容 (MCP setup, API keys, approvals, manual testing)
+7. **后台进程**：任何运行中的服务器/监视器 that were part of the workflow
+8. **修改的文件**：已更改但未提交的内容
 
-Ask user for clarifications if needed via conversational questions.
+如有需要通过对话问题向用户询问澄清。
 
 **Also inspect SUMMARY.md files for false completions:**
 ```bash
@@ -133,7 +133,7 @@ Start with: [specific first action when resuming]
 </next_action>
 ```
 
-Be specific enough for a fresh Claude to understand immediately.
+要足够具体，让新的 Claude 能立即理解。
 
 Use `current-timestamp` for last_updated field. You can use init todos (which provides timestamps) or call directly:
 ```bash

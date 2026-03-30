@@ -1,6 +1,6 @@
-# Continue-Here Template
+# Continue-Here 模板
 
-Copy and fill this structure for `.planning/phases/XX-name/.continue-here.md`:
+复制并填充此结构到 `.planning/phases/XX-name/.continue-here.md`：
 
 ```yaml
 ---
@@ -14,65 +14,65 @@ last_updated: 2025-01-15T14:30:00Z
 
 ```markdown
 <current_state>
-[Where exactly are we? What's the immediate context?]
+[我们当前在哪里？当前上下文是什么？]
 </current_state>
 
 <completed_work>
-[What got done this session - be specific]
+[本次 session 完成了什么 - 具体说明]
 
-- Task 1: [name] - Done
-- Task 2: [name] - Done
-- Task 3: [name] - In progress, [what's done on it]
+- Task 1：[名称] - 已完成
+- Task 2：[名称] - 已完成
+- Task 3：[名称] - 进行中，[已完成的部分]
 </completed_work>
 
 <remaining_work>
-[What's left in this phase]
+[本 phase 还剩什么]
 
-- Task 3: [name] - [what's left to do]
-- Task 4: [name] - Not started
-- Task 5: [name] - Not started
+- Task 3：[名称] - [剩余工作]
+- Task 4：[名称] - 未开始
+- Task 5：[名称] - 未开始
 </remaining_work>
 
 <decisions_made>
-[Key decisions and why - so next session doesn't re-debate]
+[关键决策及原因 - 避免下次 session 重新讨论]
 
-- Decided to use [X] because [reason]
-- Chose [approach] over [alternative] because [reason]
+- 决定使用 [X] 因为 [原因]
+- 选择 [方案] 而非 [替代方案] 因为 [原因]
 </decisions_made>
 
 <blockers>
-[Anything stuck or waiting on external factors]
+[卡住的或等待外部因素的事项]
 
-- [Blocker 1]: [status/workaround]
+- [阻塞 1]：[状态/变通方案]
 </blockers>
 
 <context>
-[Mental state, "vibe", anything that helps resume smoothly]
+[心理状态、"感觉"、任何有助于顺利恢复的内容]
 
-[What were you thinking about? What was the plan?
-This is the "pick up exactly where you left off" context.]
+[你在想什么？计划是什么？
+这是 "准确从离开的地方继续" 的上下文。]
 </context>
 
 <next_action>
-[The very first thing to do when resuming]
+[恢复时要做的第一件事]
 
-Start with: [specific action]
+从这里开始：[具体操作]
 </next_action>
 ```
 
 <yaml_fields>
-Required YAML frontmatter:
+必需的 YAML frontmatter：
 
-- `phase`: Directory name (e.g., `02-authentication`)
-- `task`: Current task number
-- `total_tasks`: How many tasks in phase
-- `status`: `in_progress`, `blocked`, `almost_done`
-- `last_updated`: ISO timestamp
+- `phase`：目录名称（例如 `02-authentication`）
+- `task`：当前 task 编号
+- `total_tasks`：phase 中的 task 总数
+- `status`：`in_progress`、`blocked`、`almost_done`
+- `last_updated`：ISO 时间戳
 </yaml_fields>
 
 <guidelines>
-- Be specific enough that a fresh Claude instance understands immediately
-- Include WHY decisions were made, not just what
-- The `<next_action>` should be actionable without reading anything else
-- This file gets DELETED after resume - it's not permanent storage
+- 足够具体，让新的 Claude 实例能立即理解
+- 包含决策的 WHY，而不仅仅是什么
+- `<next_action>` 应该无需阅读其他内容即可执行
+- 此文件在恢复后被删除 — 它不是永久存储
 </guidelines>

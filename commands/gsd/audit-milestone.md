@@ -1,7 +1,7 @@
 ---
 name: gsd:audit-milestone
-description: Audit milestone completion against original intent before archiving
-argument-hint: "[version]"
+description: 在归档前审计 milestone 完成度是否符合原始意图
+argument-hint: "[版本]"
 allowed-tools:
   - Read
   - Glob
@@ -11,9 +11,9 @@ allowed-tools:
   - Write
 ---
 <objective>
-Verify milestone achieved its definition of done. Check requirements coverage, cross-phase integration, and end-to-end flows.
+验证 milestone 是否达成其完成定义。检查需求覆盖度、跨 phase 集成和端到端流程。
 
-**This command IS the orchestrator.** Reads existing VERIFICATION.md files (phases already verified during execute-phase), aggregates tech debt and deferred gaps, then spawns integration checker for cross-phase wiring.
+**此命令即为编排器。** 读取已有的 VERIFICATION.md 文件（phase 已在 execute-phase 期间验证），汇总技术债务和延迟的差距，然后生成集成检查器用于跨 phase 连接。
 </objective>
 
 <execution_context>
@@ -21,16 +21,16 @@ Verify milestone achieved its definition of done. Check requirements coverage, c
 </execution_context>
 
 <context>
-Version: $ARGUMENTS (optional — defaults to current milestone)
+版本：$ARGUMENTS（可选——默认为当前 milestone）
 
-Core planning files are resolved in-workflow (`init milestone-op`) and loaded only as needed.
+核心规划文件在 workflow 内解析（`init milestone-op`）并按需加载。
 
-**Completed Work:**
+**已完成的工作：**
 Glob: .planning/phases/*/*-SUMMARY.md
 Glob: .planning/phases/*/*-VERIFICATION.md
 </context>
 
 <process>
-Execute the audit-milestone workflow from @~/.claude/get-shit-done/workflows/audit-milestone.md end-to-end.
-Preserve all workflow gates (scope determination, verification reading, integration check, requirements coverage, routing).
+执行 audit-milestone workflow，来自 @~/.claude/get-shit-done/workflows/audit-milestone.md，端到端执行。
+保留所有 workflow 关卡（范围确定、验证读取、集成检查、需求覆盖、路由）。
 </process>

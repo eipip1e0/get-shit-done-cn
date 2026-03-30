@@ -1,7 +1,7 @@
 <purpose>
 Validate built features through conversational testing with persistent state. Creates UAT.md that tracks test progress, survives /clear, and feeds gaps into /gsd:plan-phase --gaps.
 
-User tests, Claude records. One test at a time. Plain text responses.
+用户测试，Claude 记录。一次一个测试。纯文本响应。
 </purpose>
 
 <available_agent_types>
@@ -11,13 +11,13 @@ Valid GSD subagent types (use exact names — do not fall back to 'general-purpo
 </available_agent_types>
 
 <philosophy>
-**Show expected, ask if reality matches.**
+**展示预期，询问现实是否匹配。**
 
-Claude presents what SHOULD happen. User confirms or describes what's different.
-- "yes" / "y" / "next" / empty → pass
-- Anything else → logged as issue, severity inferred
+Claude 展示应该发生什么。用户确认或描述差异。
+- "yes" / "y" / "next" / 空 → 通过
+- 其他任何内容 → 记录为问题，推断严重性
 
-No Pass/Fail buttons. No severity questions. Just: "Here's what should happen. Does it?"
+无通过/失败按钮。无严重性问题。 只需："这是应该发生的。是吗？"
 </philosophy>
 
 <template>
@@ -408,7 +408,7 @@ Diagnosis runs automatically - no user prompt. Parallel agents investigate simul
 <step name="plan_gap_closure">
 **Auto-plan fixes from diagnosed gaps:**
 
-Display:
+展示：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► PLANNING FIXES
@@ -456,7 +456,7 @@ On return:
 <step name="verify_gap_plans">
 **Verify fix plans with checker:**
 
-Display:
+展示：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► VERIFYING FIX PLANS
@@ -507,7 +507,7 @@ On return:
 
 **If iteration_count < 3:**
 
-Display: `Sending back to planner for revision... (iteration {N}/3)`
+展示： `Sending back to planner for revision... (iteration {N}/3)`
 
 Spawn gsd-planner with revision context:
 
@@ -546,12 +546,12 @@ Increment iteration_count
 
 **If iteration_count >= 3:**
 
-Display: `Max iterations reached. {N} issues remain.`
+展示： `Max iterations reached. {N} issues remain.`
 
 Offer options:
 1. Force proceed (execute despite issues)
 2. Provide guidance (user gives direction, retry)
-3. Abandon (exit, user runs /gsd:plan-phase manually)
+3. 放弃 (exit, user runs /gsd:plan-phase manually)
 
 Wait for user response.
 </step>

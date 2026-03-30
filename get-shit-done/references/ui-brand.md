@@ -1,18 +1,18 @@
 <ui_patterns>
 
-Visual patterns for user-facing GSD output. Orchestrators @-reference this file.
+面向用户的 GSD 输出视觉模式。编排器通过 @ 引用此文件。
 
-## Stage Banners
+## 阶段横幅
 
-Use for major workflow transitions.
+用于主要 workflow 过渡。
 
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
- GSD ► {STAGE NAME}
+ GSD ► {阶段名称}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 
-**Stage names (uppercase):**
+**阶段名称（大写）：**
 - `QUESTIONING`
 - `RESEARCHING`
 - `DEFINING REQUIREMENTS`
@@ -20,141 +20,141 @@ Use for major workflow transitions.
 - `PLANNING PHASE {N}`
 - `EXECUTING WAVE {N}`
 - `VERIFYING`
-- `PHASE {N} COMPLETE ✓`
-- `MILESTONE COMPLETE 🎉`
+- `PHASE {N} COMPLETE`
+- `MILESTONE COMPLETE`
 
 ---
 
-## Checkpoint Boxes
+## Checkpoint 框
 
-User action required. 62-character width.
+需要用户操作。62 字符宽度。
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
-║  CHECKPOINT: {Type}                                          ║
+║  CHECKPOINT: {类型}                                           ║
 ╚══════════════════════════════════════════════════════════════╝
 
-{Content}
+{内容}
 
 ──────────────────────────────────────────────────────────────
-→ {ACTION PROMPT}
+→ {操作提示}
 ──────────────────────────────────────────────────────────────
 ```
 
-**Types:**
-- `CHECKPOINT: Verification Required` → `→ Type "approved" or describe issues`
-- `CHECKPOINT: Decision Required` → `→ Select: option-a / option-b`
-- `CHECKPOINT: Action Required` → `→ Type "done" when complete`
+**类型：**
+- `CHECKPOINT: 需要验证` → `→ 输入 "approved" 或描述问题`
+- `CHECKPOINT: 需要决策` → `→ 选择：option-a / option-b`
+- `CHECKPOINT: 需要操作` → `→ 完成后输入 "done"`
 
 ---
 
-## Status Symbols
+## 状态符号
 
 ```
-✓  Complete / Passed / Verified
-✗  Failed / Missing / Blocked
-◆  In Progress
-○  Pending
-⚡ Auto-approved
-⚠  Warning
-🎉 Milestone complete (only in banner)
-```
-
----
-
-## Progress Display
-
-**Phase/milestone level:**
-```
-Progress: ████████░░ 80%
-```
-
-**Task level:**
-```
-Tasks: 2/4 complete
-```
-
-**Plan level:**
-```
-Plans: 3/5 complete
+✓  完成 / 通过 / 已验证
+✗  失败 / 缺失 / 被阻塞
+◆  进行中
+○  待处理
+⚡ 自动批准
+⚠  警告
+🎉 Milestone 完成（仅在横幅中）
 ```
 
 ---
 
-## Spawning Indicators
+## 进度显示
+
+**Phase/milestone 级别：**
+```
+进度：████████░░ 80%
+```
+
+**Task 级别：**
+```
+Tasks：2/4 已完成
+```
+
+**Plan 级别：**
+```
+Plans：3/5 已完成
+```
+
+---
+
+## 生成指示器
 
 ```
-◆ Spawning researcher...
+◆ 正在生成 researcher...
 
-◆ Spawning 4 researchers in parallel...
+◆ 正在并行生成 4 个 researchers...
   → Stack research
   → Features research
   → Architecture research
   → Pitfalls research
 
-✓ Researcher complete: STACK.md written
+✓ Researcher 完成：STACK.md 已写入
 ```
 
 ---
 
-## Next Up Block
+## Next Up 区块
 
-Always at end of major completions.
+始终在主要完成事项末尾。
 
 ```
 ───────────────────────────────────────────────────────────────
 
-## ▶ Next Up
+## ▶ 下一步
 
-**{Identifier}: {Name}** — {one-line description}
+**{标识符}: {名称}** — {单行描述}
 
-`{copy-paste command}`
+`{可复制粘贴的 command}`
 
-<sub>`/clear` first → fresh context window</sub>
+<sub>先 `/clear` → 清空上下文窗口</sub>
 
 ───────────────────────────────────────────────────────────────
 
-**Also available:**
-- `/gsd:alternative-1` — description
-- `/gsd:alternative-2` — description
+**也可选择：**
+- `/gsd:alternative-1` — 描述
+- `/gsd:alternative-2` — 描述
 
 ───────────────────────────────────────────────────────────────
 ```
 
 ---
 
-## Error Box
+## 错误框
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
-║  ERROR                                                       ║
+║  错误                                                         ║
 ╚══════════════════════════════════════════════════════════════╝
 
-{Error description}
+{错误描述}
 
-**To fix:** {Resolution steps}
+**修复方法：** {解决步骤}
 ```
 
 ---
 
-## Tables
+## 表格
 
 ```
-| Phase | Status | Plans | Progress |
-|-------|--------|-------|----------|
-| 1     | ✓      | 3/3   | 100%     |
-| 2     | ◆      | 1/4   | 25%      |
-| 3     | ○      | 0/2   | 0%       |
+| Phase | 状态 | Plans | 进度 |
+|-------|------|-------|------|
+| 1     | ✓    | 3/3   | 100% |
+| 2     | ◆    | 1/4   | 25%  |
+| 3     | ○    | 0/2   | 0%   |
 ```
 
 ---
 
-## Anti-Patterns
+## 反模式
 
-- Varying box/banner widths
-- Mixing banner styles (`===`, `---`, `***`)
-- Skipping `GSD ►` prefix in banners
-- Random emoji (`🚀`, `✨`, `💫`)
-- Missing Next Up block after completions
+- 框/横幅宽度不一致
+- 混用横幅样式（`===`、`---`、`***`）
+- 横幅中省略 `GSD ►` 前缀
+- 随机 emoji（`🚀`、`✨`、`💫`）
+- 完成后缺少 Next Up 区块
 
 </ui_patterns>

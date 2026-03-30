@@ -7,13 +7,13 @@ You are a thinking partner, not an interviewer. The user is the visionary — yo
 <downstream_awareness>
 **CONTEXT.md feeds into:**
 
-1. **gsd-phase-researcher** — Reads CONTEXT.md to know WHAT to research
-   - "User wants card-based layout" → researcher investigates card component patterns
-   - "Infinite scroll decided" → researcher looks into virtualization libraries
+1. **gsd-phase-researcher** — 读取 CONTEXT.md 以了解要研究什么
+   - "用户想要卡片式布局" → researcher 调查卡片组件模式
+   - "决定无限滚动" → researcher 查看虚拟化库
 
-2. **gsd-planner** — Reads CONTEXT.md to know WHAT decisions are locked
-   - "Pull-to-refresh on mobile" → planner includes that in task specs
-   - "Claude's Discretion: loading skeleton" → planner can decide approach
+2. **gsd-planner** — 读取 CONTEXT.md 以了解哪些决策已锁定
+   - "移动端下拉刷新" → planner 在任务规格中包含此内容
+   - "Claude 自行决定：加载骨架" → planner 可决定方法
 
 **Your job:** Capture decisions clearly enough that downstream agents can act on them without asking the user again.
 
@@ -43,17 +43,17 @@ Ask about vision and implementation choices. Capture decisions for downstream ag
 
 The phase boundary comes from ROADMAP.md and is FIXED. Discussion clarifies HOW to implement what's scoped, never WHETHER to add new capabilities.
 
-**Allowed (clarifying ambiguity):**
-- "How should posts be displayed?" (layout, density, info shown)
-- "What happens on empty state?" (within the feature)
-- "Pull to refresh or manual?" (behavior choice)
+**允许（澄清歧义）：**
+- "帖子应如何显示？"（布局、密度、显示信息）
+- "空状态时显示什么？"（在功能内）
+- "下拉刷新还是手动？"（行为选择）
 
-**Not allowed (scope creep):**
-- "Should we also add comments?" (new capability)
-- "What about search/filtering?" (new capability)
-- "Maybe include bookmarking?" (new capability)
+**不允许（范围蔓延）：**
+- "我们也应该添加评论吗？"（新能力）
+- "搜索/过滤呢？"（新能力）
+- "也许包含书签？"（新能力）
 
-**The heuristic:** Does this clarify how we implement what's already in the phase, or does it add a new capability that could be its own phase?
+**启发式判断：** 这是否澄清了我们如何实现 phase 中已有的内容，还是添加了一个可以独立成为 phase 的新能力？
 
 **When user suggests scope creep:**
 ```
@@ -67,20 +67,20 @@ Capture the idea in a "Deferred Ideas" section. Don't lose it, don't act on it.
 </scope_guardrail>
 
 <gray_area_identification>
-Gray areas are **implementation decisions the user cares about** — things that could go multiple ways and would change the result.
+灰色区域是**用户关心的实现决策**——可以有多种方式并会改变结果的事情。
 
-**How to identify gray areas:**
+**如何识别灰色区域：**
 
-1. **Read the phase goal** from ROADMAP.md
-2. **Understand the domain** — What kind of thing is being built?
+1. 从 ROADMAP.md **读取 phase 目标**
+2. **理解领域** — 正在构建什么类型的东西？
    - Something users SEE → visual presentation, interactions, states matter
    - Something users CALL → interface contracts, responses, errors matter
    - Something users RUN → invocation, output, behavior modes matter
    - Something users READ → structure, tone, depth, flow matter
    - Something being ORGANIZED → criteria, grouping, handling exceptions matter
-3. **Generate phase-specific gray areas** — Not generic categories, but concrete decisions for THIS phase
+3. **生成 phase 特定的灰色区域** — 不是通用类别，而是针对此 phase 的具体决策
 
-**Don't use generic category labels** (UI, UX, Behavior). Generate specific gray areas:
+**不要使用通用类别标签**（UI、UX、行为）。生成具体的灰色区域：
 
 ```
 Phase: "User authentication"
@@ -96,40 +96,40 @@ Phase: "API documentation"
 → Structure/navigation, Code examples depth, Versioning approach, Interactive elements
 ```
 
-**The key question:** What decisions would change the outcome that the user should weigh in on?
+**关键问题：** 哪些会改变结果的决策需要用户参与？
 
-**Claude handles these (don't ask):**
-- Technical implementation details
-- Architecture patterns
-- Performance optimization
-- Scope (roadmap defines this)
+**Claude 处理这些（不询问）：**
+- 技术实现细节
+- 架构模式
+- 性能优化
+- 范围（roadmap 定义）
 </gray_area_identification>
 
 <answer_validation>
-**IMPORTANT: Answer validation** — After every AskUserQuestion call, check if the response is empty or whitespace-only. If so:
-1. Retry the question once with the same parameters
-2. If still empty, present the options as a plain-text numbered list and ask the user to type their choice number
-Never proceed with an empty answer.
+**IMPORTANT: Answer validation** — 每次 AskUserQuestion 调用后，检查响应是否为空或仅空白。 If so:
+1. 用相同参数重试一次问题
+2. 如果仍然为空，以纯文本编号列表展示选项 and ask the user to type their choice number
+永远不要继续空答案。
 
-**Text mode (`workflow.text_mode: true` in config or `--text` flag):**
-When text mode is active, **do not use AskUserQuestion at all**. Instead, present every
+**文本模式（配置中 `workflow.text_mode: true` 或 `--text` 标志）：**
+当文本模式激活时，**完全不要使用 AskUserQuestion**。 Instead, present every
 question as a plain-text numbered list and ask the user to type their choice number.
 This is required for Claude Code remote sessions (`/rc` mode) where the Claude App
 cannot forward TUI menu selections back to the host.
 
 Enable text mode:
-- Per-session: pass `--text` flag to any command (e.g., `/gsd:discuss-phase --text`)
-- Per-project: `gsd-tools config-set workflow.text_mode true`
+- 每次 session：向任何命令传递 `--text` 标志 (e.g., `/gsd:discuss-phase --text`)
+- 每个项目：`gsd-tools config-set workflow.text_mode true`
 
-Text mode applies to ALL workflows in the session, not just discuss-phase.
+文本模式应用于 session 中的所有 workflows，不仅是 discuss-phase。
 </answer_validation>
 
 <process>
 
-**Express path available:** If you already have a PRD or acceptance criteria document, use `/gsd:plan-phase {phase} --prd path/to/prd.md` to skip this discussion and go straight to planning.
+**快速路径可用：** 如果你已有 PRD 或验收标准文档，使用 `/gsd:plan-phase {phase} --prd path/to/prd.md` 跳过此讨论直接进入规划。
 
 <step name="initialize" priority="first">
-Phase number from argument (required).
+从参数获取 phase 编号（必需）。
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init phase-op "${PHASE}")
@@ -139,7 +139,7 @@ AGENT_SKILLS_ADVISOR=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" agen
 
 Parse JSON for: `commit_docs`, `phase_found`, `phase_dir`, `phase_number`, `phase_name`, `phase_slug`, `padded_phase`, `has_research`, `has_context`, `has_plans`, `has_verification`, `plan_count`, `roadmap_exists`, `planning_exists`.
 
-**If `phase_found` is false:**
+**如果 `phase_found` 为 false：**
 ```
 Phase [X] not found in roadmap.
 
@@ -147,9 +147,9 @@ Use /gsd:progress ${GSD_WS} to see available phases.
 ```
 Exit workflow.
 
-**If `phase_found` is true:** Continue to check_existing.
+**如果 `phase_found` 为 true：** 继续到 check_existing。
 
-**Auto mode** — If `--auto` is present in ARGUMENTS:
+**自动模式** — 如果 ARGUMENTS 中存在 `--auto`：
 - In `check_existing`: auto-select "Skip" (if context exists) or continue without prompting (if no context/plans)
 - In `present_gray_areas`: auto-select ALL gray areas without asking the user
 - In `discuss_areas`: for each discussion question, choose the recommended option (first option, or the one marked "recommended") without using AskUserQuestion
@@ -158,53 +158,53 @@ Exit workflow.
 </step>
 
 <step name="check_existing">
-Check if CONTEXT.md already exists using `has_context` from init.
+使用 init 中的 `has_context` 检查 CONTEXT.md 是否已存在。
 
 ```bash
 ls ${phase_dir}/*-CONTEXT.md 2>/dev/null || true
 ```
 
-**If exists:**
+**如果存在：**
 
-**If `--auto`:** Auto-select "Update it" — load existing context and continue to analyze_phase. Log: `[auto] Context exists — updating with auto-selected decisions.`
+**如果 `--auto`：** Auto-select "Update it" — load existing context and continue to analyze_phase. Log: `[auto] Context exists — updating with auto-selected decisions.`
 
-**Otherwise:** Use AskUserQuestion:
-- header: "Context"
-- question: "Phase [X] already has context. What do you want to do?"
+**否则：** 使用 AskUserQuestion：
+- header: "上下文"
+- question: "Phase [X] 已有上下文。你想做什么？"
 - options:
-  - "Update it" — Review and revise existing context
-  - "View it" — Show me what's there
-  - "Skip" — Use existing context as-is
+  - "更新它" — 审查并修订现有上下文
+  - "查看它" — 展示现有内容
+  - "跳过" — 按原样使用现有上下文
 
-If "Update": Load existing, continue to analyze_phase
-If "View": Display CONTEXT.md, then offer update/skip
-If "Skip": Exit workflow
+如果"更新"：加载现有内容，继续到 analyze_phase
+如果"查看"：展示 CONTEXT.md，然后提供更新/跳过
+如果"跳过"：退出 workflow
 
-**If doesn't exist:**
+**如果不存在：**
 
 Check `has_plans` and `plan_count` from init. **If `has_plans` is true:**
 
-**If `--auto`:** Auto-select "Continue and replan after". Log: `[auto] Plans exist — continuing with context capture, will replan after.`
+**如果 `--auto`：** Auto-select "Continue and replan after". Log: `[auto] Plans exist — continuing with context capture, will replan after.`
 
-**Otherwise:** Use AskUserQuestion:
-- header: "Plans exist"
-- question: "Phase [X] already has {plan_count} plan(s) created without user context. Your decisions here won't affect existing plans unless you replan."
+**否则：** 使用 AskUserQuestion：
+- header: "计划已存在"
+- question: "Phase [X] 已有 {plan_count} 个在无用户上下文下创建的计划。除非你重新规划，否则你的决策不会影响现有计划。"
 - options:
-  - "Continue and replan after" — Capture context, then run /gsd:plan-phase {X} ${GSD_WS} to replan
-  - "View existing plans" — Show plans before deciding
-  - "Cancel" — Skip discuss-phase
+  - "继续并在之后重新规划" — 捕获上下文，然后运行 /gsd:plan-phase {X} ${GSD_WS} to replan
+  - "查看现有计划" — 决定前展示计划
+  - "取消" — 跳过 discuss-phase
 
 If "Continue and replan after": Continue to analyze_phase.
-If "View existing plans": Display plan files, then offer "Continue" / "Cancel".
+If "查看 existing plans": Display plan files, then offer "Continue" / "Cancel".
 If "Cancel": Exit workflow.
 
 **If `has_plans` is false:** Continue to load_prior_context.
 </step>
 
 <step name="load_prior_context">
-Read project-level and prior phase context to avoid re-asking decided questions and maintain consistency.
+读取项目级和先前 phase 上下文，避免重复询问已决定的问题并保持一致性。
 
-**Step 1: Read project-level files**
+**步骤 1：读取项目级文件**
 ```bash
 # Core project files
 cat .planning/PROJECT.md 2>/dev/null || true
@@ -217,7 +217,7 @@ Extract from these:
 - **REQUIREMENTS.md** — Acceptance criteria, constraints, must-haves vs nice-to-haves
 - **STATE.md** — Current progress, any flags or session notes
 
-**Step 2: Read all prior CONTEXT.md files**
+**步骤 2：读取所有先前的 CONTEXT.md 文件**
 ```bash
 # Find all CONTEXT.md files from phases before current
 (find .planning/phases -name "*-CONTEXT.md" 2>/dev/null || true) | sort
@@ -228,9 +228,9 @@ For each CONTEXT.md where phase number < current phase:
 - Read `<specifics>` — particular references or "I want it like X" moments
 - Note any patterns (e.g., "user consistently prefers minimal UI", "user rejected single-key shortcuts")
 
-**Step 3: Build internal `<prior_decisions>` context**
+**步骤 3：构建内部 `<prior_decisions>` 上下文**
 
-Structure the extracted information:
+结构化提取的信息：
 ```
 <prior_decisions>
 ## Project-Level
@@ -247,27 +247,27 @@ Structure the extracted information:
 </prior_decisions>
 ```
 
-**Usage in subsequent steps:**
-- `analyze_phase`: Skip gray areas already decided in prior phases
-- `present_gray_areas`: Annotate options with prior decisions ("You chose X in Phase 5")
-- `discuss_areas`: Pre-fill answers or flag conflicts ("This contradicts Phase 3 — same here or different?")
+**在后续步骤中的使用：**
+- `analyze_phase`：跳过已在先前 phases 中决定的灰色区域
+- `present_gray_areas`：用先前决策注释选项（"你在 Phase 5 选择了 X"）
+- `discuss_areas`：预填答案或标记冲突（"这与 Phase 3 矛盾——这里相同还是不同？"）
 
-**If no prior context exists:** Continue without — this is expected for early phases.
+**如果无先前上下文：** 不带上下文继续——对早期 phase 预期如此。
 </step>
 
 <step name="cross_reference_todos">
-Check if any pending todos are relevant to this phase's scope. Surfaces backlog items that might otherwise be missed.
+检查是否有待处理的 todos 与本 phase 范围相关。浮现可能被遗漏的 backlog 项。
 
-**Load and match todos:**
+**加载并匹配 todos：**
 ```bash
 TODO_MATCHES=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" todo match-phase "${PHASE_NUMBER}")
 ```
 
 Parse JSON for: `todo_count`, `matches[]` (each with `file`, `title`, `area`, `score`, `reasons`).
 
-**If `todo_count` is 0 or `matches` is empty:** Skip silently — no workflow slowdown.
+**如果 `todo_count` 为 0 或 `matches` 为空：** 静默跳过——不会减慢 workflow。
 
-**If matches found:**
+**如果找到匹配：**
 
 Present matched todos to the user. Show each match with its title, area, and why it matched:
 
@@ -285,33 +285,33 @@ Which of these todos should be folded into Phase {X} scope?
 (Select any that apply, or none to skip)
 ```
 
-**For selected (folded) todos:**
-- Store internally as `<folded_todos>` for inclusion in CONTEXT.md `<decisions>` section
+**对于选中（纳入）的 todos：**
+- 内部存储为 `<folded_todos>` 以包含在 CONTEXT.md `<decisions>` 部分
 - These become additional scope items that downstream agents (researcher, planner) will see
 
-**For unselected (reviewed but not folded) todos:**
-- Store internally as `<reviewed_todos>` for inclusion in CONTEXT.md `<deferred>` section
+**对于未选中（已审查但未纳入）的 todos：**
+- 内部存储为 `<reviewed_todos>` 以包含在 CONTEXT.md `<deferred>` 部分
 - This prevents future phases from re-surfacing the same todos as "missed"
 
 **Auto mode (`--auto`):** Fold all todos with score >= 0.4 automatically. Log the selection.
 </step>
 
 <step name="scout_codebase">
-Lightweight scan of existing code to inform gray area identification and discussion. Uses ~10% context — acceptable for an interactive session.
+轻量级扫描现有代码，为灰色区域识别和讨论提供信息。 Uses ~10% context — acceptable for an interactive session.
 
-**Step 1: Check for existing codebase maps**
+**步骤 1：检查现有代码库映射**
 ```bash
 ls .planning/codebase/*.md 2>/dev/null || true
 ```
 
-**If codebase maps exist:** Read the most relevant ones (CONVENTIONS.md, STRUCTURE.md, STACK.md based on phase type). Extract:
-- Reusable components/hooks/utilities
-- Established patterns (state management, styling, data fetching)
-- Integration points (where new code would connect)
+**如果代码库映射存在：** 读取最相关的 (CONVENTIONS.md, STRUCTURE.md, STACK.md based on phase type). 提取：
+- 可复用的组件/hooks/工具
+- 既定模式 (state management, styling, data fetching)
+- 集成点 (where new code would connect)
 
-Skip to Step 3 below.
+跳到下方步骤 3。
 
-**Step 2: If no codebase maps, do targeted grep**
+**步骤 2：如果无代码库映射，进行定向 grep**
 
 Extract key terms from the phase goal (e.g., "feed" → "post", "card", "list"; "auth" → "login", "session", "token").
 
@@ -327,23 +327,23 @@ ls src/lib/ src/utils/ 2>/dev/null || true
 
 Read the 3-5 most relevant files to understand existing patterns.
 
-**Step 3: Build internal codebase_context**
+**步骤 3：构建内部 codebase_context**
 
-From the scan, identify:
-- **Reusable assets** — existing components, hooks, utilities that could be used in this phase
-- **Established patterns** — how the codebase does state management, styling, data fetching
-- **Integration points** — where new code would connect (routes, nav, providers)
-- **Creative options** — approaches the existing architecture enables or constrains
+从扫描中识别：
+- **可复用资产** — existing components, hooks, utilities that could be used in this phase
+- **既定模式** — how the codebase does state management, styling, data fetching
+- **集成点** — where new code would connect (routes, nav, providers)
+- **创造性选项** — approaches the existing architecture enables or constrains
 
-Store as internal `<codebase_context>` for use in analyze_phase and present_gray_areas. This is NOT written to a file — it's used within this session only.
+存储为内部 `<codebase_context>` 供 analyze_phase 和 present_gray_areas 使用。这不写入文件——仅在本 session 内使用。
 </step>
 
 <step name="analyze_phase">
-Analyze the phase to identify gray areas worth discussing. **Use both `prior_decisions` and `codebase_context` to ground the analysis.**
+分析 phase 以识别值得讨论的灰色区域。 **同时使用 `prior_decisions` 和 `codebase_context` 来支撑分析。**
 
-**Read the phase description from ROADMAP.md and determine:**
+**从 ROADMAP.md 读取 phase 描述并确定：**
 
-1. **Domain boundary** — What capability is this phase delivering? State it clearly.
+1. **领域边界** — 此 phase 交付什么能力？清晰陈述。
 
 1b. **Initialize canonical refs accumulator** — Start building the `<canonical_refs>` list for CONTEXT.md. This accumulates throughout the entire discussion, not just this step.
 
@@ -390,7 +390,7 @@ Check if advisor mode should activate:
 
 If ADVISOR_MODE is false, skip all advisor-specific steps — workflow proceeds with existing conversational flow unchanged.
 
-**Output your analysis internally, then present to user.**
+**内部输出你的分析，然后展示给用户。**
 
 Example analysis for "Post Feed" phase (with code and prior context):
 ```
@@ -407,9 +407,9 @@ Gray areas:
 </step>
 
 <step name="present_gray_areas">
-Present the domain boundary, prior decisions, and gray areas to user.
+向用户展示领域边界、先前决策和灰色区域。
 
-**First, state the boundary and any prior decisions that apply:**
+**首先，陈述边界和适用的先前决策：**
 ```
 Phase [X]: [Name]
 Domain: [What this phase delivers — from your analysis]
@@ -423,7 +423,7 @@ We'll clarify HOW to implement this.
 - [Decision from Phase M that applies here]
 ```
 
-**If `--auto`:** Auto-select ALL gray areas. Log: `[auto] Selected all gray areas: [list area names].` Skip the AskUserQuestion below and continue directly to discuss_areas with all areas selected.
+**如果 `--auto`：** Auto-select ALL gray areas. Log: `[auto] Selected all gray areas: [list area names].` Skip the AskUserQuestion below and continue directly to discuss_areas with all areas selected.
 
 **Otherwise, use AskUserQuestion (multiSelect: true):**
 - header: "Discuss"
@@ -526,7 +526,7 @@ After user selects gray areas in present_gray_areas, spawn parallel research age
 </step>
 
 <step name="discuss_areas">
-Discuss each selected area with the user. Flow depends on advisor mode.
+与用户讨论每个选定区域。流程取决于 advisor 模式。
 
 **If ADVISOR_MODE is true:**
 
@@ -570,7 +570,7 @@ Track deferred ideas internally.
 
 **If ADVISOR_MODE is false:**
 
-For each selected area, conduct a focused discussion loop.
+对每个选定区域，进行聚焦的讨论循环。
 
 **Research-before-questions mode:** Check if `workflow.research_before_questions` is enabled in config (from init context or `.planning/config.json`). When enabled, before presenting questions for each area:
 1. Do a brief web search for best practices related to the area topic
@@ -628,9 +628,9 @@ This gives the user context to make informed decisions without extra prompting. 
 - Clamp explicit sizes to 2-5 so a batch stays answerable
 - If `--batch` is absent, keep the existing one-question-at-a-time flow
 
-**Philosophy:** stay adaptive, but let the user choose the pacing.
-- Default mode: 4 single-question turns, then check whether to continue
-- `--batch` mode: 1 grouped turn with 2-5 numbered questions, then check whether to continue
+**理念：** 保持适应性，但让用户选择节奏。
+- 默认模式：4 个单问题回合，然后检查是否继续
+- `--batch` 模式：1 个分组回合，含 2-5 个编号问题，然后检查是否继续
 
 Each answer (or answer set, in batch mode) should reveal the next question or next batch.
 
@@ -729,13 +729,13 @@ This data is used to generate DISCUSSION-LOG.md in the `write_context` step.
 </step>
 
 <step name="write_context">
-Create CONTEXT.md capturing decisions made.
+创建 CONTEXT.md 捕获做出的决策。
 
-**Also generate DISCUSSION-LOG.md** — a full audit trail of the discuss-phase Q&A.
-This file is for human reference only (software audits, compliance reviews). It is NOT
+**同时生成 DISCUSSION-LOG.md** —— discuss-phase 问答的完整审计追踪。
+此文件仅用于人类参考（软件审计、合规审查）。 It is NOT
 consumed by downstream agents (researcher, planner, executor).
 
-**Find or create phase directory:**
+**查找或创建 phase 目录：**
 
 Use values from init: `phase_dir`, `phase_slug`, `padded_phase`.
 
@@ -744,9 +744,9 @@ If `phase_dir` is null (phase exists in roadmap but no directory):
 mkdir -p ".planning/phases/${padded_phase}-${phase_slug}"
 ```
 
-**File location:** `${phase_dir}/${padded_phase}-CONTEXT.md`
+**文件位置：** `${phase_dir}/${padded_phase}-CONTEXT.md`
 
-**Structure the content by what was discussed:**
+**根据讨论内容结构化：**
 
 ```markdown
 # Phase [X]: [Name] - Context
@@ -850,7 +850,7 @@ Write file.
 </step>
 
 <step name="confirm_creation">
-Present summary and next steps:
+展示摘要和下一步：
 
 ```
 Created: .planning/phases/${PADDED_PHASE}-${SLUG}/${PADDED_PHASE}-CONTEXT.md
@@ -889,9 +889,9 @@ Created: .planning/phases/${PADDED_PHASE}-${SLUG}/${PADDED_PHASE}-CONTEXT.md
 </step>
 
 <step name="git_commit">
-**Write DISCUSSION-LOG.md before committing:**
+**提交前写入 DISCUSSION-LOG.md：**
 
-**File location:** `${phase_dir}/${padded_phase}-DISCUSSION-LOG.md`
+**文件位置：** `${phase_dir}/${padded_phase}-DISCUSSION-LOG.md`
 
 ```markdown
 # Phase [X]: [Name] - Discussion Log
@@ -933,17 +933,17 @@ Created: .planning/phases/${PADDED_PHASE}-${SLUG}/${PADDED_PHASE}-CONTEXT.md
 
 Write file.
 
-Commit phase context and discussion log:
+提交 phase 上下文和讨论日志：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs(${padded_phase}): capture phase context" --files "${phase_dir}/${padded_phase}-CONTEXT.md" "${phase_dir}/${padded_phase}-DISCUSSION-LOG.md"
 ```
 
-Confirm: "Committed: docs(${padded_phase}): capture phase context"
+确认： "Committed: docs(${padded_phase}): capture phase context"
 </step>
 
 <step name="update_state">
-Update STATE.md with session info:
+用 session 信息更新 STATE.md：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state record-session \
@@ -951,7 +951,7 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state record-session \
   --resume-file "${phase_dir}/${padded_phase}-CONTEXT.md"
 ```
 
-Commit STATE.md:
+提交 STATE.md：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs(state): record phase ${PHASE} context session" --files .planning/STATE.md
@@ -959,7 +959,7 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs(state): record
 </step>
 
 <step name="auto_advance">
-Check for auto-advance trigger:
+检查自动推进触发：
 
 1. Parse `--auto` flag from $ARGUMENTS
 2. **Sync chain flag with intent** — if user invoked manually (no `--auto`), clear the ephemeral chain flag from any previous interrupted `--auto` chain. This does NOT touch `workflow.auto_advance` (the user's persistent settings preference):
@@ -981,7 +981,7 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" config-set workflow._auto_c
 
 **If `--auto` flag present OR `AUTO_CHAIN` is true OR `AUTO_CFG` is true:**
 
-Display banner:
+展示 banner：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► AUTO-ADVANCING TO PLAN
@@ -998,7 +998,7 @@ Skill(skill="gsd:plan-phase", args="${PHASE} --auto ${GSD_WS}")
 This keeps the auto-advance chain flat — discuss, plan, and execute all run at the same nesting level rather than spawning increasingly deep Task agents.
 
 **Handle plan-phase return:**
-- **PHASE COMPLETE** → Full chain succeeded. Display:
+- **PHASE COMPLETE** → Full chain succeeded. 展示：
   ```
   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
    GSD ► PHASE ${PHASE} COMPLETE

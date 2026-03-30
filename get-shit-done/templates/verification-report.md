@@ -1,322 +1,184 @@
-# Verification Report Template
+# 验证报告模板
 
-Template for `.planning/phases/XX-name/{phase_num}-VERIFICATION.md` — phase goal verification results.
+用于 `.planning/phases/XX-name/{phase_num}-VERIFICATION.md` 的模板 — phase 目标验证结果。
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
 ---
 phase: XX-name
 verified: YYYY-MM-DDTHH:MM:SSZ
 status: passed | gaps_found | human_needed
-score: N/M must-haves verified
+score: N/M must-haves 已验证
 ---
 
-# Phase {X}: {Name} Verification Report
+# Phase {X}: {Name} 验证报告
 
-**Phase Goal:** {goal from ROADMAP.md}
-**Verified:** {timestamp}
-**Status:** {passed | gaps_found | human_needed}
+**Phase 目标：** {来自 ROADMAP.md 的目标}
+**验证时间：** {timestamp}
+**状态：** {passed | gaps_found | human_needed}
 
-## Goal Achievement
+## 目标达成
 
-### Observable Truths
+### 可观察的 Truths
 
-| # | Truth | Status | Evidence |
-|---|-------|--------|----------|
-| 1 | {truth from must_haves} | ✓ VERIFIED | {what confirmed it} |
-| 2 | {truth from must_haves} | ✗ FAILED | {what's wrong} |
-| 3 | {truth from must_haves} | ? UNCERTAIN | {why can't verify} |
+| # | Truth | 状态 | 证据 |
+|---|-------|------|------|
+| 1 | {来自 must_haves 的 truth} | ✓ 已验证 | {确认它的内容} |
+| 2 | {来自 must_haves 的 truth} | ✗ 失败 | {什么不对} |
+| 3 | {来自 must_haves 的 truth} | ? 不确定 | {为何无法验证} |
 
-**Score:** {N}/{M} truths verified
+**得分：** {M} 个中 {N} 个 truths 已验证
 
-### Required Artifacts
+### 必需的 Artifacts
 
-| Artifact | Expected | Status | Details |
-|----------|----------|--------|---------|
-| `src/components/Chat.tsx` | Message list component | ✓ EXISTS + SUBSTANTIVE | Exports ChatList, renders Message[], no stubs |
-| `src/app/api/chat/route.ts` | Message CRUD | ✗ STUB | File exists but POST returns placeholder |
-| `prisma/schema.prisma` | Message model | ✓ EXISTS + SUBSTANTIVE | Model defined with all fields |
+| Artifact | 预期 | 状态 | 详情 |
+|----------|------|------|------|
+| `src/components/Chat.tsx` | 消息列表组件 | ✓ 存在 + 实质性 | 导出 ChatList，渲染 Message[]，无桩文件 |
+| `src/app/api/chat/route.ts` | 消息 CRUD | ✗ 桩文件 | 文件存在但 POST 返回占位符 |
+| `prisma/schema.prisma` | Message model | ✓ 存在 + 实质性 | 定义了所有字段的 model |
 
-**Artifacts:** {N}/{M} verified
+**Artifacts：** {M} 个中 {N} 个已验证
 
-### Key Link Verification
+### 关键连接验证
 
-| From | To | Via | Status | Details |
-|------|----|----|--------|---------|
-| Chat.tsx | /api/chat | fetch in useEffect | ✓ WIRED | Line 23: `fetch('/api/chat')` with response handling |
-| ChatInput | /api/chat POST | onSubmit handler | ✗ NOT WIRED | onSubmit only calls console.log |
-| /api/chat POST | database | prisma.message.create | ✗ NOT WIRED | Returns hardcoded response, no DB call |
+| 从 | 到 | 通过 | 状态 | 详情 |
+|----|----|----|------|------|
+| Chat.tsx | /api/chat | fetch in useEffect | ✓ 已连接 | 第 23 行：带响应处理的 `fetch('/api/chat')` |
+| ChatInput | /api/chat POST | onSubmit handler | ✗ 未连接 | onSubmit 仅调用 console.log |
+| /api/chat POST | 数据库 | prisma.message.create | ✗ 未连接 | 返回硬编码响应，无 DB 调用 |
 
-**Wiring:** {N}/{M} connections verified
+**连接：** {M} 个中 {N} 个连接已验证
 
-## Requirements Coverage
+## 需求覆盖
 
-| Requirement | Status | Blocking Issue |
-|-------------|--------|----------------|
-| {REQ-01}: {description} | ✓ SATISFIED | - |
-| {REQ-02}: {description} | ✗ BLOCKED | API route is stub |
-| {REQ-03}: {description} | ? NEEDS HUMAN | Can't verify WebSocket programmatically |
+| 需求 | 状态 | 阻塞问题 |
+|------|------|---------|
+| {REQ-01}：{描述} | ✓ 满足 | - |
+| {REQ-02}：{描述} | ✗ 阻塞 | API route 是桩文件 |
+| {REQ-03}：{描述} | ? 需要人工 | 无法程序化验证 WebSocket |
 
-**Coverage:** {N}/{M} requirements satisfied
+**覆盖：** {M} 个中 {N} 个需求满足
 
-## Anti-Patterns Found
+## 发现的反模式
 
-| File | Line | Pattern | Severity | Impact |
-|------|------|---------|----------|--------|
-| src/app/api/chat/route.ts | 12 | `// TODO: implement` | ⚠️ Warning | Indicates incomplete |
-| src/components/Chat.tsx | 45 | `return <div>Placeholder</div>` | 🛑 Blocker | Renders no content |
-| src/hooks/useChat.ts | - | File missing | 🛑 Blocker | Expected hook doesn't exist |
+| 文件 | 行 | 模式 | 严重性 | 影响 |
+|------|---|------|--------|------|
+| src/app/api/chat/route.ts | 12 | `// TODO: implement` | ⚠️ 警告 | 表示未完成 |
+| src/components/Chat.tsx | 45 | `return <div>Placeholder</div>` | 🛑 阻塞 | 不渲染任何内容 |
+| src/hooks/useChat.ts | - | 文件缺失 | 🛑 阻塞 | 预期的 hook 不存在 |
 
-**Anti-patterns:** {N} found ({blockers} blockers, {warnings} warnings)
+**反模式：** 发现 {N} 个（{blockers} 个阻塞，{warnings} 个警告）
 
-## Human Verification Required
+## 需要人工验证
 
-{If no human verification needed:}
-None — all verifiable items checked programmatically.
+{如果不需要人工验证：}
+无 — 所有可验证项已程序化检查。
 
-{If human verification needed:}
+{如果需要人工验证：}
 
-### 1. {Test Name}
-**Test:** {What to do}
-**Expected:** {What should happen}
-**Why human:** {Why can't verify programmatically}
+### 1. {测试名称}
+**测试：** {做什么}
+**预期：** {应该发生什么}
+**为何需要人工：** {为何无法程序化验证}
 
-### 2. {Test Name}
-**Test:** {What to do}
-**Expected:** {What should happen}
-**Why human:** {Why can't verify programmatically}
+### 2. {测试名称}
+**测试：** {做什么}
+**预期：** {应该发生什么}
+**为何需要人工：** {为何无法程序化验证}
 
-## Gaps Summary
+## Gaps 汇总
 
-{If no gaps:}
-**No gaps found.** Phase goal achieved. Ready to proceed.
+{如果无 gaps：}
+**未发现 gaps。** Phase 目标达成。准备继续。
 
-{If gaps found:}
+{如果发现 gaps：}
 
-### Critical Gaps (Block Progress)
+### 关键 Gaps（阻塞进度）
 
-1. **{Gap name}**
-   - Missing: {what's missing}
-   - Impact: {why this blocks the goal}
-   - Fix: {what needs to happen}
+1. **{Gap 名称}**
+   - 缺失：{缺少什么}
+   - 影响：{为何这阻塞目标}
+   - 修复：{需要做什么}
 
-2. **{Gap name}**
-   - Missing: {what's missing}
-   - Impact: {why this blocks the goal}
-   - Fix: {what needs to happen}
+2. **{Gap 名称}**
+   - 缺失：{缺少什么}
+   - 影响：{为何这阻塞目标}
+   - 修复：{需要做什么}
 
-### Non-Critical Gaps (Can Defer)
+### 非关键 Gaps（可推迟）
 
-1. **{Gap name}**
-   - Issue: {what's wrong}
-   - Impact: {limited impact because...}
-   - Recommendation: {fix now or defer}
+1. **{Gap 名称}**
+   - 问题：{什么不对}
+   - 影响：{有限影响因为...}
+   - 推荐：{现在修复还是推迟}
 
-## Recommended Fix Plans
+## 推荐的修复 Plans
 
-{If gaps found, generate fix plan recommendations:}
+{如果发现 gaps，生成修复 plan 推荐：}
 
-### {phase}-{next}-PLAN.md: {Fix Name}
+### {phase}-{next}-PLAN.md：{修复名称}
 
-**Objective:** {What this fixes}
+**目标：** {这修复什么}
 
-**Tasks:**
-1. {Task to fix gap 1}
-2. {Task to fix gap 2}
-3. {Verification task}
+**Tasks：**
+1. {修复 gap 1 的 task}
+2. {修复 gap 2 的 task}
+3. {验证 task}
 
-**Estimated scope:** {Small / Medium}
+**预估范围：** {小 / 中}
 
 ---
 
-### {phase}-{next+1}-PLAN.md: {Fix Name}
+### {phase}-{next+1}-PLAN.md：{修复名称}
 
-**Objective:** {What this fixes}
+**目标：** {这修复什么}
 
-**Tasks:**
+**Tasks：**
 1. {Task}
 2. {Task}
 
-**Estimated scope:** {Small / Medium}
+**预估范围：** {小 / 中}
 
 ---
 
-## Verification Metadata
+## 验证元数据
 
-**Verification approach:** Goal-backward (derived from phase goal)
-**Must-haves source:** {PLAN.md frontmatter | derived from ROADMAP.md goal}
-**Automated checks:** {N} passed, {M} failed
-**Human checks required:** {N}
-**Total verification time:** {duration}
+**验证方法：** 目标逆向（从 phase 目标派生）
+**Must-haves 来源：** {PLAN.md frontmatter | 从 ROADMAP.md 目标派生}
+**自动化检查：** {N} 个通过，{M} 个失败
+**需要人工检查：** {N}
+**总验证时间：** {duration}
 
 ---
-*Verified: {timestamp}*
-*Verifier: Claude (subagent)*
+*验证时间：{timestamp}*
+*验证者：Claude (subagent)*
 ```
 
 ---
 
-## Guidelines
+## 指南
 
-**Status values:**
-- `passed` — All must-haves verified, no blockers
-- `gaps_found` — One or more critical gaps found
-- `human_needed` — Automated checks pass but human verification required
+**状态值：**
+- `passed` — 所有 must-haves 已验证，无阻塞
+- `gaps_found` — 发现一个或多个关键 gaps
+- `human_needed` — 自动化检查通过但需要人工验证
 
-**Evidence types:**
-- For EXISTS: "File at path, exports X"
-- For SUBSTANTIVE: "N lines, has patterns X, Y, Z"
-- For WIRED: "Line N: code that connects A to B"
-- For FAILED: "Missing because X" or "Stub because Y"
+**证据类型：**
+- EXISTS：「文件在路径，导出 X」
+- SUBSTANTIVE：「N 行，有模式 X, Y, Z」
+- WIRED：「第 N 行：连接 A 到 B 的代码」
+- FAILED：「因为 X 缺失」或「因为 Y 是桩文件」
 
-**Severity levels:**
-- 🛑 Blocker: Prevents goal achievement, must fix
-- ⚠️ Warning: Indicates incomplete but doesn't block
-- ℹ️ Info: Notable but not problematic
+**严重性级别：**
+- 🛑 阻塞：阻止目标达成，必须修复
+- ⚠️ 警告：表示未完成但不阻塞
+- ℹ️ 信息：值得注意但不成问题
 
-**Fix plan generation:**
-- Only generate if gaps_found
-- Group related fixes into single plans
-- Keep to 2-3 tasks per plan
-- Include verification task in each plan
-
----
-
-## Example
-
-```markdown
----
-phase: 03-chat
-verified: 2025-01-15T14:30:00Z
-status: gaps_found
-score: 2/5 must-haves verified
----
-
-# Phase 3: Chat Interface Verification Report
-
-**Phase Goal:** Working chat interface where users can send and receive messages
-**Verified:** 2025-01-15T14:30:00Z
-**Status:** gaps_found
-
-## Goal Achievement
-
-### Observable Truths
-
-| # | Truth | Status | Evidence |
-|---|-------|--------|----------|
-| 1 | User can see existing messages | ✗ FAILED | Component renders placeholder, not message data |
-| 2 | User can type a message | ✓ VERIFIED | Input field exists with onChange handler |
-| 3 | User can send a message | ✗ FAILED | onSubmit handler is console.log only |
-| 4 | Sent message appears in list | ✗ FAILED | No state update after send |
-| 5 | Messages persist across refresh | ? UNCERTAIN | Can't verify - send doesn't work |
-
-**Score:** 1/5 truths verified
-
-### Required Artifacts
-
-| Artifact | Expected | Status | Details |
-|----------|----------|--------|---------|
-| `src/components/Chat.tsx` | Message list component | ✗ STUB | Returns `<div>Chat will be here</div>` |
-| `src/components/ChatInput.tsx` | Message input | ✓ EXISTS + SUBSTANTIVE | Form with input, submit button, handlers |
-| `src/app/api/chat/route.ts` | Message CRUD | ✗ STUB | GET returns [], POST returns { ok: true } |
-| `prisma/schema.prisma` | Message model | ✓ EXISTS + SUBSTANTIVE | Message model with id, content, userId, createdAt |
-
-**Artifacts:** 2/4 verified
-
-### Key Link Verification
-
-| From | To | Via | Status | Details |
-|------|----|----|--------|---------|
-| Chat.tsx | /api/chat GET | fetch | ✗ NOT WIRED | No fetch call in component |
-| ChatInput | /api/chat POST | onSubmit | ✗ NOT WIRED | Handler only logs, doesn't fetch |
-| /api/chat GET | database | prisma.message.findMany | ✗ NOT WIRED | Returns hardcoded [] |
-| /api/chat POST | database | prisma.message.create | ✗ NOT WIRED | Returns { ok: true }, no DB call |
-
-**Wiring:** 0/4 connections verified
-
-## Requirements Coverage
-
-| Requirement | Status | Blocking Issue |
-|-------------|--------|----------------|
-| CHAT-01: User can send message | ✗ BLOCKED | API POST is stub |
-| CHAT-02: User can view messages | ✗ BLOCKED | Component is placeholder |
-| CHAT-03: Messages persist | ✗ BLOCKED | No database integration |
-
-**Coverage:** 0/3 requirements satisfied
-
-## Anti-Patterns Found
-
-| File | Line | Pattern | Severity | Impact |
-|------|------|---------|----------|--------|
-| src/components/Chat.tsx | 8 | `<div>Chat will be here</div>` | 🛑 Blocker | No actual content |
-| src/app/api/chat/route.ts | 5 | `return Response.json([])` | 🛑 Blocker | Hardcoded empty |
-| src/app/api/chat/route.ts | 12 | `// TODO: save to database` | ⚠️ Warning | Incomplete |
-
-**Anti-patterns:** 3 found (2 blockers, 1 warning)
-
-## Human Verification Required
-
-None needed until automated gaps are fixed.
-
-## Gaps Summary
-
-### Critical Gaps (Block Progress)
-
-1. **Chat component is placeholder**
-   - Missing: Actual message list rendering
-   - Impact: Users see "Chat will be here" instead of messages
-   - Fix: Implement Chat.tsx to fetch and render messages
-
-2. **API routes are stubs**
-   - Missing: Database integration in GET and POST
-   - Impact: No data persistence, no real functionality
-   - Fix: Wire prisma calls in route handlers
-
-3. **No wiring between frontend and backend**
-   - Missing: fetch calls in components
-   - Impact: Even if API worked, UI wouldn't call it
-   - Fix: Add useEffect fetch in Chat, onSubmit fetch in ChatInput
-
-## Recommended Fix Plans
-
-### 03-04-PLAN.md: Implement Chat API
-
-**Objective:** Wire API routes to database
-
-**Tasks:**
-1. Implement GET /api/chat with prisma.message.findMany
-2. Implement POST /api/chat with prisma.message.create
-3. Verify: API returns real data, POST creates records
-
-**Estimated scope:** Small
-
----
-
-### 03-05-PLAN.md: Implement Chat UI
-
-**Objective:** Wire Chat component to API
-
-**Tasks:**
-1. Implement Chat.tsx with useEffect fetch and message rendering
-2. Wire ChatInput onSubmit to POST /api/chat
-3. Verify: Messages display, new messages appear after send
-
-**Estimated scope:** Small
-
----
-
-## Verification Metadata
-
-**Verification approach:** Goal-backward (derived from phase goal)
-**Must-haves source:** 03-01-PLAN.md frontmatter
-**Automated checks:** 2 passed, 8 failed
-**Human checks required:** 0 (blocked by automated failures)
-**Total verification time:** 2 min
-
----
-*Verified: 2025-01-15T14:30:00Z*
-*Verifier: Claude (subagent)*
-```
+**修复 plan 生成：**
+- 仅在 gaps_found 时生成
+- 将相关修复分组到单个 plan 中
+- 每个 plan 保持 2-3 个 tasks
+- 每个 plan 包含验证 task

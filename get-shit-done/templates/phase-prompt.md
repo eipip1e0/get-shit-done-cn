@@ -1,46 +1,46 @@
-# Phase Prompt Template
+# Phase Prompt 模板
 
-> **Note:** Planning methodology is in `agents/gsd-planner.md`.
-> This template defines the PLAN.md output format that the agent produces.
+> **注意：** Planning 方法论在 `agents/gsd-planner.md` 中。
+> 此模板定义 agent 生成的 PLAN.md 输出格式。
 
-Template for `.planning/phases/XX-name/{phase}-{plan}-PLAN.md` - executable phase plans optimized for parallel execution.
+用于 `.planning/phases/XX-name/{phase}-{plan}-PLAN.md` 的模板 — 为并行执行优化的可执行 phase plans。
 
-**Naming:** Use `{phase}-{plan}-PLAN.md` format (e.g., `01-02-PLAN.md` for Phase 1, Plan 2)
+**命名：** 使用 `{phase}-{plan}-PLAN.md` 格式（例如，Phase 1、Plan 2 的 `01-02-PLAN.md`）
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
 ---
 phase: XX-name
 plan: NN
 type: execute
-wave: N                     # Execution wave (1, 2, 3...). Pre-computed at plan time.
-depends_on: []              # Plan IDs this plan requires (e.g., ["01-01"]).
-files_modified: []          # Files this plan modifies.
-autonomous: true            # false if plan has checkpoints requiring user interaction
-requirements: []            # REQUIRED — Requirement IDs from ROADMAP this plan addresses. MUST NOT be empty.
-user_setup: []              # Human-required setup Claude cannot automate (see below)
+wave: N                     # 执行 wave（1, 2, 3...）。在 plan 时预先计算。
+depends_on: []              # 此 plan 依赖的 Plan IDs（例如 ["01-01"]）。
+files_modified: []          # 此 plan 修改的文件。
+autonomous: true            # 如果 plan 有需要用户交互的 checkpoint 则为 false
+requirements: []            # 必需 — 此 plan 处理的 ROADMAP 中的 Requirement IDs。不能为空。
+user_setup: []              # Claude 无法自动化的人工必需设置（见下文）
 
-# Goal-backward verification (derived during planning, verified after execution)
+# 目标逆向验证（在 planning 期间派生，执行后验证）
 must_haves:
-  truths: []                # Observable behaviors that must be true for goal achievement
-  artifacts: []             # Files that must exist with real implementation
-  key_links: []             # Critical connections between artifacts
+  truths: []                # 目标达成必须为真的可观察行为
+  artifacts: []             # 必须存在且有真实实现的文件
+  key_links: []             # artifacts 之间的关键连接
 ---
 
 <objective>
-[What this plan accomplishes]
+[此 plan 完成什么]
 
-Purpose: [Why this matters for the project]
-Output: [What artifacts will be created]
+目的：[这对项目为何重要]
+输出：[将创建什么产物]
 </objective>
 
 <execution_context>
 @~/.claude/get-shit-done/workflows/execute-plan.md
 @~/.claude/get-shit-done/templates/summary.md
-[If plan contains checkpoint tasks (type="checkpoint:*"), add:]
+[如果 plan 包含 checkpoint tasks（type="checkpoint:*"），添加：]
 @~/.claude/get-shit-done/references/checkpoints.md
 </execution_context>
 
@@ -49,170 +49,170 @@ Output: [What artifacts will be created]
 @.planning/ROADMAP.md
 @.planning/STATE.md
 
-# Only reference prior plan SUMMARYs if genuinely needed:
-# - This plan uses types/exports from prior plan
-# - Prior plan made decision that affects this plan
-# Do NOT reflexively chain: Plan 02 refs 01, Plan 03 refs 02...
+# 仅在真正需要时引用先前 plan 的 SUMMARY：
+# - 此 plan 使用来自先前 plan 的 types/exports
+# - 先前 plan 做了影响此 plan 的决策
+# 不要反射性地串联：Plan 02 引用 01，Plan 03 引用 02...
 
-[Relevant source files:]
+[相关源文件：]
 @src/path/to/relevant.ts
 </context>
 
 <tasks>
 
 <task type="auto">
-  <name>Task 1: [Action-oriented name]</name>
+  <name>Task 1: [动作导向的名称]</name>
   <files>path/to/file.ext, another/file.ext</files>
   <read_first>path/to/reference.ext, path/to/source-of-truth.ext</read_first>
-  <action>[Specific implementation - what to do, how to do it, what to avoid and WHY. Include CONCRETE values: exact identifiers, parameters, expected outputs, file paths, command arguments. Never say "align X with Y" without specifying the exact target state.]</action>
-  <verify>[Command or check to prove it worked]</verify>
+  <action>[具体实现 — 做什么、如何做、避免什么以及为什么。包含具体值：确切标识符、参数、预期输出、文件路径、命令参数。绝不说 "将 X 与 Y 对齐" 而不指定确切目标状态。]</action>
+  <verify>[证明其有效的命令或检查]</verify>
   <acceptance_criteria>
-    - [Grep-verifiable condition: "file.ext contains 'exact string'"]
-    - [Measurable condition: "output.ext uses 'expected-value', NOT 'wrong-value'"]
+    - [Grep 可验证条件：「file.ext 包含 'exact string'」]
+    - [可测量条件：「output.ext 使用 'expected-value'，而非 'wrong-value'」]
   </acceptance_criteria>
-  <done>[Measurable acceptance criteria]</done>
+  <done>[可测量的验收标准]</done>
 </task>
 
 <task type="auto">
-  <name>Task 2: [Action-oriented name]</name>
+  <name>Task 2: [动作导向的名称]</name>
   <files>path/to/file.ext</files>
   <read_first>path/to/reference.ext</read_first>
-  <action>[Specific implementation with concrete values]</action>
-  <verify>[Command or check]</verify>
+  <action>[包含具体值的实现]</action>
+  <verify>[命令或检查]</verify>
   <acceptance_criteria>
-    - [Grep-verifiable condition]
+    - [Grep 可验证条件]
   </acceptance_criteria>
-  <done>[Acceptance criteria]</done>
+  <done>[验收标准]</done>
 </task>
 
-<!-- For checkpoint task examples and patterns, see @~/.claude/get-shit-done/references/checkpoints.md -->
+<!-- checkpoint task 示例和模式见 @~/.claude/get-shit-done/references/checkpoints.md -->
 
 <task type="checkpoint:decision" gate="blocking">
-  <decision>[What needs deciding]</decision>
-  <context>[Why this decision matters]</context>
+  <decision>[需要决定什么]</decision>
+  <context>[此决策为何重要]</context>
   <options>
-    <option id="option-a"><name>[Name]</name><pros>[Benefits]</pros><cons>[Tradeoffs]</cons></option>
-    <option id="option-b"><name>[Name]</name><pros>[Benefits]</pros><cons>[Tradeoffs]</cons></option>
+    <option id="option-a"><name>[名称]</name><pros>[优点]</pros><cons>[权衡]</cons></option>
+    <option id="option-b"><name>[名称]</name><pros>[优点]</pros><cons>[权衡]</cons></option>
   </options>
-  <resume-signal>Select: option-a or option-b</resume-signal>
+  <resume-signal>选择：option-a 或 option-b</resume-signal>
 </task>
 
 <task type="checkpoint:human-verify" gate="blocking">
-  <what-built>[What Claude built] - server running at [URL]</what-built>
-  <how-to-verify>Visit [URL] and verify: [visual checks only, NO CLI commands]</how-to-verify>
-  <resume-signal>Type "approved" or describe issues</resume-signal>
+  <what-built>[Claude 构建了什么] - 服务器运行在 [URL]</what-built>
+  <how-to-verify>访问 [URL] 并验证：[仅视觉检查，无 CLI 命令]</how-to-verify>
+  <resume-signal>输入 "approved" 或描述问题</resume-signal>
 </task>
 
 </tasks>
 
 <verification>
-Before declaring plan complete:
-- [ ] [Specific test command]
-- [ ] [Build/type check passes]
-- [ ] [Behavior verification]
+声明 plan 完成前：
+- [ ] [具体测试命令]
+- [ ] [构建/类型检查通过]
+- [ ] [行为验证]
 </verification>
 
 <success_criteria>
 
-- All tasks completed
-- All verification checks pass
-- No errors or warnings introduced
-- [Plan-specific criteria]
+- 所有 tasks 完成
+- 所有验证检查通过
+- 未引入错误或警告
+- [plan 特定标准]
   </success_criteria>
 
 <output>
-After completion, create `.planning/phases/XX-name/{phase}-{plan}-SUMMARY.md`
+完成后，创建 `.planning/phases/XX-name/{phase}-{plan}-SUMMARY.md`
 </output>
 ```
 
 ---
 
-## Frontmatter Fields
+## Frontmatter 字段
 
-| Field | Required | Purpose |
-|-------|----------|---------|
-| `phase` | Yes | Phase identifier (e.g., `01-foundation`) |
-| `plan` | Yes | Plan number within phase (e.g., `01`, `02`) |
-| `type` | Yes | Always `execute` for standard plans, `tdd` for TDD plans |
-| `wave` | Yes | Execution wave number (1, 2, 3...). Pre-computed at plan time. |
-| `depends_on` | Yes | Array of plan IDs this plan requires. |
-| `files_modified` | Yes | Files this plan touches. |
-| `autonomous` | Yes | `true` if no checkpoints, `false` if has checkpoints |
-| `requirements` | Yes | **MUST** list requirement IDs from ROADMAP. Every roadmap requirement MUST appear in at least one plan. |
-| `user_setup` | No | Array of human-required setup items (external services) |
-| `must_haves` | Yes | Goal-backward verification criteria (see below) |
+| 字段 | 必需 | 目的 |
+|------|------|------|
+| `phase` | 是 | Phase 标识符（例如 `01-foundation`） |
+| `plan` | 是 | Phase 内的 Plan 编号（例如 `01`、`02`） |
+| `type` | 是 | 标准 plan 为 `execute`，TDD plan 为 `tdd` |
+| `wave` | 是 | 执行 wave 编号（1, 2, 3...）。在 plan 时预先计算。 |
+| `depends_on` | 是 | 此 plan 依赖的 plan IDs 数组。 |
+| `files_modified` | 是 | 此 plan 涉及的文件。 |
+| `autonomous` | 是 | 无 checkpoint 为 `true`，有 checkpoint 为 `false` |
+| `requirements` | 是 | **必须**列出 ROADMAP 中的 requirement IDs。每个 roadmap requirement 必须出现在至少一个 plan 中。 |
+| `user_setup` | 否 | 人工必需设置项数组（外部服务） |
+| `must_haves` | 是 | 目标逆向验证标准（见下文） |
 
-**Wave is pre-computed:** Wave numbers are assigned during `/gsd:plan-phase`. Execute-phase reads `wave` directly from frontmatter and groups plans by wave number. No runtime dependency analysis needed.
+**Wave 是预先计算的：** Wave 编号在 `/gsd:plan-phase` 期间分配。Execute-phase 直接从 frontmatter 读取 `wave` 并按 wave 编号分组 plans。运行时不需要依赖分析。
 
-**Must-haves enable verification:** The `must_haves` field carries goal-backward requirements from planning to execution. After all plans complete, execute-phase spawns a verification subagent that checks these criteria against the actual codebase.
+**Must-haves 启用验证：** `must_haves` 字段将目标逆向需求从 planning 传递到执行。所有 plans 完成后，execute-phase 生成一个验证 subagent，对照实际 codebase 检查这些标准。
 
 ---
 
-## Parallel vs Sequential
+## 并行 vs 串行
 
 <parallel_examples>
 
-**Wave 1 candidates (parallel):**
+**Wave 1 候选（并行）：**
 
 ```yaml
-# Plan 01 - User feature
+# Plan 01 - 用户功能
 wave: 1
 depends_on: []
 files_modified: [src/models/user.ts, src/api/users.ts]
 autonomous: true
 
-# Plan 02 - Product feature (no overlap with Plan 01)
+# Plan 02 - 产品功能（与 Plan 01 无重叠）
 wave: 1
 depends_on: []
 files_modified: [src/models/product.ts, src/api/products.ts]
 autonomous: true
 
-# Plan 03 - Order feature (no overlap)
+# Plan 03 - 订单功能（无重叠）
 wave: 1
 depends_on: []
 files_modified: [src/models/order.ts, src/api/orders.ts]
 autonomous: true
 ```
 
-All three run in parallel (Wave 1) - no dependencies, no file conflicts.
+三个并行运行（Wave 1）— 无依赖，无文件冲突。
 
-**Sequential (genuine dependency):**
+**串行（真正依赖）：**
 
 ```yaml
-# Plan 01 - Auth foundation
+# Plan 01 - Auth 基础
 wave: 1
 depends_on: []
 files_modified: [src/lib/auth.ts, src/middleware/auth.ts]
 autonomous: true
 
-# Plan 02 - Protected features (needs auth)
+# Plan 02 - 受保护功能（需要 auth）
 wave: 2
 depends_on: ["01"]
 files_modified: [src/features/dashboard.ts]
 autonomous: true
 ```
 
-Plan 02 in Wave 2 waits for Plan 01 in Wave 1 - genuine dependency on auth types/middleware.
+Wave 2 中的 Plan 02 等待 Wave 1 中的 Plan 01 — 对 auth types/middleware 的真正依赖。
 
-**Checkpoint plan:**
+**Checkpoint plan：**
 
 ```yaml
-# Plan 03 - UI with verification
+# Plan 03 - 带验证的 UI
 wave: 3
 depends_on: ["01", "02"]
 files_modified: [src/components/Dashboard.tsx]
-autonomous: false  # Has checkpoint:human-verify
+autonomous: false  # 有 checkpoint:human-verify
 ```
 
-Wave 3 runs after Waves 1 and 2. Pauses at checkpoint, orchestrator presents to user, resumes on approval.
+Wave 3 在 Wave 1 和 2 之后运行。在 checkpoint 暂停，orchestrator 展示给用户，批准后恢复。
 
 </parallel_examples>
 
 ---
 
-## Context Section
+## Context 部分
 
-**Parallel-aware context:**
+**并行感知的 context：**
 
 ```markdown
 <context>
@@ -220,89 +220,89 @@ Wave 3 runs after Waves 1 and 2. Pauses at checkpoint, orchestrator presents to 
 @.planning/ROADMAP.md
 @.planning/STATE.md
 
-# Only include SUMMARY refs if genuinely needed:
-# - This plan imports types from prior plan
-# - Prior plan made decision affecting this plan
-# - Prior plan's output is input to this plan
+# 仅在真正需要时包含 SUMMARY 引用：
+# - 此 plan 从先前 plan 导入 types
+# - 先前 plan 做了影响此 plan 的决策
+# - 先前 plan 的输出是此 plan 的输入
 #
-# Independent plans need NO prior SUMMARY references.
-# Do NOT reflexively chain: 02 refs 01, 03 refs 02...
+# 独立 plan 不需要先前 SUMMARY 引用。
+# 不要反射性地串联：02 引用 01，03 引用 02...
 
 @src/relevant/source.ts
 </context>
 ```
 
-**Bad pattern (creates false dependencies):**
+**不好的模式（创建虚假依赖）：**
 ```markdown
 <context>
-@.planning/phases/03-features/03-01-SUMMARY.md  # Just because it's earlier
-@.planning/phases/03-features/03-02-SUMMARY.md  # Reflexive chaining
+@.planning/phases/03-features/03-01-SUMMARY.md  # 仅仅因为更早
+@.planning/phases/03-features/03-02-SUMMARY.md  # 反射性串联
 </context>
 ```
 
 ---
 
-## Scope Guidance
+## 范围指导
 
-**Plan sizing:**
+**Plan 规模：**
 
-- 2-3 tasks per plan
-- ~50% context usage maximum
-- Complex phases: Multiple focused plans, not one large plan
+- 每个 plan 2-3 个 tasks
+- 最大约 50% 上下文使用量
+- 复杂 phases：多个聚焦的 plans，而非一个大 plan
 
-**When to split:**
+**何时拆分：**
 
-- Different subsystems (auth vs API vs UI)
-- >3 tasks
-- Risk of context overflow
-- TDD candidates - separate plans
+- 不同子系统（auth vs API vs UI）
+- >3 个 tasks
+- 上下文溢出风险
+- TDD 候选 — 单独的 plans
 
-**Vertical slices preferred:**
+**优先纵向切片：**
 
 ```
-PREFER: Plan 01 = User (model + API + UI)
-        Plan 02 = Product (model + API + UI)
+优先：Plan 01 = 用户（model + API + UI）
+       Plan 02 = 产品（model + API + UI）
 
-AVOID:  Plan 01 = All models
-        Plan 02 = All APIs
-        Plan 03 = All UIs
+避免：Plan 01 = 所有 models
+       Plan 02 = 所有 APIs
+       Plan 03 = 所有 UIs
 ```
 
 ---
 
 ## TDD Plans
 
-TDD features get dedicated plans with `type: tdd`.
+TDD 功能获得 `type: tdd` 的专用 plans。
 
-**Heuristic:** Can you write `expect(fn(input)).toBe(output)` before writing `fn`?
-→ Yes: Create a TDD plan
-→ No: Standard task in standard plan
+**启发式方法：** 在写 `fn` 之前能写 `expect(fn(input)).toBe(output)` 吗？
+→ 能：创建 TDD plan
+→ 不能：标准 plan 中的标准 task
 
-See `~/.claude/get-shit-done/references/tdd.md` for TDD plan structure.
-
----
-
-## Task Types
-
-| Type | Use For | Autonomy |
-|------|---------|----------|
-| `auto` | Everything Claude can do independently | Fully autonomous |
-| `checkpoint:human-verify` | Visual/functional verification | Pauses, returns to orchestrator |
-| `checkpoint:decision` | Implementation choices | Pauses, returns to orchestrator |
-| `checkpoint:human-action` | Truly unavoidable manual steps (rare) | Pauses, returns to orchestrator |
-
-**Checkpoint behavior in parallel execution:**
-- Plan runs until checkpoint
-- Agent returns with checkpoint details + agent_id
-- Orchestrator presents to user
-- User responds
-- Orchestrator resumes agent with `resume: agent_id`
+TDD plan 结构见 `~/.claude/get-shit-done/references/tdd.md`。
 
 ---
 
-## Examples
+## Task 类型
 
-**Autonomous parallel plan:**
+| 类型 | 用途 | 自主性 |
+|------|------|--------|
+| `auto` | Claude 可以独立完成的一切 | 完全自主 |
+| `checkpoint:human-verify` | 视觉/功能验证 | 暂停，返回 orchestrator |
+| `checkpoint:decision` | 实现选择 | 暂停，返回 orchestrator |
+| `checkpoint:human-action` | 真正不可避免的手动步骤（罕见） | 暂停，返回 orchestrator |
+
+**并行执行中的 checkpoint 行为：**
+- Plan 运行到 checkpoint
+- Agent 带着 checkpoint 详情 + agent_id 返回
+- Orchestrator 展示给用户
+- 用户回复
+- Orchestrator 用 `resume: agent_id` 恢复 agent
+
+---
+
+## 示例
+
+**自主并行 plan：**
 
 ```markdown
 ---
@@ -316,10 +316,10 @@ autonomous: true
 ---
 
 <objective>
-Implement complete User feature as vertical slice.
+实现完整的用户功能作为纵向切片。
 
-Purpose: Self-contained user management that can run parallel to other features.
-Output: User model, API endpoints, and UI components.
+目的：可与其他功能并行运行的自包含用户管理。
+输出：用户 model、API endpoints 和 UI 组件。
 </objective>
 
 <context>
@@ -330,38 +330,38 @@ Output: User model, API endpoints, and UI components.
 
 <tasks>
 <task type="auto">
-  <name>Task 1: Create User model</name>
+  <name>Task 1: 创建 User model</name>
   <files>src/features/user/model.ts</files>
-  <action>Define User type with id, email, name, createdAt. Export TypeScript interface.</action>
-  <verify>tsc --noEmit passes</verify>
-  <done>User type exported and usable</done>
+  <action>定义 User 类型，包含 id、email、name、createdAt。导出 TypeScript interface。</action>
+  <verify>tsc --noEmit 通过</verify>
+  <done>User 类型已导出并可用</done>
 </task>
 
 <task type="auto">
-  <name>Task 2: Create User API endpoints</name>
+  <name>Task 2: 创建 User API endpoints</name>
   <files>src/features/user/api.ts</files>
-  <action>GET /users (list), GET /users/:id (single), POST /users (create). Use User type from model.</action>
-  <verify>fetch tests pass for all endpoints</verify>
-  <done>All CRUD operations work</done>
+  <action>GET /users（列表）、GET /users/:id（单个）、POST /users（创建）。使用 model 中的 User 类型。</action>
+  <verify>所有 endpoints 的 fetch 测试通过</verify>
+  <done>所有 CRUD 操作正常工作</done>
 </task>
 </tasks>
 
 <verification>
-- [ ] npm run build succeeds
-- [ ] API endpoints respond correctly
+- [ ] npm run build 成功
+- [ ] API endpoints 正确响应
 </verification>
 
 <success_criteria>
-- All tasks completed
-- User feature works end-to-end
+- 所有 tasks 完成
+- 用户功能端到端工作
 </success_criteria>
 
 <output>
-After completion, create `.planning/phases/03-features/03-01-SUMMARY.md`
+完成后，创建 `.planning/phases/03-features/03-01-SUMMARY.md`
 </output>
 ```
 
-**Plan with checkpoint (non-autonomous):**
+**带 checkpoint 的 plan（非自主）：**
 
 ```markdown
 ---
@@ -375,10 +375,10 @@ autonomous: false
 ---
 
 <objective>
-Build dashboard with visual verification.
+构建带视觉验证的 Dashboard。
 
-Purpose: Integrate user and product features into unified view.
-Output: Working dashboard component.
+目的：将用户和产品功能集成到统一视图。
+输出：可工作的 Dashboard 组件。
 </objective>
 
 <execution_context>
@@ -396,172 +396,172 @@ Output: Working dashboard component.
 
 <tasks>
 <task type="auto">
-  <name>Task 1: Build Dashboard layout</name>
+  <name>Task 1: 构建 Dashboard 布局</name>
   <files>src/components/Dashboard.tsx</files>
-  <action>Create responsive grid with UserList and ProductList components. Use Tailwind for styling.</action>
-  <verify>npm run build succeeds</verify>
-  <done>Dashboard renders without errors</done>
+  <action>创建带 UserList 和 ProductList 组件的响应式网格。使用 Tailwind 进行样式化。</action>
+  <verify>npm run build 成功</verify>
+  <done>Dashboard 渲染无错误</done>
 </task>
 
-<!-- Checkpoint pattern: Claude starts server, user visits URL. See checkpoints.md for full patterns. -->
+<!-- Checkpoint 模式：Claude 启动服务器，用户访问 URL。完整模式见 checkpoints.md。 -->
 <task type="auto">
-  <name>Start dev server</name>
-  <action>Run `npm run dev` in background, wait for ready</action>
-  <verify>fetch http://localhost:3000 returns 200</verify>
+  <name>启动开发服务器</name>
+  <action>后台运行 `npm run dev`，等待就绪</action>
+  <verify>fetch http://localhost:3000 返回 200</verify>
 </task>
 
 <task type="checkpoint:human-verify" gate="blocking">
-  <what-built>Dashboard - server at http://localhost:3000</what-built>
-  <how-to-verify>Visit localhost:3000/dashboard. Check: desktop grid, mobile stack, no scroll issues.</how-to-verify>
-  <resume-signal>Type "approved" or describe issues</resume-signal>
+  <what-built>Dashboard - 服务器在 http://localhost:3000</what-built>
+  <how-to-verify>访问 localhost:3000/dashboard。检查：桌面网格、移动端堆叠、无滚动问题。</how-to-verify>
+  <resume-signal>输入 "approved" 或描述问题</resume-signal>
 </task>
 </tasks>
 
 <verification>
-- [ ] npm run build succeeds
-- [ ] Visual verification passed
+- [ ] npm run build 成功
+- [ ] 视觉验证通过
 </verification>
 
 <success_criteria>
-- All tasks completed
-- User approved visual layout
+- 所有 tasks 完成
+- 用户批准视觉布局
 </success_criteria>
 
 <output>
-After completion, create `.planning/phases/03-features/03-03-SUMMARY.md`
+完成后，创建 `.planning/phases/03-features/03-03-SUMMARY.md`
 </output>
 ```
 
 ---
 
-## Anti-Patterns
+## 反模式
 
-**Bad: Reflexive dependency chaining**
+**不好：反射性依赖串联**
 ```yaml
-depends_on: ["03-01"]  # Just because 01 comes before 02
+depends_on: ["03-01"]  # 仅仅因为 01 在 02 之前
 ```
 
-**Bad: Horizontal layer grouping**
+**不好：水平层级分组**
 ```
-Plan 01: All models
-Plan 02: All APIs (depends on 01)
-Plan 03: All UIs (depends on 02)
+Plan 01：所有 models
+Plan 02：所有 APIs（依赖 01）
+Plan 03：所有 UIs（依赖 02）
 ```
 
-**Bad: Missing autonomy flag**
+**不好：缺少自主性标志**
 ```yaml
-# Has checkpoint but no autonomous: false
+# 有 checkpoint 但无 autonomous: false
 depends_on: []
 files_modified: [...]
-# autonomous: ???  <- Missing!
+# autonomous: ???  <- 缺失！
 ```
 
-**Bad: Vague tasks**
+**不好：模糊的 tasks**
 ```xml
 <task type="auto">
-  <name>Set up authentication</name>
-  <action>Add auth to the app</action>
+  <name>设置认证</name>
+  <action>向应用添加 auth</action>
 </task>
 ```
 
-**Bad: Missing read_first (executor modifies files it hasn't read)**
+**不好：缺少 read_first（executor 修改了未读取的文件）**
 ```xml
 <task type="auto">
-  <name>Update database config</name>
+  <name>更新数据库配置</name>
   <files>src/config/database.ts</files>
-  <!-- No read_first! Executor doesn't know current state or conventions -->
-  <action>Update the database config to match production settings</action>
+  <!-- 没有 read_first！Executor 不知道当前状态或规范 -->
+  <action>更新数据库配置以匹配生产设置</action>
 </task>
 ```
 
-**Bad: Vague acceptance criteria (not verifiable)**
+**不好：模糊的验收标准（不可验证）**
 ```xml
 <acceptance_criteria>
-  - Config is properly set up
-  - Database connection works correctly
+  - 配置已正确设置
+  - 数据库连接正常工作
 </acceptance_criteria>
 ```
 
-**Good: Concrete with read_first + verifiable criteria**
+**好：具体、带 read_first + 可验证标准**
 ```xml
 <task type="auto">
-  <name>Update database config for connection pooling</name>
+  <name>更新数据库配置以支持连接池</name>
   <files>src/config/database.ts</files>
   <read_first>src/config/database.ts, .env.example, docker-compose.yml</read_first>
-  <action>Add pool configuration: min=2, max=20, idleTimeoutMs=30000. Add SSL config: rejectUnauthorized=true when NODE_ENV=production. Add .env.example entry: DATABASE_POOL_MAX=20.</action>
+  <action>添加池配置：min=2, max=20, idleTimeoutMs=30000。添加 SSL 配置：当 NODE_ENV=production 时 rejectUnauthorized=true。添加 .env.example 条目：DATABASE_POOL_MAX=20。</action>
   <acceptance_criteria>
-    - database.ts contains "max: 20" and "idleTimeoutMillis: 30000"
-    - database.ts contains SSL conditional on NODE_ENV
-    - .env.example contains DATABASE_POOL_MAX
+    - database.ts 包含 "max: 20" 和 "idleTimeoutMillis: 30000"
+    - database.ts 包含基于 NODE_ENV 的 SSL 条件
+    - .env.example 包含 DATABASE_POOL_MAX
   </acceptance_criteria>
 </task>
 ```
 
 ---
 
-## Guidelines
+## 指南
 
-- Always use XML structure for Claude parsing
-- Include `wave`, `depends_on`, `files_modified`, `autonomous` in every plan
-- Prefer vertical slices over horizontal layers
-- Only reference prior SUMMARYs when genuinely needed
-- Group checkpoints with related auto tasks in same plan
-- 2-3 tasks per plan, ~50% context max
+- 始终使用 XML 结构供 Claude 解析
+- 每个 plan 包含 `wave`、`depends_on`、`files_modified`、`autonomous`
+- 优先纵向切片而非水平层
+- 仅在真正需要时引用先前的 SUMMARY
+- 在同一 plan 中将 checkpoints 与相关的 auto tasks 分组
+- 每个 plan 2-3 个 tasks，最多约 50% 上下文
 
 ---
 
-## User Setup (External Services)
+## User Setup（外部服务）
 
-When a plan introduces external services requiring human configuration, declare in frontmatter:
+当 plan 引入需要人工配置的外部服务时，在 frontmatter 中声明：
 
 ```yaml
 user_setup:
   - service: stripe
-    why: "Payment processing requires API keys"
+    why: "支付处理需要 API 密钥"
     env_vars:
       - name: STRIPE_SECRET_KEY
         source: "Stripe Dashboard → Developers → API keys → Secret key"
       - name: STRIPE_WEBHOOK_SECRET
         source: "Stripe Dashboard → Developers → Webhooks → Signing secret"
     dashboard_config:
-      - task: "Create webhook endpoint"
+      - task: "创建 webhook endpoint"
         location: "Stripe Dashboard → Developers → Webhooks → Add endpoint"
         details: "URL: https://[your-domain]/api/webhooks/stripe"
     local_dev:
       - "stripe listen --forward-to localhost:3000/api/webhooks/stripe"
 ```
 
-**The automation-first rule:** `user_setup` contains ONLY what Claude literally cannot do:
-- Account creation (requires human signup)
-- Secret retrieval (requires dashboard access)
-- Dashboard configuration (requires human in browser)
+**自动化优先规则：** `user_setup` 仅包含 Claude 字面无法完成的内容：
+- 账户创建（需要人工注册）
+- 密钥获取（需要 dashboard 访问权限）
+- Dashboard 配置（需要人工在浏览器中操作）
 
-**NOT included:** Package installs, code changes, file creation, CLI commands Claude can run.
+**不包含：** 包安装、代码变更、文件创建、Claude 可运行的 CLI 命令。
 
-**Result:** Execute-plan generates `{phase}-USER-SETUP.md` with checklist for the user.
+**结果：** Execute-plan 生成包含用户清单的 `{phase}-USER-SETUP.md`。
 
-See `~/.claude/get-shit-done/templates/user-setup.md` for full schema and examples
+完整 schema 和示例见 `~/.claude/get-shit-done/templates/user-setup.md`
 
 ---
 
-## Must-Haves (Goal-Backward Verification)
+## Must-Haves（目标逆向验证）
 
-The `must_haves` field defines what must be TRUE for the phase goal to be achieved. Derived during planning, verified after execution.
+`must_haves` 字段定义 phase 目标达成必须为真的条件。在 planning 期间派生，执行后验证。
 
-**Structure:**
+**结构：**
 
 ```yaml
 must_haves:
   truths:
-    - "User can see existing messages"
-    - "User can send a message"
-    - "Messages persist across refresh"
+    - "用户可以看到现有消息"
+    - "用户可以发送消息"
+    - "消息跨刷新持久化"
   artifacts:
     - path: "src/components/Chat.tsx"
-      provides: "Message list rendering"
+      provides: "消息列表渲染"
       min_lines: 30
     - path: "src/app/api/chat/route.ts"
-      provides: "Message CRUD operations"
+      provides: "消息 CRUD 操作"
       exports: ["GET", "POST"]
     - path: "prisma/schema.prisma"
       provides: "Message model"
@@ -577,34 +577,34 @@ must_haves:
       pattern: "prisma\\.message\\.(find|create)"
 ```
 
-**Field descriptions:**
+**字段描述：**
 
-| Field | Purpose |
-|-------|---------|
-| `truths` | Observable behaviors from user perspective. Each must be testable. |
-| `artifacts` | Files that must exist with real implementation. |
-| `artifacts[].path` | File path relative to project root. |
-| `artifacts[].provides` | What this artifact delivers. |
-| `artifacts[].min_lines` | Optional. Minimum lines to be considered substantive. |
-| `artifacts[].exports` | Optional. Expected exports to verify. |
-| `artifacts[].contains` | Optional. Pattern that must exist in file. |
-| `key_links` | Critical connections between artifacts. |
-| `key_links[].from` | Source artifact. |
-| `key_links[].to` | Target artifact or endpoint. |
-| `key_links[].via` | How they connect (description). |
-| `key_links[].pattern` | Optional. Regex to verify connection exists. |
+| 字段 | 目的 |
+|------|------|
+| `truths` | 用户视角的可观察行为。每个必须可测试。 |
+| `artifacts` | 必须存在且有真实实现的文件。 |
+| `artifacts[].path` | 相对于项目根目录的文件路径。 |
+| `artifacts[].provides` | 此 artifact 提供什么。 |
+| `artifacts[].min_lines` | 可选。被视为实质性内容的最小行数。 |
+| `artifacts[].exports` | 可选。要验证的预期导出。 |
+| `artifacts[].contains` | 可选。文件中必须存在的模式。 |
+| `key_links` | artifacts 之间的关键连接。 |
+| `key_links[].from` | 源 artifact。 |
+| `key_links[].to` | 目标 artifact 或 endpoint。 |
+| `key_links[].via` | 如何连接（描述）。 |
+| `key_links[].pattern` | 可选。验证连接存在的正则表达式。 |
 
-**Why this matters:**
+**为什么重要：**
 
-Task completion ≠ Goal achievement. A task "create chat component" can complete by creating a placeholder. The `must_haves` field captures what must actually work, enabling verification to catch gaps before they compound.
+Task 完成不等于目标达成。task "创建聊天组件" 可以通过创建占位符来完成。`must_haves` 字段捕获实际必须工作的内容，使验证能在问题扩大之前发现差距。
 
-**Verification flow:**
+**验证流程：**
 
-1. Plan-phase derives must_haves from phase goal (goal-backward)
-2. Must_haves written to PLAN.md frontmatter
-3. Execute-phase runs all plans
-4. Verification subagent checks must_haves against codebase
-5. Gaps found → fix plans created → execute → re-verify
-6. All must_haves pass → phase complete
+1. Plan-phase 从 phase 目标派生 must_haves（目标逆向）
+2. Must-haves 写入 PLAN.md frontmatter
+3. Execute-phase 运行所有 plans
+4. Verification subagent 对照 codebase 检查 must-haves
+5. 发现差距 → 创建修复 plans → 执行 → 重新验证
+6. 所有 must-haves 通过 → phase 完成
 
-See `~/.claude/get-shit-done/workflows/verify-phase.md` for verification logic.
+验证逻辑见 `~/.claude/get-shit-done/workflows/verify-phase.md`。

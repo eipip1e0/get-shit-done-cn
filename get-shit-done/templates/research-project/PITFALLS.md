@@ -1,200 +1,100 @@
-# Pitfalls Research Template
+# 陷阱研究模板
 
-Template for `.planning/research/PITFALLS.md` — common mistakes to avoid in the project domain.
+用于 `.planning/research/PITFALLS.md` 的模板 — 项目领域要避免的常见错误。
 
 <template>
 
 ```markdown
-# Pitfalls Research
+# 陷阱研究
 
-**Domain:** [domain type]
-**Researched:** [date]
-**Confidence:** [HIGH/MEDIUM/LOW]
+**领域：** [domain type]
+**调查日期：** [date]
+**置信度：** [HIGH/MEDIUM/LOW]
 
-## Critical Pitfalls
+## 关键陷阱
 
-### Pitfall 1: [Name]
+### 陷阱 1：[名称]
 
-**What goes wrong:**
-[Description of the failure mode]
+**出错情况：** [故障模式的描述]
 
-**Why it happens:**
-[Root cause — why developers make this mistake]
+**发生原因：** [根本原因]
 
-**How to avoid:**
-[Specific prevention strategy]
+**如何避免：** [具体预防策略]
 
-**Warning signs:**
-[How to detect this early before it becomes a problem]
+**警告信号：** [如何早期检测]
 
-**Phase to address:**
-[Which roadmap phase should prevent this]
+**应对此的 Phase：** [哪个 roadmap phase 应防止此问题]
 
----
+## 技术债务模式
 
-### Pitfall 2: [Name]
+看似合理但产生长期问题的快捷方式。
 
-**What goes wrong:**
-[Description of the failure mode]
+| 快捷方式 | 短期收益 | 长期成本 | 何时可接受 |
+|---------|---------|---------|-----------|
+| [shortcut] | [benefit] | [cost] | [条件，或 "绝不"] |
 
-**Why it happens:**
-[Root cause — why developers make this mistake]
+## 集成注意事项
 
-**How to avoid:**
-[Specific prevention strategy]
+| 集成 | 常见错误 | 正确方法 |
+|------|---------|---------|
+| [service] | [人们做错什么] | [应该怎么做] |
 
-**Warning signs:**
-[How to detect this early before it becomes a problem]
+## 性能陷阱
 
-**Phase to address:**
-[Which roadmap phase should prevent this]
+| 陷阱 | 症状 | 预防 | 何时断裂 |
+|------|------|------|---------|
+| [trap] | [如何注意到] | [如何避免] | [规模阈值] |
 
----
+## 安全错误
 
-### Pitfall 3: [Name]
+| 错误 | 风险 | 预防 |
+|------|------|------|
+| [mistake] | [可能发生什么] | [如何避免] |
 
-**What goes wrong:**
-[Description of the failure mode]
+## UX 陷阱
 
-**Why it happens:**
-[Root cause — why developers make this mistake]
+| 陷阱 | 用户影响 | 更好的方法 |
+|------|---------|-----------|
+| [pitfall] | [用户如何受苦] | [应该怎么做] |
 
-**How to avoid:**
-[Specific prevention strategy]
+## "看似完成但实际没有" 清单
 
-**Warning signs:**
-[How to detect this early before it becomes a problem]
+- [ ] **[功能]：** 常常缺少 [东西] — 验证 [检查]
 
-**Phase to address:**
-[Which roadmap phase should prevent this]
+## 恢复策略
 
----
+| 陷阱 | 恢复成本 | 恢复步骤 |
+|------|---------|---------|
+| [pitfall] | LOW/MEDIUM/HIGH | [做什么] |
 
-[Continue for all critical pitfalls...]
+## 陷阱到 Phase 的映射
 
-## Technical Debt Patterns
+| 陷阱 | 预防 Phase | 验证 |
+|------|-----------|------|
+| [pitfall] | Phase [X] | [如何验证预防有效] |
 
-Shortcuts that seem reasonable but create long-term problems.
+## 来源
 
-| Shortcut | Immediate Benefit | Long-term Cost | When Acceptable |
-|----------|-------------------|----------------|-----------------|
-| [shortcut] | [benefit] | [cost] | [conditions, or "never"] |
-| [shortcut] | [benefit] | [cost] | [conditions, or "never"] |
-| [shortcut] | [benefit] | [cost] | [conditions, or "never"] |
-
-## Integration Gotchas
-
-Common mistakes when connecting to external services.
-
-| Integration | Common Mistake | Correct Approach |
-|-------------|----------------|------------------|
-| [service] | [what people do wrong] | [what to do instead] |
-| [service] | [what people do wrong] | [what to do instead] |
-| [service] | [what people do wrong] | [what to do instead] |
-
-## Performance Traps
-
-Patterns that work at small scale but fail as usage grows.
-
-| Trap | Symptoms | Prevention | When It Breaks |
-|------|----------|------------|----------------|
-| [trap] | [how you notice] | [how to avoid] | [scale threshold] |
-| [trap] | [how you notice] | [how to avoid] | [scale threshold] |
-| [trap] | [how you notice] | [how to avoid] | [scale threshold] |
-
-## Security Mistakes
-
-Domain-specific security issues beyond general web security.
-
-| Mistake | Risk | Prevention |
-|---------|------|------------|
-| [mistake] | [what could happen] | [how to avoid] |
-| [mistake] | [what could happen] | [how to avoid] |
-| [mistake] | [what could happen] | [how to avoid] |
-
-## UX Pitfalls
-
-Common user experience mistakes in this domain.
-
-| Pitfall | User Impact | Better Approach |
-|---------|-------------|-----------------|
-| [pitfall] | [how users suffer] | [what to do instead] |
-| [pitfall] | [how users suffer] | [what to do instead] |
-| [pitfall] | [how users suffer] | [what to do instead] |
-
-## "Looks Done But Isn't" Checklist
-
-Things that appear complete but are missing critical pieces.
-
-- [ ] **[Feature]:** Often missing [thing] — verify [check]
-- [ ] **[Feature]:** Often missing [thing] — verify [check]
-- [ ] **[Feature]:** Often missing [thing] — verify [check]
-- [ ] **[Feature]:** Often missing [thing] — verify [check]
-
-## Recovery Strategies
-
-When pitfalls occur despite prevention, how to recover.
-
-| Pitfall | Recovery Cost | Recovery Steps |
-|---------|---------------|----------------|
-| [pitfall] | LOW/MEDIUM/HIGH | [what to do] |
-| [pitfall] | LOW/MEDIUM/HIGH | [what to do] |
-| [pitfall] | LOW/MEDIUM/HIGH | [what to do] |
-
-## Pitfall-to-Phase Mapping
-
-How roadmap phases should address these pitfalls.
-
-| Pitfall | Prevention Phase | Verification |
-|---------|------------------|--------------|
-| [pitfall] | Phase [X] | [how to verify prevention worked] |
-| [pitfall] | Phase [X] | [how to verify prevention worked] |
-| [pitfall] | Phase [X] | [how to verify prevention worked] |
-
-## Sources
-
-- [Post-mortems referenced]
-- [Community discussions]
-- [Official "gotchas" documentation]
-- [Personal experience / known issues]
+- [参考的事后分析]
+- [社区讨论]
 
 ---
-*Pitfalls research for: [domain]*
-*Researched: [date]*
+*[领域] 的陷阱研究*
+*调查日期：[date]*
 ```
 
 </template>
 
 <guidelines>
 
-**Critical Pitfalls:**
-- Focus on domain-specific issues, not generic mistakes
-- Include warning signs — early detection prevents disasters
-- Link to specific phases — makes pitfalls actionable
+**关键陷阱：** 聚焦领域特定问题。包含警告信号。链接到具体 phases。
 
-**Technical Debt:**
-- Be realistic — some shortcuts are acceptable
-- Note when shortcuts are "never acceptable" vs. "only in MVP"
-- Include the long-term cost to inform tradeoff decisions
+**技术债务：** 现实一点 — 某些快捷方式可接受。注意何时 "绝不接受" vs "仅在 MVP 中可接受"。
 
-**Performance Traps:**
-- Include scale thresholds ("breaks at 10k users")
-- Focus on what's relevant for this project's expected scale
-- Don't over-engineer for hypothetical scale
+**性能陷阱：** 包含规模阈值（"10k 用户时断裂"）。
 
-**Security Mistakes:**
-- Beyond OWASP basics — domain-specific issues
-- Example: Community platforms have different security concerns than e-commerce
-- Include risk level to prioritize
+**"看似完成但实际没有"：** 执行期间验证的清单格式。防止 "在我的机器上能工作" 问题。
 
-**"Looks Done But Isn't":**
-- Checklist format for verification during execution
-- Common in demos vs. production
-- Prevents "it works on my machine" issues
-
-**Pitfall-to-Phase Mapping:**
-- Critical for roadmap creation
-- Each pitfall should map to a phase that prevents it
-- Informs phase ordering and success criteria
+**陷阱到 Phase 的映射：** 对 roadmap 创建至关重要。
 
 </guidelines>

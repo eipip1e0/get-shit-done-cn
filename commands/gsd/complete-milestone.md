@@ -1,8 +1,8 @@
 ---
 type: prompt
 name: gsd:complete-milestone
-description: Archive completed milestone and prepare for next version
-argument-hint: <version>
+description: 归档已完成的 milestone 并为下一个版本做准备
+argument-hint: <版本>
 allowed-tools:
   - Read
   - Write
@@ -10,127 +10,127 @@ allowed-tools:
 ---
 
 <objective>
-Mark milestone {{version}} complete, archive to milestones/, and update ROADMAP.md and REQUIREMENTS.md.
+标记 milestone {{version}} 为完成状态，归档到 milestones/ 目录，并更新 ROADMAP.md 和 REQUIREMENTS.md。
 
-Purpose: Create historical record of shipped version, archive milestone artifacts (roadmap + requirements), and prepare for next milestone.
-Output: Milestone archived (roadmap + requirements), PROJECT.md evolved, git tagged.
+目的：创建已发布版本的历史记录，归档 milestone 产物（roadmap + requirements），并为下一个 milestone 做准备。
+输出：Milestone 已归档（roadmap + requirements），PROJECT.md 已演进，git 已打标签。
 </objective>
 
 <execution_context>
-**Load these files NOW (before proceeding):**
+**立即加载以下文件（在继续之前）：**
 
-- @~/.claude/get-shit-done/workflows/complete-milestone.md (main workflow)
-- @~/.claude/get-shit-done/templates/milestone-archive.md (archive template)
+- @~/.claude/get-shit-done/workflows/complete-milestone.md（主 workflow）
+- @~/.claude/get-shit-done/templates/milestone-archive.md（归档模板）
   </execution_context>
 
 <context>
-**Project files:**
+**项目文件：**
 - `.planning/ROADMAP.md`
 - `.planning/REQUIREMENTS.md`
 - `.planning/STATE.md`
 - `.planning/PROJECT.md`
 
-**User input:**
+**用户输入：**
 
-- Version: {{version}} (e.g., "1.0", "1.1", "2.0")
+- 版本：{{version}}（例如 "1.0"、"1.1"、"2.0"）
   </context>
 
 <process>
 
-**Follow complete-milestone.md workflow:**
+**按照 complete-milestone.md workflow 执行：**
 
-0. **Check for audit:**
+0. **检查审计：**
 
-   - Look for `.planning/v{{version}}-MILESTONE-AUDIT.md`
-   - If missing or stale: recommend `/gsd:audit-milestone` first
-   - If audit status is `gaps_found`: recommend `/gsd:plan-milestone-gaps` first
-   - If audit status is `passed`: proceed to step 1
+   - 查找 `.planning/v{{version}}-MILESTONE-AUDIT.md`
+   - 如果缺失或过时：建议先运行 `/gsd:audit-milestone`
+   - 如果审计状态为 `gaps_found`：建议先运行 `/gsd:plan-milestone-gaps`
+   - 如果审计状态为 `passed`：继续步骤 1
 
    ```markdown
-   ## Pre-flight Check
+   ## 预检检查
 
-   {If no v{{version}}-MILESTONE-AUDIT.md:}
-   ⚠ No milestone audit found. Run `/gsd:audit-milestone` first to verify
-   requirements coverage, cross-phase integration, and E2E flows.
+   {如果不存在 v{{version}}-MILESTONE-AUDIT.md：}
+   ⚠ 未找到 milestone 审计。请先运行 `/gsd:audit-milestone` 来验证
+   需求覆盖度、跨 phase 集成和 E2E 流程。
 
-   {If audit has gaps:}
-   ⚠ Milestone audit found gaps. Run `/gsd:plan-milestone-gaps` to create
-   phases that close the gaps, or proceed anyway to accept as tech debt.
+   {如果审计存在差距：}
+   ⚠ Milestone 审计发现差距。运行 `/gsd:plan-milestone-gaps` 来创建
+   关闭差距的 phase，或者继续执行以接受为技术债务。
 
-   {If audit passed:}
-   ✓ Milestone audit passed. Proceeding with completion.
+   {如果审计通过：}
+   ✓ Milestone 审计通过。继续完成操作。
    ```
 
-1. **Verify readiness:**
+1. **验证就绪性：**
 
-   - Check all phases in milestone have completed plans (SUMMARY.md exists)
-   - Present milestone scope and stats
-   - Wait for confirmation
+   - 检查 milestone 中所有 phase 是否有已完成的计划（SUMMARY.md 存在）
+   - 展示 milestone 范围和统计信息
+   - 等待确认
 
-2. **Gather stats:**
+2. **收集统计信息：**
 
-   - Count phases, plans, tasks
-   - Calculate git range, file changes, LOC
-   - Extract timeline from git log
-   - Present summary, confirm
+   - 统计 phase、计划、任务数量
+   - 计算 git 范围、文件变更、代码行数
+   - 从 git log 提取时间线
+   - 展示摘要，确认
 
-3. **Extract accomplishments:**
+3. **提取成就：**
 
-   - Read all phase SUMMARY.md files in milestone range
-   - Extract 4-6 key accomplishments
-   - Present for approval
+   - 读取 milestone 范围内所有 phase 的 SUMMARY.md 文件
+   - 提取 4-6 个关键成就
+   - 提交审批
 
-4. **Archive milestone:**
+4. **归档 milestone：**
 
-   - Create `.planning/milestones/v{{version}}-ROADMAP.md`
-   - Extract full phase details from ROADMAP.md
-   - Fill milestone-archive.md template
-   - Update ROADMAP.md to one-line summary with link
+   - 创建 `.planning/milestones/v{{version}}-ROADMAP.md`
+   - 从 ROADMAP.md 提取完整的 phase 详情
+   - 填充 milestone-archive.md 模板
+   - 将 ROADMAP.md 更新为带链接的单行摘要
 
-5. **Archive requirements:**
+5. **归档需求：**
 
-   - Create `.planning/milestones/v{{version}}-REQUIREMENTS.md`
-   - Mark all v1 requirements as complete (checkboxes checked)
-   - Note requirement outcomes (validated, adjusted, dropped)
-   - Delete `.planning/REQUIREMENTS.md` (fresh one created for next milestone)
+   - 创建 `.planning/milestones/v{{version}}-REQUIREMENTS.md`
+   - 将所有 v1 需求标记为完成（勾选复选框）
+   - 记录需求结果（已验证、已调整、已放弃）
+   - 删除 `.planning/REQUIREMENTS.md`（为下一个 milestone 创建新的）
 
-6. **Update PROJECT.md:**
+6. **更新 PROJECT.md：**
 
-   - Add "Current State" section with shipped version
-   - Add "Next Milestone Goals" section
-   - Archive previous content in `<details>` (if v1.1+)
+   - 添加"当前状态"部分，包含已发布的版本
+   - 添加"下一个 Milestone 目标"部分
+   - 将之前的内容归档到 `<details>` 中（如果是 v1.1+）
 
-7. **Commit and tag:**
+7. **提交和打标签：**
 
-   - Stage: MILESTONES.md, PROJECT.md, ROADMAP.md, STATE.md, archive files
-   - Commit: `chore: archive v{{version}} milestone`
-   - Tag: `git tag -a v{{version}} -m "[milestone summary]"`
-   - Ask about pushing tag
+   - 暂存：MILESTONES.md、PROJECT.md、ROADMAP.md、STATE.md、归档文件
+   - 提交：`chore: archive v{{version}} milestone`
+   - 标签：`git tag -a v{{version}} -m "[milestone 摘要]"`
+   - 询问是否推送标签
 
-8. **Offer next steps:**
-   - `/gsd:new-milestone` — start next milestone (questioning → research → requirements → roadmap)
+8. **提供后续步骤：**
+   - `/gsd:new-milestone` — 开始下一个 milestone（提问 → 研究 → 需求 → roadmap）
 
 </process>
 
 <success_criteria>
 
-- Milestone archived to `.planning/milestones/v{{version}}-ROADMAP.md`
-- Requirements archived to `.planning/milestones/v{{version}}-REQUIREMENTS.md`
-- `.planning/REQUIREMENTS.md` deleted (fresh for next milestone)
-- ROADMAP.md collapsed to one-line entry
-- PROJECT.md updated with current state
-- Git tag v{{version}} created
-- Commit successful
-- User knows next steps (including need for fresh requirements)
+- Milestone 已归档到 `.planning/milestones/v{{version}}-ROADMAP.md`
+- 需求已归档到 `.planning/milestones/v{{version}}-REQUIREMENTS.md`
+- `.planning/REQUIREMENTS.md` 已删除（为下一个 milestone 准备新的）
+- ROADMAP.md 已压缩为单行条目
+- PROJECT.md 已更新当前状态
+- Git 标签 v{{version}} 已创建
+- 提交成功
+- 用户了解后续步骤（包括需要新需求的事项）
   </success_criteria>
 
 <critical_rules>
 
-- **Load workflow first:** Read complete-milestone.md before executing
-- **Verify completion:** All phases must have SUMMARY.md files
-- **User confirmation:** Wait for approval at verification gates
-- **Archive before deleting:** Always create archive files before updating/deleting originals
-- **One-line summary:** Collapsed milestone in ROADMAP.md should be single line with link
-- **Context efficiency:** Archive keeps ROADMAP.md and REQUIREMENTS.md constant size per milestone
-- **Fresh requirements:** Next milestone starts with `/gsd:new-milestone` which includes requirements definition
+- **先加载 workflow：** 执行前先读取 complete-milestone.md
+- **验证完成度：** 所有 phase 必须有 SUMMARY.md 文件
+- **用户确认：** 在验证关卡处等待批准
+- **删除前归档：** 始终在更新/删除原文件之前创建归档文件
+- **单行摘要：** ROADMAP.md 中压缩的 milestone 应为带链接的单行
+- **上下文效率：** 归档使 ROADMAP.md 和 REQUIREMENTS.md 每个 milestone 保持恒定大小
+- **新需求：** 下一个 milestone 通过 `/gsd:new-milestone` 开始，包含需求定义
   </critical_rules>

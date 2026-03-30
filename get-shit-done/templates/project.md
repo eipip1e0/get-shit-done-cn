@@ -1,186 +1,186 @@
-# PROJECT.md Template
+# PROJECT.md 模板
 
-Template for `.planning/PROJECT.md` — the living project context document.
+用于 `.planning/PROJECT.md` 的模板 — 活的项目上下文文档。
 
 <template>
 
 ```markdown
-# [Project Name]
+# [项目名称]
 
-## What This Is
+## 这是什么
 
-[Current accurate description — 2-3 sentences. What does this product do and who is it for?
-Use the user's language and framing. Update whenever reality drifts from this description.]
+[当前准确描述 — 2-3 句话。这个产品做什么，为谁服务？
+使用用户的语言和框架。当现实偏离此描述时更新。]
 
-## Core Value
+## 核心价值
 
-[The ONE thing that matters most. If everything else fails, this must work.
-One sentence that drives prioritization when tradeoffs arise.]
+[最重要的那一件事。如果其他一切都失败了，这个必须工作。
+当需要权衡时驱动优先级排序的一句话。]
 
-## Requirements
+## 需求
 
-### Validated
+### 已验证
 
-<!-- Shipped and confirmed valuable. -->
+<!-- 已发布并确认有价值。 -->
 
-(None yet — ship to validate)
+（尚无 — 发布以验证）
 
-### Active
+### 活跃
 
-<!-- Current scope. Building toward these. -->
+<!-- 当前范围。正在朝这些目标构建。 -->
 
-- [ ] [Requirement 1]
-- [ ] [Requirement 2]
-- [ ] [Requirement 3]
+- [ ] [需求 1]
+- [ ] [需求 2]
+- [ ] [需求 3]
 
-### Out of Scope
+### 超出范围
 
-<!-- Explicit boundaries. Includes reasoning to prevent re-adding. -->
+<!-- 明确的边界。包含理由以防重新添加。 -->
 
-- [Exclusion 1] — [why]
-- [Exclusion 2] — [why]
+- [排除 1] — [原因]
+- [排除 2] — [原因]
 
-## Context
+## 上下文
 
-[Background information that informs implementation:
-- Technical environment or ecosystem
-- Relevant prior work or experience
-- User research or feedback themes
-- Known issues to address]
+[指导实现的背景信息：
+- 技术环境或生态系统
+- 相关的先前工作或经验
+- 用户研究或反馈主题
+- 需要解决的已知问题]
 
-## Constraints
+## 约束
 
-- **[Type]**: [What] — [Why]
-- **[Type]**: [What] — [Why]
+- **[类型]**：[什么] — [为什么]
+- **[类型]**：[什么] — [为什么]
 
-Common types: Tech stack, Timeline, Budget, Dependencies, Compatibility, Performance, Security
+常见类型：技术栈、时间线、预算、依赖、兼容性、性能、安全性
 
-## Key Decisions
+## 关键决策
 
-<!-- Decisions that constrain future work. Add throughout project lifecycle. -->
+<!-- 约束未来工作的决策。在整个项目生命周期中添加。 |
 
-| Decision | Rationale | Outcome |
-|----------|-----------|---------|
-| [Choice] | [Why] | [✓ Good / ⚠️ Revisit / — Pending] |
+| 决策 | 理由 | 结果 |
+|------|------|------|
+| [选择] | [原因] | [✓ 好 / ⚠️ 需重新审视 / — 待定] |
 
 ---
-*Last updated: [date] after [trigger]*
+*最后更新：[date] after [trigger]*
 ```
 
 </template>
 
 <guidelines>
 
-**What This Is:**
-- Current accurate description of the product
-- 2-3 sentences capturing what it does and who it's for
-- Use the user's words and framing
-- Update when the product evolves beyond this description
+**这是什么：**
+- 产品的当前准确描述
+- 2-3 句话捕获它做什么、为谁服务
+- 使用用户的语言和框架
+- 当产品发展超出此描述时更新
 
-**Core Value:**
-- The single most important thing
-- Everything else can fail; this cannot
-- Drives prioritization when tradeoffs arise
-- Rarely changes; if it does, it's a significant pivot
+**核心价值：**
+- 最重要的那一件事
+- 其他一切都可以失败，这个不可以
+- 在需要权衡时驱动优先级排序
+- 很少变化；如果变化，意味着重大转型
 
-**Requirements — Validated:**
-- Requirements that shipped and proved valuable
-- Format: `- ✓ [Requirement] — [version/phase]`
-- These are locked — changing them requires explicit discussion
+**需求 — 已验证：**
+- 已发布并证明有价值的需求
+- 格式：`- ✓ [需求] — [版本/phase]`
+- 这些是锁定的 — 修改需要明确讨论
 
-**Requirements — Active:**
-- Current scope being built toward
-- These are hypotheses until shipped and validated
-- Move to Validated when shipped, Out of Scope if invalidated
+**需求 — 活跃：**
+- 当前正在构建的范围
+- 在发布和验证之前这些都是假设
+- 发布后移到已验证，如果无效移到超出范围
 
-**Requirements — Out of Scope:**
-- Explicit boundaries on what we're not building
-- Always include reasoning (prevents re-adding later)
-- Includes: considered and rejected, deferred to future, explicitly excluded
+**需求 — 超出范围：**
+- 明确划定不构建什么的边界
+- 始终包含理由（防止以后重新添加）
+- 包括：已考虑但拒绝、推迟到未来、明确排除
 
-**Context:**
-- Background that informs implementation decisions
-- Technical environment, prior work, user feedback
-- Known issues or technical debt to address
-- Update as new context emerges
+**上下文：**
+- 指导实现决策的背景
+- 技术环境、先前工作、用户反馈
+- 需要解决的已知问题或技术债务
+- 随新上下文出现而更新
 
-**Constraints:**
-- Hard limits on implementation choices
-- Tech stack, timeline, budget, compatibility, dependencies
-- Include the "why" — constraints without rationale get questioned
+**约束：**
+- 实现选择的硬性限制
+- 技术栈、时间线、预算、兼容性、依赖
+- 包含 "为什么" — 无理由的约束会被质疑
 
-**Key Decisions:**
-- Significant choices that affect future work
-- Add decisions as they're made throughout the project
-- Track outcome when known:
-  - ✓ Good — decision proved correct
-  - ⚠️ Revisit — decision may need reconsideration
-  - — Pending — too early to evaluate
+**关键决策：**
+- 影响未来工作的重大选择
+- 在整个项目过程中随决策做出而添加
+- 已知时跟踪结果：
+  - ✓ 好 — 决策被证明正确
+  - ⚠️ 需重新审视 — 决策可能需要重新考虑
+  - — 待定 — 评估为时过早
 
-**Last Updated:**
-- Always note when and why the document was updated
-- Format: `after Phase 2` or `after v1.0 milestone`
-- Triggers review of whether content is still accurate
+**最后更新：**
+- 始终记录文档何时以及为何更新
+- 格式：`after Phase 2` 或 `after v1.0 milestone`
+- 触发对内容是否仍然准确的审查
 
 </guidelines>
 
 <evolution>
 
-PROJECT.md evolves throughout the project lifecycle.
-These rules are embedded in the generated PROJECT.md (## Evolution section)
-and implemented by workflows/transition.md and workflows/complete-milestone.md.
+PROJECT.md 在整个项目生命周期中演化。
+这些规则嵌入在生成的 PROJECT.md（## Evolution 部分）中，
+并由 workflows/transition.md 和 workflows/complete-milestone.md 实现。
 
-**After each phase transition:**
-1. Requirements invalidated? → Move to Out of Scope with reason
-2. Requirements validated? → Move to Validated with phase reference
-3. New requirements emerged? → Add to Active
-4. Decisions to log? → Add to Key Decisions
-5. "What This Is" still accurate? → Update if drifted
+**每次 phase 转换后：**
+1. 需求失效？ → 移到超出范围并说明原因
+2. 需求已验证？ → 移到已验证并附 phase 引用
+3. 出现新需求？ → 添加到活跃
+4. 有决策要记录？ → 添加到关键决策
+5. "这是什么" 仍然准确？ → 如果偏离则更新
 
-**After each milestone:**
-1. Full review of all sections
-2. Core Value check — still the right priority?
-3. Audit Out of Scope — reasons still valid?
-4. Update Context with current state (users, feedback, metrics)
+**每个 milestone 后：**
+1. 审查所有部分
+2. 核心价值检查 — 仍然是正确的优先级吗？
+3. 审计超出范围 — 理由仍然有效吗？
+4. 用当前状态更新上下文（用户、反馈、指标）
 
 </evolution>
 
 <brownfield>
 
-For existing codebases:
+对于现有 codebase：
 
-1. **Map codebase first** via `/gsd:map-codebase`
+1. **首先映射 codebase** 通过 `/gsd:map-codebase`
 
-2. **Infer Validated requirements** from existing code:
-   - What does the codebase actually do?
-   - What patterns are established?
-   - What's clearly working and relied upon?
+2. **从现有代码推断已验证需求：**
+   - codebase 实际做什么？
+   - 建立了什么模式？
+   - 什么明显在工作并被依赖？
 
-3. **Gather Active requirements** from user:
-   - Present inferred current state
-   - Ask what they want to build next
+3. **从用户收集活跃需求：**
+   - 展示推断的当前状态
+   - 询问他们接下来想构建什么
 
-4. **Initialize:**
-   - Validated = inferred from existing code
-   - Active = user's goals for this work
-   - Out of Scope = boundaries user specifies
-   - Context = includes current codebase state
+4. **初始化：**
+   - 已验证 = 从现有代码推断
+   - 活跃 = 用户本次工作的目标
+   - 超出范围 = 用户指定的边界
+   - 上下文 = 包含当前 codebase 状态
 
 </brownfield>
 
 <state_reference>
 
-STATE.md references PROJECT.md:
+STATE.md 引用 PROJECT.md：
 
 ```markdown
-## Project Reference
+## 项目引用
 
-See: .planning/PROJECT.md (updated [date])
+参见：.planning/PROJECT.md (更新于 [date])
 
-**Core value:** [One-liner from Core Value section]
-**Current focus:** [Current phase name]
+**核心价值：** [来自核心价值部分的一句话]
+**当前焦点：** [当前 phase 名称]
 ```
 
-This ensures Claude reads current PROJECT.md context.
+这确保 Claude 读取当前的 PROJECT.md 上下文。
 
 </state_reference>

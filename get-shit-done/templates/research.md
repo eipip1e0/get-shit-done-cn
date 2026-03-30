@@ -1,552 +1,277 @@
-# Research Template
+# Research 模板
 
-Template for `.planning/phases/XX-name/{phase_num}-RESEARCH.md` - comprehensive ecosystem research before planning.
+用于 `.planning/phases/XX-name/{phase_num}-RESEARCH.md` 的模板 — planning 前的全面生态系统调查。
 
-**Purpose:** Document what Claude needs to know to implement a phase well - not just "which library" but "how do experts build this."
+**目的：** 记录 Claude 要良好实现一个 phase 需要知道什么 — 不仅是 "哪个库"，还有 "专家如何构建这个"。
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
-# Phase [X]: [Name] - Research
+# Phase [X]: [名称] - Research
 
-**Researched:** [date]
-**Domain:** [primary technology/problem domain]
-**Confidence:** [HIGH/MEDIUM/LOW]
+**调查日期：** [date]
+**领域：** [主要技术/问题领域]
+**置信度：** [HIGH/MEDIUM/LOW]
 
 <user_constraints>
-## User Constraints (from CONTEXT.md)
+## 用户约束（来自 CONTEXT.md）
 
-**CRITICAL:** If CONTEXT.md exists from /gsd:discuss-phase, copy locked decisions here verbatim. These MUST be honored by the planner.
+**关键：** 如果存在来自 /gsd:discuss-phase 的 CONTEXT.md，在此逐字复制锁定的决策。Planner 必须遵守这些。
 
-### Locked Decisions
-[Copy from CONTEXT.md `## Decisions` section - these are NON-NEGOTIABLE]
-- [Decision 1]
-- [Decision 2]
+### 锁定的决策
+[从 CONTEXT.md 的 `## Decisions` 部分复制 — 这些不可协商]
+- [决策 1]
+- [决策 2]
 
-### Claude's Discretion
-[Copy from CONTEXT.md - areas where researcher/planner can choose]
-- [Area 1]
-- [Area 2]
+### Claude 自行决定
+[从 CONTEXT.md 复制 — researcher/planner 可以选择的领域]
+- [领域 1]
+- [领域 2]
 
-### Deferred Ideas (OUT OF SCOPE)
-[Copy from CONTEXT.md - do NOT research or plan these]
-- [Deferred 1]
-- [Deferred 2]
+### 延迟的想法（超出范围）
+[从 CONTEXT.md 复制 — 不要调查或规划这些]
+- [延迟 1]
+- [延迟 2]
 
-**If no CONTEXT.md exists:** Write "No user constraints - all decisions at Claude's discretion"
+**如果不存在 CONTEXT.md：** 写 "没有用户约束 — 所有决策由 Claude 自行决定"
 </user_constraints>
 
 <research_summary>
-## Summary
+## 摘要
 
-[2-3 paragraph executive summary]
-- What was researched
-- What the standard approach is
-- Key recommendations
+[2-3 段执行摘要]
+- 调查了什么
+- 标准方法是什么
+- 关键推荐
 
-**Primary recommendation:** [one-liner actionable guidance]
+**主要推荐：** [一句话可操作指导]
 </research_summary>
 
 <standard_stack>
-## Standard Stack
+## 标准技术栈
 
-The established libraries/tools for this domain:
+此领域成熟的库/工具：
 
-### Core
-| Library | Version | Purpose | Why Standard |
-|---------|---------|---------|--------------|
-| [name] | [ver] | [what it does] | [why experts use it] |
-| [name] | [ver] | [what it does] | [why experts use it] |
+### 核心
+| 库 | 版本 | 目的 | 为何是标准 |
+|----|------|------|-----------|
+| [name] | [ver] | [它做什么] | [专家为何使用它] |
+| [name] | [ver] | [它做什么] | [专家为何使用它] |
 
-### Supporting
-| Library | Version | Purpose | When to Use |
-|---------|---------|---------|-------------|
-| [name] | [ver] | [what it does] | [use case] |
-| [name] | [ver] | [what it does] | [use case] |
+### 辅助
+| 库 | 版本 | 目的 | 何时使用 |
+|----|------|------|---------|
+| [name] | [ver] | [它做什么] | [用例] |
+| [name] | [ver] | [它做什么] | [用例] |
 
-### Alternatives Considered
-| Instead of | Could Use | Tradeoff |
-|------------|-----------|----------|
-| [standard] | [alternative] | [when alternative makes sense] |
+### 考虑的替代方案
+| 替代 | 可以使用 | 权衡 |
+|------|---------|------|
+| [标准] | [替代方案] | [替代方案何时有意义] |
 
-**Installation:**
+**安装：**
 ```bash
 npm install [packages]
-# or
+# 或
 yarn add [packages]
 ```
 </standard_stack>
 
 <architecture_patterns>
-## Architecture Patterns
+## 架构模式
 
-### Recommended Project Structure
+### 推荐的项目结构
 ```
 src/
-├── [folder]/        # [purpose]
-├── [folder]/        # [purpose]
-└── [folder]/        # [purpose]
+├── [folder]/        # [目的]
+├── [folder]/        # [目的]
+└── [folder]/        # [目的]
 ```
 
-### Pattern 1: [Pattern Name]
-**What:** [description]
-**When to use:** [conditions]
-**Example:**
+### 模式 1：[模式名称]
+**内容：** [描述]
+**何时使用：** [条件]
+**示例：**
 ```typescript
-// [code example from Context7/official docs]
+// [来自 Context7/官方文档的代码示例]
 ```
 
-### Pattern 2: [Pattern Name]
-**What:** [description]
-**When to use:** [conditions]
-**Example:**
+### 模式 2：[模式名称]
+**内容：** [描述]
+**何时使用：** [条件]
+**示例：**
 ```typescript
-// [code example]
+// [代码示例]
 ```
 
-### Anti-Patterns to Avoid
-- **[Anti-pattern]:** [why it's bad, what to do instead]
-- **[Anti-pattern]:** [why it's bad, what to do instead]
+### 要避免的反模式
+- **[反模式]：** [为何不好，应该怎么做]
+- **[反模式]：** [为何不好，应该怎么做]
 </architecture_patterns>
 
 <dont_hand_roll>
-## Don't Hand-Roll
+## 不要手写
 
-Problems that look simple but have existing solutions:
+看起来简单但已有现成解决方案的问题：
 
-| Problem | Don't Build | Use Instead | Why |
-|---------|-------------|-------------|-----|
-| [problem] | [what you'd build] | [library] | [edge cases, complexity] |
-| [problem] | [what you'd build] | [library] | [edge cases, complexity] |
-| [problem] | [what you'd build] | [library] | [edge cases, complexity] |
+| 问题 | 不要构建 | 改用 | 为什么 |
+|------|---------|------|--------|
+| [问题] | [你会构建什么] | [库] | [边界情况、复杂度] |
+| [问题] | [你会构建什么] | [库] | [边界情况、复杂度] |
+| [问题] | [你会构建什么] | [库] | [边界情况、复杂度] |
 
-**Key insight:** [why custom solutions are worse in this domain]
+**关键洞察：** [为何自定义解决方案在此领域更差]
 </dont_hand_roll>
 
 <common_pitfalls>
-## Common Pitfalls
+## 常见陷阱
 
-### Pitfall 1: [Name]
-**What goes wrong:** [description]
-**Why it happens:** [root cause]
-**How to avoid:** [prevention strategy]
-**Warning signs:** [how to detect early]
+### 陷阱 1：[名称]
+**出错情况：** [描述]
+**发生原因：** [根本原因]
+**如何避免：** [预防策略]
+**警告信号：** [如何早期检测]
 
-### Pitfall 2: [Name]
-**What goes wrong:** [description]
-**Why it happens:** [root cause]
-**How to avoid:** [prevention strategy]
-**Warning signs:** [how to detect early]
+### 陷阱 2：[名称]
+**出错情况：** [描述]
+**发生原因：** [根本原因]
+**如何避免：** [预防策略]
+**警告信号：** [如何早期检测]
 
-### Pitfall 3: [Name]
-**What goes wrong:** [description]
-**Why it happens:** [root cause]
-**How to avoid:** [prevention strategy]
-**Warning signs:** [how to detect early]
+### 陷阱 3：[名称]
+**出错情况：** [描述]
+**发生原因：** [根本原因]
+**如何避免：** [预防策略]
+**警告信号：** [如何早期检测]
 </common_pitfalls>
 
 <code_examples>
-## Code Examples
+## 代码示例
 
-Verified patterns from official sources:
+来自官方来源的已验证模式：
 
-### [Common Operation 1]
+### [常见操作 1]
 ```typescript
-// Source: [Context7/official docs URL]
+// 来源：[Context7/官方文档 URL]
 [code]
 ```
 
-### [Common Operation 2]
+### [常见操作 2]
 ```typescript
-// Source: [Context7/official docs URL]
+// 来源：[Context7/官方文档 URL]
 [code]
 ```
 
-### [Common Operation 3]
+### [常见操作 3]
 ```typescript
-// Source: [Context7/official docs URL]
+// 来源：[Context7/官方文档 URL]
 [code]
 ```
 </code_examples>
 
 <sota_updates>
-## State of the Art (2024-2025)
+## 最新技术水平（2024-2025）
 
-What's changed recently:
+最近的变化：
 
-| Old Approach | Current Approach | When Changed | Impact |
-|--------------|------------------|--------------|--------|
-| [old] | [new] | [date/version] | [what it means for implementation] |
+| 旧方法 | 当前方法 | 何时改变 | 影响 |
+|--------|---------|---------|------|
+| [old] | [new] | [date/version] | [对实现意味着什么] |
 
-**New tools/patterns to consider:**
-- [Tool/Pattern]: [what it enables, when to use]
-- [Tool/Pattern]: [what it enables, when to use]
+**要考虑的新工具/模式：**
+- [工具/模式]：[它启用什么，何时使用]
+- [工具/模式]：[它启用什么，何时使用]
 
-**Deprecated/outdated:**
-- [Thing]: [why it's outdated, what replaced it]
+**已弃用/过时：**
+- [内容]：[为何过时，什么替代了它]
 </sota_updates>
 
 <open_questions>
-## Open Questions
+## 未决问题
 
-Things that couldn't be fully resolved:
+无法完全解决的事情：
 
-1. **[Question]**
-   - What we know: [partial info]
-   - What's unclear: [the gap]
-   - Recommendation: [how to handle during planning/execution]
+1. **[问题]**
+   - 我们知道的：[部分信息]
+   - 不清楚的：[差距]
+   - 推荐：[如何在 planning/execution 期间处理]
 
-2. **[Question]**
-   - What we know: [partial info]
-   - What's unclear: [the gap]
-   - Recommendation: [how to handle]
+2. **[问题]**
+   - 我们知道的：[部分信息]
+   - 不清楚的：[差距]
+   - 推荐：[如何处理]
 </open_questions>
 
 <sources>
-## Sources
+## 来源
 
-### Primary (HIGH confidence)
-- [Context7 library ID] - [topics fetched]
-- [Official docs URL] - [what was checked]
+### 主要（高置信度）
+- [Context7 library ID] - [获取的主题]
+- [官方文档 URL] - [检查了什么]
 
-### Secondary (MEDIUM confidence)
-- [WebSearch verified with official source] - [finding + verification]
+### 次要（中置信度）
+- [用官方来源验证的 WebSearch] - [发现 + 验证]
 
-### Tertiary (LOW confidence - needs validation)
-- [WebSearch only] - [finding, marked for validation during implementation]
+### 第三（低置信度 - 需要验证）
+- [仅 WebSearch] - [发现，标记待实现期间验证]
 </sources>
 
 <metadata>
-## Metadata
+## 元数据
 
-**Research scope:**
-- Core technology: [what]
-- Ecosystem: [libraries explored]
-- Patterns: [patterns researched]
-- Pitfalls: [areas checked]
+**调查范围：**
+- 核心技术：[什么]
+- 生态系统：[探索的库]
+- 模式：[调查的模式]
+- 陷阱：[检查的领域]
 
-**Confidence breakdown:**
-- Standard stack: [HIGH/MEDIUM/LOW] - [reason]
-- Architecture: [HIGH/MEDIUM/LOW] - [reason]
-- Pitfalls: [HIGH/MEDIUM/LOW] - [reason]
-- Code examples: [HIGH/MEDIUM/LOW] - [reason]
+**置信度分解：**
+- 标准技术栈：[HIGH/MEDIUM/LOW] - [原因]
+- 架构：[HIGH/MEDIUM/LOW] - [原因]
+- 陷阱：[HIGH/MEDIUM/LOW] - [原因]
+- 代码示例：[HIGH/MEDIUM/LOW] - [原因]
 
-**Research date:** [date]
-**Valid until:** [estimate - 30 days for stable tech, 7 days for fast-moving]
+**调查日期：** [date]
+**有效期至：** [估计 - 稳定技术 30 天，快速变化的 7 天]
 </metadata>
 
 ---
-
 *Phase: XX-name*
-*Research completed: [date]*
-*Ready for planning: [yes/no]*
+*调查完成: [date]*
+*准备就绪可供规划: [yes/no]*
 ```
 
 ---
 
-## Good Example
+## 指南
 
-```markdown
-# Phase 3: 3D City Driving - Research
+**何时创建：**
+- 在小众/复杂领域 planning phases 之前
+- 当 Claude 的训练数据可能过时或稀疏时
+- 当 "专家如何做" 比 "哪个库" 更重要时
 
-**Researched:** 2025-01-20
-**Domain:** Three.js 3D web game with driving mechanics
-**Confidence:** HIGH
+**结构：**
+- 使用 XML 标签作为 section markers（匹配 GSD 模板）
+- 七个核心部分：summary、standard_stack、architecture_patterns、dont_hand_roll、common_pitfalls、code_examples、sources
+- 所有部分必需（驱动全面调查）
 
-<research_summary>
-## Summary
+**内容质量：**
+- 标准技术栈：具体版本，不仅仅是名称
+- 架构：包含来自权威来源的实际代码示例
+- 不要手写：明确说明不要自己解决什么问题
+- 陷阱：包含警告信号，而不仅仅是 "不要这样做"
+- 来源：诚实标记置信度级别
 
-Researched the Three.js ecosystem for building a 3D city driving game. The standard approach uses Three.js with React Three Fiber for component architecture, Rapier for physics, and drei for common helpers.
+**与 planning 的集成：**
+- RESEARCH.md 作为 @context 引用加载到 PLAN.md 中
+- 标准技术栈指导库选择
+- 不要手写防止自定义解决方案
+- 陷阱指导验证标准
+- 代码示例可以在 task actions 中引用
 
-Key finding: Don't hand-roll physics or collision detection. Rapier (via @react-three/rapier) handles vehicle physics, terrain collision, and city object interactions efficiently. Custom physics code leads to bugs and performance issues.
-
-**Primary recommendation:** Use R3F + Rapier + drei stack. Start with vehicle controller from drei, add Rapier vehicle physics, build city with instanced meshes for performance.
-</research_summary>
-
-<standard_stack>
-## Standard Stack
-
-### Core
-| Library | Version | Purpose | Why Standard |
-|---------|---------|---------|--------------|
-| three | 0.160.0 | 3D rendering | The standard for web 3D |
-| @react-three/fiber | 8.15.0 | React renderer for Three.js | Declarative 3D, better DX |
-| @react-three/drei | 9.92.0 | Helpers and abstractions | Solves common problems |
-| @react-three/rapier | 1.2.1 | Physics engine bindings | Best physics for R3F |
-
-### Supporting
-| Library | Version | Purpose | When to Use |
-|---------|---------|---------|-------------|
-| @react-three/postprocessing | 2.16.0 | Visual effects | Bloom, DOF, motion blur |
-| leva | 0.9.35 | Debug UI | Tweaking parameters |
-| zustand | 4.4.7 | State management | Game state, UI state |
-| use-sound | 4.0.1 | Audio | Engine sounds, ambient |
-
-### Alternatives Considered
-| Instead of | Could Use | Tradeoff |
-|------------|-----------|----------|
-| Rapier | Cannon.js | Cannon simpler but less performant for vehicles |
-| R3F | Vanilla Three | Vanilla if no React, but R3F DX is much better |
-| drei | Custom helpers | drei is battle-tested, don't reinvent |
-
-**Installation:**
-```bash
-npm install three @react-three/fiber @react-three/drei @react-three/rapier zustand
-```
-</standard_stack>
-
-<architecture_patterns>
-## Architecture Patterns
-
-### Recommended Project Structure
-```
-src/
-├── components/
-│   ├── Vehicle/          # Player car with physics
-│   ├── City/             # City generation and buildings
-│   ├── Road/             # Road network
-│   └── Environment/      # Sky, lighting, fog
-├── hooks/
-│   ├── useVehicleControls.ts
-│   └── useGameState.ts
-├── stores/
-│   └── gameStore.ts      # Zustand state
-└── utils/
-    └── cityGenerator.ts  # Procedural generation helpers
-```
-
-### Pattern 1: Vehicle with Rapier Physics
-**What:** Use RigidBody with vehicle-specific settings, not custom physics
-**When to use:** Any ground vehicle
-**Example:**
-```typescript
-// Source: @react-three/rapier docs
-import { RigidBody, useRapier } from '@react-three/rapier'
-
-function Vehicle() {
-  const rigidBody = useRef()
-
-  return (
-    <RigidBody
-      ref={rigidBody}
-      type="dynamic"
-      colliders="hull"
-      mass={1500}
-      linearDamping={0.5}
-      angularDamping={0.5}
-    >
-      <mesh>
-        <boxGeometry args={[2, 1, 4]} />
-        <meshStandardMaterial />
-      </mesh>
-    </RigidBody>
-  )
-}
-```
-
-### Pattern 2: Instanced Meshes for City
-**What:** Use InstancedMesh for repeated objects (buildings, trees, props)
-**When to use:** >100 similar objects
-**Example:**
-```typescript
-// Source: drei docs
-import { Instances, Instance } from '@react-three/drei'
-
-function Buildings({ positions }) {
-  return (
-    <Instances limit={1000}>
-      <boxGeometry />
-      <meshStandardMaterial />
-      {positions.map((pos, i) => (
-        <Instance key={i} position={pos} scale={[1, Math.random() * 5 + 1, 1]} />
-      ))}
-    </Instances>
-  )
-}
-```
-
-### Anti-Patterns to Avoid
-- **Creating meshes in render loop:** Create once, update transforms only
-- **Not using InstancedMesh:** Individual meshes for buildings kills performance
-- **Custom physics math:** Rapier handles it better, every time
-</architecture_patterns>
-
-<dont_hand_roll>
-## Don't Hand-Roll
-
-| Problem | Don't Build | Use Instead | Why |
-|---------|-------------|-------------|-----|
-| Vehicle physics | Custom velocity/acceleration | Rapier RigidBody | Wheel friction, suspension, collisions are complex |
-| Collision detection | Raycasting everything | Rapier colliders | Performance, edge cases, tunneling |
-| Camera follow | Manual lerp | drei CameraControls or custom with useFrame | Smooth interpolation, bounds |
-| City generation | Pure random placement | Grid-based with noise for variation | Random looks wrong, grid is predictable |
-| LOD | Manual distance checks | drei <Detailed> | Handles transitions, hysteresis |
-
-**Key insight:** 3D game development has 40+ years of solved problems. Rapier implements proper physics simulation. drei implements proper 3D helpers. Fighting these leads to bugs that look like "game feel" issues but are actually physics edge cases.
-</dont_hand_roll>
-
-<common_pitfalls>
-## Common Pitfalls
-
-### Pitfall 1: Physics Tunneling
-**What goes wrong:** Fast objects pass through walls
-**Why it happens:** Default physics step too large for velocity
-**How to avoid:** Use CCD (Continuous Collision Detection) in Rapier
-**Warning signs:** Objects randomly appearing outside buildings
-
-### Pitfall 2: Performance Death by Draw Calls
-**What goes wrong:** Game stutters with many buildings
-**Why it happens:** Each mesh = 1 draw call, hundreds of buildings = hundreds of calls
-**How to avoid:** InstancedMesh for similar objects, merge static geometry
-**Warning signs:** GPU bound, low FPS despite simple scene
-
-### Pitfall 3: Vehicle "Floaty" Feel
-**What goes wrong:** Car doesn't feel grounded
-**Why it happens:** Missing proper wheel/suspension simulation
-**How to avoid:** Use Rapier vehicle controller or tune mass/damping carefully
-**Warning signs:** Car bounces oddly, doesn't grip corners
-</common_pitfalls>
-
-<code_examples>
-## Code Examples
-
-### Basic R3F + Rapier Setup
-```typescript
-// Source: @react-three/rapier getting started
-import { Canvas } from '@react-three/fiber'
-import { Physics } from '@react-three/rapier'
-
-function Game() {
-  return (
-    <Canvas>
-      <Physics gravity={[0, -9.81, 0]}>
-        <Vehicle />
-        <City />
-        <Ground />
-      </Physics>
-    </Canvas>
-  )
-}
-```
-
-### Vehicle Controls Hook
-```typescript
-// Source: Community pattern, verified with drei docs
-import { useFrame } from '@react-three/fiber'
-import { useKeyboardControls } from '@react-three/drei'
-
-function useVehicleControls(rigidBodyRef) {
-  const [, getKeys] = useKeyboardControls()
-
-  useFrame(() => {
-    const { forward, back, left, right } = getKeys()
-    const body = rigidBodyRef.current
-    if (!body) return
-
-    const impulse = { x: 0, y: 0, z: 0 }
-    if (forward) impulse.z -= 10
-    if (back) impulse.z += 5
-
-    body.applyImpulse(impulse, true)
-
-    if (left) body.applyTorqueImpulse({ x: 0, y: 2, z: 0 }, true)
-    if (right) body.applyTorqueImpulse({ x: 0, y: -2, z: 0 }, true)
-  })
-}
-```
-</code_examples>
-
-<sota_updates>
-## State of the Art (2024-2025)
-
-| Old Approach | Current Approach | When Changed | Impact |
-|--------------|------------------|--------------|--------|
-| cannon-es | Rapier | 2023 | Rapier is faster, better maintained |
-| vanilla Three.js | React Three Fiber | 2020+ | R3F is now standard for React apps |
-| Manual InstancedMesh | drei <Instances> | 2022 | Simpler API, handles updates |
-
-**New tools/patterns to consider:**
-- **WebGPU:** Coming but not production-ready for games yet (2025)
-- **drei Gltf helpers:** <useGLTF.preload> for loading screens
-
-**Deprecated/outdated:**
-- **cannon.js (original):** Use cannon-es fork or better, Rapier
-- **Manual raycasting for physics:** Just use Rapier colliders
-</sota_updates>
-
-<sources>
-## Sources
-
-### Primary (HIGH confidence)
-- /pmndrs/react-three-fiber - getting started, hooks, performance
-- /pmndrs/drei - instances, controls, helpers
-- /dimforge/rapier-js - physics setup, vehicle physics
-
-### Secondary (MEDIUM confidence)
-- Three.js discourse "city driving game" threads - verified patterns against docs
-- R3F examples repository - verified code works
-
-### Tertiary (LOW confidence - needs validation)
-- None - all findings verified
-</sources>
-
-<metadata>
-## Metadata
-
-**Research scope:**
-- Core technology: Three.js + React Three Fiber
-- Ecosystem: Rapier, drei, zustand
-- Patterns: Vehicle physics, instancing, city generation
-- Pitfalls: Performance, physics, feel
-
-**Confidence breakdown:**
-- Standard stack: HIGH - verified with Context7, widely used
-- Architecture: HIGH - from official examples
-- Pitfalls: HIGH - documented in discourse, verified in docs
-- Code examples: HIGH - from Context7/official sources
-
-**Research date:** 2025-01-20
-**Valid until:** 2025-02-20 (30 days - R3F ecosystem stable)
-</metadata>
-
----
-
-*Phase: 03-city-driving*
-*Research completed: 2025-01-20*
-*Ready for planning: yes*
-```
-
----
-
-## Guidelines
-
-**When to create:**
-- Before planning phases in niche/complex domains
-- When Claude's training data is likely stale or sparse
-- When "how do experts do this" matters more than "which library"
-
-**Structure:**
-- Use XML tags for section markers (matches GSD templates)
-- Seven core sections: summary, standard_stack, architecture_patterns, dont_hand_roll, common_pitfalls, code_examples, sources
-- All sections required (drives comprehensive research)
-
-**Content quality:**
-- Standard stack: Specific versions, not just names
-- Architecture: Include actual code examples from authoritative sources
-- Don't hand-roll: Be explicit about what problems to NOT solve yourself
-- Pitfalls: Include warning signs, not just "don't do this"
-- Sources: Mark confidence levels honestly
-
-**Integration with planning:**
-- RESEARCH.md loaded as @context reference in PLAN.md
-- Standard stack informs library choices
-- Don't hand-roll prevents custom solutions
-- Pitfalls inform verification criteria
-- Code examples can be referenced in task actions
-
-**After creation:**
-- File lives in phase directory: `.planning/phases/XX-name/{phase_num}-RESEARCH.md`
-- Referenced during planning workflow
-- plan-phase loads it automatically when present
+**创建后：**
+- 文件位于 phase 目录：`.planning/phases/XX-name/{phase_num}-RESEARCH.md`
+- 在 planning workflow 期间引用
+- plan-phase 在存在时自动加载它

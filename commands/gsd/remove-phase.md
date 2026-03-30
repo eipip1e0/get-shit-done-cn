@@ -1,7 +1,7 @@
 ---
 name: gsd:remove-phase
-description: Remove a future phase from roadmap and renumber subsequent phases
-argument-hint: <phase-number>
+description: 从 roadmap 中移除未来的 phase 并重新编号后续 phase
+argument-hint: <phase 编号>
 allowed-tools:
   - Read
   - Write
@@ -9,10 +9,10 @@ allowed-tools:
   - Glob
 ---
 <objective>
-Remove an unstarted future phase from the roadmap and renumber all subsequent phases to maintain a clean, linear sequence.
+从 roadmap 中移除未开始的未来 phase，并重新编号所有后续 phase 以保持干净的线性序列。
 
-Purpose: Clean removal of work you've decided not to do, without polluting context with cancelled/deferred markers.
-Output: Phase deleted, all subsequent phases renumbered, git commit as historical record.
+目的：干净地移除你决定不做的工作，不会用已取消/已延迟的标记污染上下文。
+输出：Phase 已删除，所有后续 phase 已重新编号，git 提交作为历史记录。
 </objective>
 
 <execution_context>
@@ -22,10 +22,10 @@ Output: Phase deleted, all subsequent phases renumbered, git commit as historica
 <context>
 Phase: $ARGUMENTS
 
-Roadmap and state are resolved in-workflow via `init phase-op` and targeted reads.
+Roadmap 和 state 在 workflow 内通过 `init phase-op` 和定向读取解析。
 </context>
 
 <process>
-Execute the remove-phase workflow from @~/.claude/get-shit-done/workflows/remove-phase.md end-to-end.
-Preserve all validation gates (future phase check, work check), renumbering logic, and commit.
+执行 remove-phase workflow，来自 @~/.claude/get-shit-done/workflows/remove-phase.md，端到端执行。
+保留所有验证关卡（未来 phase 检查、工作检查）、重新编号逻辑和提交。
 </process>

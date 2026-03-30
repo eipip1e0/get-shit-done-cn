@@ -1,41 +1,41 @@
 ---
 phase: XX-name
 plan: YY
-subsystem: [primary category]
-tags: [searchable tech]
+subsystem: [主要类别]
+tags: [可搜索的技术]
 provides:
-  - [bullet list of what was built/delivered]
-affects: [list of phase names or keywords]
+  - [构建/交付内容的列表]
+affects: [phase 名称或关键词列表]
 tech-stack:
-  added: [libraries/tools]
-  patterns: [architectural/code patterns]
+  added: [库/工具]
+  patterns: [架构/代码模式]
 key-files:
-  created: [important files created]
-  modified: [important files modified]
+  created: [创建的重要文件]
+  modified: [修改的重要文件]
 key-decisions: []
 duration: Xmin
 completed: YYYY-MM-DD
 ---
 
-# Phase [X]: [Name] Summary (Minimal)
+# Phase [X]: [名称] Summary（简洁版）
 
-**[Substantive one-liner describing outcome]**
+**[描述结果的实质性一行]**
 
-## Performance
-- **Duration:** [time]
-- **Tasks:** [count]
-- **Files modified:** [count]
+## 性能
+- **时长：** [time]
+- **Tasks：** [count]
+- **修改文件：** [count]
 
-## Accomplishments
-- [Most important outcome]
-- [Second key accomplishment]
+## 成就
+- [最重要的成果]
+- [第二个关键成就]
 
 ## Task Commits
-1. **Task 1: [task name]** - `hash`
-2. **Task 2: [task name]** - `hash`
+1. **Task 1: [task 名称]** - `hash`
+2. **Task 2: [task 名称]** - `hash`
 
-## Files Created/Modified
-- `path/to/file.ts` - What it does
+## 创建/修改的文件
+- `path/to/file.ts` - 它做什么
 
-## Next Phase Readiness
-[Ready for next phase]
+## 下一 Phase 就绪
+[准备好进入下一 phase]

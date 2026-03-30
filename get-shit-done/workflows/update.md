@@ -1,5 +1,5 @@
 <purpose>
-Check for GSD updates via npm, display changelog for versions between installed and latest, obtain user confirmation, and execute clean installation with cache clearing.
+通过 npm 检查 GSD 更新，显示已安装和最新版本之间的 changelog，获取用户确认，并执行带缓存清理的干净安装。
 </purpose>
 
 <required_reading>
@@ -9,7 +9,7 @@ Read all files referenced by the invoking prompt's execution_context before star
 <process>
 
 <step name="get_installed_version">
-Detect whether GSD is installed locally or globally by checking both locations and validating install integrity.
+通过检查两个位置并验证安装完整性来检测 GSD 是本地还是全局安装。
 
 First, derive `PREFERRED_RUNTIME` from the invoking prompt's `execution_context` path:
 - Path contains `/.codex/` -> `codex`
@@ -128,7 +128,7 @@ Parse output:
 
 If multiple runtime installs are detected and the invoking runtime cannot be determined from execution_context, ask the user which runtime to update before running install.
 
-**If VERSION file missing:**
+**如果 VERSION 文件缺失：**
 ```
 ## GSD Update
 
@@ -143,7 +143,7 @@ Proceed to install step (treat as version 0.0.0 for comparison).
 </step>
 
 <step name="check_latest_version">
-Check npm for latest version:
+检查 npm 获取最新版本：
 
 ```bash
 npm view get-shit-done-cc version 2>/dev/null
@@ -162,7 +162,7 @@ Exit.
 <step name="compare_versions">
 Compare installed vs latest:
 
-**If installed == latest:**
+**如果已安装 == 最新：**
 ```
 ## GSD Update
 
@@ -174,7 +174,7 @@ You're already on the latest version.
 
 Exit.
 
-**If installed > latest:**
+**如果已安装 > 最新：**
 ```
 ## GSD Update
 
@@ -188,7 +188,7 @@ Exit.
 </step>
 
 <step name="show_changes_and_confirm">
-**If update available**, fetch and show what's new BEFORE updating:
+**如果有可用更新**, 在更新前获取并显示新内容：
 
 1. Fetch changelog from GitHub raw URL
 2. Extract entries between installed and latest versions
@@ -234,16 +234,16 @@ If you've modified any GSD files directly, they'll be automatically backed up to
 ```
 
 Use AskUserQuestion:
-- Question: "Proceed with update?"
-- Options:
-  - "Yes, update now"
-  - "No, cancel"
+- Question: "继续更新？"
+- 选项：
+  - "是，现在更新"
+  - "不，取消"
 
 **If user cancels:** Exit.
 </step>
 
 <step name="run_update">
-Run the update using the install type detected in step 1:
+使用步骤 1 检测的安装类型运行更新：
 
 Build runtime flag from step 1:
 ```bash
@@ -265,9 +265,9 @@ npx -y get-shit-done-cc@latest "$RUNTIME_FLAG" --global
 npx -y get-shit-done-cc@latest --claude --global
 ```
 
-Capture output. If install fails, show error and exit.
+捕获输出。如果安装失败，显示错误并退出。
 
-Clear the update cache so statusline indicator disappears:
+清除更新缓存使状态行指示器消失：
 
 ```bash
 # Clear update cache across all runtime directories

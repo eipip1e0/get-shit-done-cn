@@ -14,8 +14,8 @@ Valid GSD subagent types (use exact names — do not fall back to 'general-purpo
 <downstream_awareness>
 **CONTEXT.md feeds into:**
 
-1. **gsd-phase-researcher** — Reads CONTEXT.md to know WHAT to research
-2. **gsd-planner** — Reads CONTEXT.md to know WHAT decisions are locked
+1. **gsd-phase-researcher** — 读取 CONTEXT.md 以了解要研究什么
+2. **gsd-planner** — 读取 CONTEXT.md 以了解哪些决策已锁定
 
 **Your job:** Capture decisions clearly enough that downstream agents can act on them
 without asking the user again. Output is identical to discuss mode — same CONTEXT.md format.
@@ -50,10 +50,10 @@ Capture the idea in "Deferred Ideas". Don't lose it, don't act on it.
 <answer_validation>
 **IMPORTANT: Answer validation** — After every AskUserQuestion call, check if the response
 is empty or whitespace-only. If so:
-1. Retry the question once with the same parameters
-2. If still empty, present the options as a plain-text numbered list
+1. 用相同参数重试一次问题
+2. 如果仍然为空，以纯文本编号列表展示选项
 
-**Text mode (`workflow.text_mode: true` in config or `--text` flag):**
+**文本模式（配置中 `workflow.text_mode: true` 或 `--text` 标志）：**
 When text mode is active, do not use AskUserQuestion at all. Present every question as a
 plain-text numbered list and ask the user to type their choice number.
 </answer_validation>
@@ -61,7 +61,7 @@ plain-text numbered list and ask the user to type their choice number.
 <process>
 
 <step name="initialize" priority="first">
-Phase number from argument (required).
+从参数获取 phase 编号（必需）。
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init phase-op "${PHASE}")
@@ -73,7 +73,7 @@ Parse JSON for: `commit_docs`, `phase_found`, `phase_dir`, `phase_number`, `phas
 `phase_slug`, `padded_phase`, `has_research`, `has_context`, `has_plans`, `has_verification`,
 `plan_count`, `roadmap_exists`, `planning_exists`.
 
-**If `phase_found` is false:**
+**如果 `phase_found` 为 false：**
 ```
 Phase [X] not found in roadmap.
 
@@ -81,9 +81,9 @@ Use /gsd:progress to see available phases.
 ```
 Exit workflow.
 
-**If `phase_found` is true:** Continue to check_existing.
+**如果 `phase_found` 为 true：** 继续到 check_existing。
 
-**Auto mode** — If `--auto` is present in ARGUMENTS:
+**自动模式** — 如果 ARGUMENTS 中存在 `--auto`：
 - In `check_existing`: auto-select "Update it" (if context exists) or continue without prompting
 - In `present_assumptions`: skip confirmation gate, proceed directly to write CONTEXT.md
 - In `correct_assumptions`: auto-select recommended option for each correction
@@ -92,44 +92,44 @@ Exit workflow.
 </step>
 
 <step name="check_existing">
-Check if CONTEXT.md already exists using `has_context` from init.
+使用 init 中的 `has_context` 检查 CONTEXT.md 是否已存在。
 
 ```bash
 ls ${phase_dir}/*-CONTEXT.md 2>/dev/null || true
 ```
 
-**If exists:**
+**如果存在：**
 
-**If `--auto`:** Auto-select "Update it". Log: `[auto] Context exists — updating with assumption-based analysis.`
+**如果 `--auto`：** Auto-select "Update it". Log: `[auto] Context exists — updating with assumption-based analysis.`
 
-**Otherwise:** Use AskUserQuestion:
-- header: "Context"
-- question: "Phase [X] already has context. What do you want to do?"
+**否则：** 使用 AskUserQuestion：
+- header: "上下文"
+- question: "Phase [X] 已有上下文。你想做什么？"
 - options:
   - "Update it" — Re-analyze codebase and refresh assumptions
-  - "View it" — Show me what's there
-  - "Skip" — Use existing context as-is
+  - "查看它" — 展示现有内容
+  - "跳过" — 按原样使用现有上下文
 
 If "Update": Load existing, continue to load_prior_context
-If "View": Display CONTEXT.md, then offer update/skip
-If "Skip": Exit workflow
+如果"查看"：展示 CONTEXT.md，然后提供更新/跳过
+如果"跳过"：退出 workflow
 
-**If doesn't exist:**
+**如果不存在：**
 
 Check `has_plans` and `plan_count` from init. **If `has_plans` is true:**
 
-**If `--auto`:** Auto-select "Continue and replan after". Log: `[auto] Plans exist — continuing with assumption analysis, will replan after.`
+**如果 `--auto`：** Auto-select "Continue and replan after". Log: `[auto] Plans exist — continuing with assumption analysis, will replan after.`
 
-**Otherwise:** Use AskUserQuestion:
-- header: "Plans exist"
-- question: "Phase [X] already has {plan_count} plan(s) created without user context. Your decisions here won't affect existing plans unless you replan."
+**否则：** 使用 AskUserQuestion：
+- header: "计划已存在"
+- question: "Phase [X] 已有 {plan_count} 个在无用户上下文下创建的计划。除非你重新规划，否则你的决策不会影响现有计划。"
 - options:
   - "Continue and replan after"
-  - "View existing plans"
+  - "查看 existing plans"
   - "Cancel"
 
 If "Continue and replan after": Continue to load_prior_context.
-If "View existing plans": Display plan files, then offer "Continue" / "Cancel".
+If "查看 existing plans": Display plan files, then offer "Continue" / "Cancel".
 If "Cancel": Exit workflow.
 
 **If `has_plans` is false:** Continue to load_prior_context.
@@ -138,7 +138,7 @@ If "Cancel": Exit workflow.
 <step name="load_prior_context">
 Read project-level and prior phase context to avoid re-asking decided questions.
 
-**Step 1: Read project-level files**
+**步骤 1：读取项目级文件**
 ```bash
 cat .planning/PROJECT.md 2>/dev/null || true
 cat .planning/REQUIREMENTS.md 2>/dev/null || true
@@ -150,7 +150,7 @@ Extract from these:
 - **REQUIREMENTS.md** — Acceptance criteria, constraints
 - **STATE.md** — Current progress, any flags
 
-**Step 2: Read all prior CONTEXT.md files**
+**步骤 2：读取所有先前的 CONTEXT.md 文件**
 ```bash
 (find .planning/phases -name "*-CONTEXT.md" 2>/dev/null || true) | sort
 ```
@@ -160,7 +160,7 @@ For each CONTEXT.md where phase number < current phase:
 - Read `<specifics>` — particular references or "I want it like X" moments
 - Note patterns (e.g., "user consistently prefers minimal UI")
 
-**Step 3: Build internal `<prior_decisions>` context**
+**步骤 3：构建内部 `<prior_decisions>` 上下文**
 
 Structure the extracted information for use in assumption generation.
 
@@ -168,7 +168,7 @@ Structure the extracted information for use in assumption generation.
 </step>
 
 <step name="cross_reference_todos">
-Check if any pending todos are relevant to this phase's scope.
+Check if any 个待处理 todos are relevant to this phase's scope.
 
 ```bash
 TODO_MATCHES=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" todo match-phase "${PHASE_NUMBER}")
@@ -178,9 +178,9 @@ Parse JSON for: `todo_count`, `matches[]`.
 
 **If `todo_count` is 0:** Skip silently.
 
-**If matches found:** Present matched todos, use AskUserQuestion (multiSelect) to fold relevant ones into scope.
+**如果找到匹配：** Present matched todos, use AskUserQuestion (multiSelect) to fold relevant ones into scope.
 
-**For selected (folded) todos:** Store as `<folded_todos>` for CONTEXT.md `<decisions>` section.
+**对于选中（纳入）的 todos：** Store as `<folded_todos>` for CONTEXT.md `<decisions>` section.
 **For unselected:** Store as `<reviewed_todos>` for CONTEXT.md `<deferred>` section.
 
 **Auto mode (`--auto`):** Fold all todos with score >= 0.4 automatically. Log the selection.
@@ -189,14 +189,14 @@ Parse JSON for: `todo_count`, `matches[]`.
 <step name="scout_codebase">
 Lightweight scan of existing code to inform assumption generation.
 
-**Step 1: Check for existing codebase maps**
+**步骤 1：检查现有代码库映射**
 ```bash
 ls .planning/codebase/*.md 2>/dev/null || true
 ```
 
-**If codebase maps exist:** Read relevant ones (CONVENTIONS.md, STRUCTURE.md, STACK.md). Extract reusable components, patterns, integration points. Skip to Step 3.
+**如果代码库映射存在：** Read relevant ones (CONVENTIONS.md, STRUCTURE.md, STACK.md). Extract reusable components, patterns, integration points. Skip to Step 3.
 
-**Step 2: If no codebase maps, do targeted grep**
+**步骤 2：如果无代码库映射，进行定向 grep**
 
 Extract key terms from phase goal, search for related files.
 
@@ -276,7 +276,7 @@ ${AGENT_SKILLS_ANALYZER}
 """)
 ```
 
-Parse the subagent's response. Extract:
+Parse the subagent's response. 提取：
 - `assumptions[]` — each with area, statement, evidence, consequence, confidence
 - `needs_research[]` — topics requiring external research (may be empty)
 
@@ -339,14 +339,14 @@ Based on codebase analysis, here's what I'd go with:
 - {Topic}: {Finding} (Source: {URL})
 ```
 
-**If `--auto`:**
+**如果 `--auto`：**
 - If all assumptions are Confident or Likely: log assumptions, skip to write_context.
   Log: `[auto] All assumptions Confident/Likely — proceeding to context capture.`
 - If any assumptions are Unclear: log a warning, auto-select recommended alternative for
   each Unclear item. Log: `[auto] {N} Unclear assumptions auto-resolved with recommended defaults.`
   Proceed to write_context.
 
-**Otherwise:** Use AskUserQuestion:
+**否则：** 使用 AskUserQuestion：
 - header: "Assumptions"
 - question: "These all look right?"
 - options:
@@ -527,17 +527,17 @@ Write file.
 </step>
 
 <step name="git_commit">
-Commit phase context and discussion log:
+提交 phase 上下文和讨论日志：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs(${padded_phase}): capture phase context (assumptions mode)" --files "${phase_dir}/${padded_phase}-CONTEXT.md" "${phase_dir}/${padded_phase}-DISCUSSION-LOG.md"
 ```
 
-Confirm: "Committed: docs(${padded_phase}): capture phase context (assumptions mode)"
+确认： "Committed: docs(${padded_phase}): capture phase context (assumptions mode)"
 </step>
 
 <step name="update_state">
-Update STATE.md with session info:
+用 session 信息更新 STATE.md：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state record-session \
@@ -545,7 +545,7 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state record-session \
   --resume-file "${phase_dir}/${padded_phase}-CONTEXT.md"
 ```
 
-Commit STATE.md:
+提交 STATE.md：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs(state): record phase ${PHASE} context session" --files .planning/STATE.md
@@ -553,7 +553,7 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs(state): record
 </step>
 
 <step name="confirm_creation">
-Present summary and next steps:
+展示摘要和下一步：
 
 ```
 Created: .planning/phases/${PADDED_PHASE}-${SLUG}/${PADDED_PHASE}-CONTEXT.md
@@ -595,7 +595,7 @@ Created: .planning/phases/${PADDED_PHASE}-${SLUG}/${PADDED_PHASE}-CONTEXT.md
 </step>
 
 <step name="auto_advance">
-Check for auto-advance trigger:
+检查自动推进触发：
 
 1. Parse `--auto` flag from $ARGUMENTS
 2. Sync chain flag:
@@ -617,7 +617,7 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" config-set workflow._auto_c
 
 **If `--auto` flag present OR `AUTO_CHAIN` is true OR `AUTO_CFG` is true:**
 
-Display banner:
+展示 banner：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► AUTO-ADVANCING TO PLAN

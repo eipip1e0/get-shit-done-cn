@@ -19,7 +19,7 @@ Valid GSD subagent types (use exact names — do not fall back to 'general-purpo
 
 Check if `--auto` flag is present in $ARGUMENTS.
 
-**If auto mode:**
+**如果自动模式：**
 
 - Skip brownfield mapping offer (assume greenfield)
 - Skip deep questioning (extract context from provided document)
@@ -76,17 +76,17 @@ git init
 
 ## 2. Brownfield Offer
 
-**If auto mode:** Skip to Step 4 (assume greenfield, synthesize PROJECT.md from provided document).
+**如果自动模式：** 跳到步骤 4（假设绿地，从提供的文档合成 PROJECT.md）。
 
-**If `needs_codebase_map` is true** (from init — existing code detected but no codebase map):
+**如果 `needs_codebase_map` 为 true** (from init — 检测到现有代码但无代码库映射):
 
 Use AskUserQuestion:
 
 - header: "Codebase"
 - question: "I detected existing code in this directory. Would you like to map the codebase first?"
 - options:
-  - "Map codebase first" — Run /gsd:map-codebase to understand existing architecture (Recommended)
-  - "Skip mapping" — Proceed with project initialization
+  - "先映射代码库" — 运行 /gsd:map-codebase 了解现有架构（推荐）
+  - "跳过映射" — 继续项目初始化
 
 **If "Map codebase first":**
 
@@ -100,7 +100,7 @@ Exit command.
 
 ## 2a. Auto Mode Config (auto mode only)
 
-**If auto mode:** Collect config settings upfront before processing the idea document.
+**如果自动模式：** Collect config settings upfront before processing the idea document.
 
 YOLO mode is implicit (auto = YOLO). Ask remaining config questions:
 
@@ -210,7 +210,7 @@ Proceed to Step 4 (skip Steps 3 and 5).
 
 ## 3. Deep Questioning
 
-**If auto mode:** Skip (already handled in Step 2a). Extract project context from provided document instead and proceed to Step 4.
+**如果自动模式：** Skip (already handled in Step 2a). Extract project context from provided document instead and proceed to Step 4.
 
 **Display stage banner:**
 
@@ -276,7 +276,7 @@ Loop until "Create PROJECT.md" selected.
 
 ## 4. Write PROJECT.md
 
-**If auto mode:** Synthesize from provided document. No "Ready?" gate was shown — proceed directly to commit.
+**如果自动模式：** Synthesize from provided document. No "Ready?" gate was shown — proceed directly to commit.
 
 Synthesize all context into `.planning/PROJECT.md` using the template from `templates/project.md`.
 
@@ -383,7 +383,7 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: initialize pr
 
 ## 5. Workflow Preferences
 
-**If auto mode:** Skip — config was collected in Step 2a. Proceed to Step 5.5.
+**如果自动模式：** Skip — config was collected in Step 2a. Proceed to Step 5.5.
 
 **Check for global defaults** at `~/.gsd/defaults.json`. If the file exists, offer to use saved defaults:
 
@@ -566,7 +566,7 @@ Use models from init: `researcher_model`, `synthesizer_model`, `roadmapper_model
 
 ## 6. Research Decision
 
-**If auto mode:** Default to "Research first" without asking.
+**如果自动模式：** Default to "Research first" without asking.
 
 Use AskUserQuestion:
 
@@ -838,7 +838,7 @@ Read PROJECT.md and extract:
 
 **If research exists:** Read research/FEATURES.md and extract feature categories.
 
-**If auto mode:**
+**如果自动模式：**
 
 - Auto-include all table stakes features (users expect these)
 - Include features explicitly mentioned in provided document
@@ -875,7 +875,7 @@ Here are the features for [domain]:
 
 **If no research:** Gather requirements through conversation instead.
 
-Ask: "What are the main things users need to be able to do?"
+问： "What are the main things users need to be able to do?"
 
 For each capability mentioned:
 
@@ -1063,7 +1063,7 @@ Success criteria:
 ---
 ```
 
-**If auto mode:** Skip approval gate — auto-approve and commit directly.
+**如果自动模式：** Skip approval gate — auto-approve and commit directly.
 
 **CRITICAL: Ask for approval before committing (interactive mode only):**
 
@@ -1143,7 +1143,7 @@ Present completion summary:
 **[N] phases** | **[X] requirements** | Ready to build ✓
 ```
 
-**If auto mode:**
+**如果自动模式：**
 
 ```
 ╔══════════════════════════════════════════╗

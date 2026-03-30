@@ -1,11 +1,11 @@
 # Milestone Summary Workflow
 
-Generate a comprehensive, human-friendly project summary from completed milestone artifacts.
-Designed for team onboarding — a new contributor can read the output and understand the entire project.
+从已完成的 milestone 产物生成全面的、对人类友好的项目摘要。
+为团队入门设计——新贡献者可以阅读输出并理解整个项目。
 
 ---
 
-## Step 1: Resolve Version
+## Step 1: 解析版本
 
 ```bash
 VERSION="$ARGUMENTS"
@@ -19,18 +19,18 @@ If `$ARGUMENTS` is empty:
 
 Set `VERSION` to the resolved version (e.g., "1.0").
 
-## Step 2: Locate Artifacts
+## Step 2: 定位产物
 
 Determine whether the milestone is **archived** or **current**:
 
-**Archived milestone** (`.planning/milestones/v{VERSION}-ROADMAP.md` exists):
+**已归档的 milestone** (`.planning/milestones/v{VERSION}-ROADMAP.md` exists):
 ```
 ROADMAP_PATH=".planning/milestones/v${VERSION}-ROADMAP.md"
 REQUIREMENTS_PATH=".planning/milestones/v${VERSION}-REQUIREMENTS.md"
 AUDIT_PATH=".planning/milestones/v${VERSION}-MILESTONE-AUDIT.md"
 ```
 
-**Current/in-progress milestone** (no archive yet):
+**当前/进行中的 milestone** (no archive yet):
 ```
 ROADMAP_PATH=".planning/ROADMAP.md"
 REQUIREMENTS_PATH=".planning/REQUIREMENTS.md"
@@ -46,9 +46,9 @@ RETRO_PATH=".planning/RETROSPECTIVE.md"
 STATE_PATH=".planning/STATE.md"
 ```
 
-Read all files that exist. Missing files are fine — the summary adapts to what's available.
+Read all files that exist. 文件缺失没关系——摘要会适配可用的内容。
 
-## Step 3: Discover Phase Artifacts
+## Step 3: 发现 Phase 产物
 
 Find all phase directories:
 
@@ -67,7 +67,7 @@ Track which phases have which artifacts.
 
 **If no phase directories exist** (empty milestone or pre-build state): skip to Step 5 and generate a minimal summary noting "No phases have been executed yet." Do not error — the summary should still capture PROJECT.md and ROADMAP.md content.
 
-## Step 4: Gather Git Statistics
+## Step 4: 收集 Git 统计数据
 
 Try each method in order until one succeeds:
 
@@ -103,7 +103,7 @@ Extract (when available):
 - Timeline (start date → end date)
 - Contributors (from git log authors)
 
-## Step 5: Generate Summary Document
+## Step 5: 生成摘要文档
 
 Write to `.planning/reports/MILESTONE_SUMMARY-v${VERSION}.md`:
 
@@ -176,7 +176,7 @@ Present as a bulleted list of decisions with brief rationale:
 - **Contributors:** {list}
 ```
 
-## Step 6: Write and Commit
+## Step 6: 写入并提交
 
 **Overwrite guard:** If `.planning/reports/MILESTONE_SUMMARY-v${VERSION}.md` already exists, ask the user:
 > "A milestone summary for v{VERSION} already exists. Overwrite it, or view the existing one?"
@@ -193,11 +193,11 @@ gsd-tools.cjs commit "docs(v${VERSION}): generate milestone summary for onboardi
   --files ".planning/reports/MILESTONE_SUMMARY-v${VERSION}.md"
 ```
 
-## Step 7: Present Summary
+## Step 7: 展示摘要
 
 Display the full summary document inline.
 
-## Step 8: Offer Interactive Mode
+## Step 8: 提供交互模式
 
 After presenting the summary:
 
@@ -214,7 +214,7 @@ If the user asks questions:
 If the user is done:
 - Suggest next steps: `/gsd:new-milestone`, `/gsd:progress`, or sharing the summary with the team
 
-## Step 9: Update STATE.md
+## Step 9: 更新 STATE.md
 
 ```bash
 gsd-tools.cjs state record-session \

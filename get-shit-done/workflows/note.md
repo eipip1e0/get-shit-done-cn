@@ -10,14 +10,14 @@ Read all files referenced by the invoking prompt's execution_context before star
 <process>
 
 <step name="storage_format">
-**Note storage format.**
+**笔记存储格式。**
 
-Notes are stored as individual markdown files:
+笔记存储为单独的 markdown 文件：
 
-- **Project scope**: `.planning/notes/{YYYY-MM-DD}-{slug}.md` — used when `.planning/` exists in cwd
-- **Global scope**: `~/.claude/notes/{YYYY-MM-DD}-{slug}.md` — fallback when no `.planning/`, or when `--global` flag is present
+- **项目范围**： `.planning/notes/{YYYY-MM-DD}-{slug}.md` — 当当前目录存在 `.planning/` 时使用
+- **全局范围**： `~/.claude/notes/{YYYY-MM-DD}-{slug}.md` — 当无 `.planning/` 或存在 `--global` 标志时回退
 
-Each note file:
+每个笔记文件：
 
 ```markdown
 ---
@@ -28,9 +28,9 @@ promoted: false
 {note text verbatim}
 ```
 
-**`--global` flag**: Strip `--global` from anywhere in `$ARGUMENTS` before parsing. When present, force global scope regardless of whether `.planning/` exists.
+**`--global` 标志**： 解析前从 `$ARGUMENTS` 中任意位置去除 `--global`。 存在时，强制全局范围，无论 `.planning/` 是否存在。
 
-**Important**: Do NOT create `.planning/` if it doesn't exist. Fall back to global scope silently.
+**重要**：如果 `.planning/` 不存在不要创建。静默回退到全局范围。
 </step>
 
 <step name="parse_subcommand">
@@ -47,25 +47,25 @@ promoted: false
 </step>
 
 <step name="append">
-**Subcommand: append — create a timestamped note file.**
+**子命令：append — 创建带时间戳的笔记文件。**
 
-1. Determine scope (project or global) per storage format above
-2. Ensure the notes directory exists (`.planning/notes/` or `~/.claude/notes/`)
-3. Generate slug: first ~4 meaningful words of the note text, lowercase, hyphen-separated (strip articles/prepositions from the start)
-4. Generate filename: `{YYYY-MM-DD}-{slug}.md`
-   - If a file with that name already exists, append `-2`, `-3`, etc.
-5. Write the file with frontmatter and note text (see storage format)
-6. Confirm with exactly one line: `Noted ({scope}): {note text}`
+1. 根据上方存储格式确定范围（项目或全局）
+2. 确保笔记目录存在 (`.planning/notes/` or `~/.claude/notes/`)
+3. 生成 slug：笔记文本的前约 4 个有意义单词，小写，连字符分隔 (strip articles/prepositions from the start)
+4. 生成文件名： `{YYYY-MM-DD}-{slug}.md`
+   - 如果同名文件已存在，追加 `-2`、`-3` 等
+5. 写入带 frontmatter 和笔记文本的文件 (see storage format)
+6. 用一行确认： `Noted ({scope}): {note text}`
    - Where `{scope}` is "project" or "global"
 
-**Constraints:**
-- **Never modify the note text** — capture verbatim, including typos
-- **Never ask questions** — just write and confirm
+**约束：**
+- **永远不要修改笔记文本** — 逐字捕获，包括拼写错误
+- **永远不要提问** — 只是写入和确认
 - **Timestamp format**: Use local time, `YYYY-MM-DD HH:mm` (24-hour, no seconds)
 </step>
 
 <step name="list">
-**Subcommand: list — show notes from both scopes.**
+**子命令：list — 显示两个范围的笔记。**
 
 1. Glob `.planning/notes/*.md` (if directory exists) — project notes
 2. Glob `~/.claude/notes/*.md` (if directory exists) — global notes
@@ -74,7 +74,7 @@ promoted: false
 5. Sort by date, number all active entries sequentially starting at 1
 6. If total active entries > 20, show only the last 10 with a note about how many were omitted
 
-**Display format:**
+**显示格式：**
 
 ```
 Notes:
@@ -94,7 +94,7 @@ If a scope has no directory or no entries, show: `(no notes)`
 </step>
 
 <step name="promote">
-**Subcommand: promote — convert a note into a todo.**
+**子命令：promote — 将笔记转换为 todo。**
 
 1. Run the **list** logic to build the numbered index (both scopes)
 2. Find entry N from the numbered list
@@ -129,7 +129,7 @@ Promoted from quick note captured on {original date}.
 ```
 
 9. Mark the source note file as promoted: update its frontmatter to `promoted: true`
-10. Confirm: `Promoted note {N} to todo {id}: {note text}`
+10. 确认： `Promoted note {N} to todo {id}: {note text}`
 </step>
 
 </process>

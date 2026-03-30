@@ -1,6 +1,6 @@
 <planning_config>
 
-Configuration options for `.planning/` directory behavior.
+`.planning/` 目录行为的配置选项。
 
 <config_schema>
 ```json
@@ -16,77 +16,77 @@ Configuration options for `.planning/` directory behavior.
 }
 ```
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| `commit_docs` | `true` | Whether to commit planning artifacts to git |
-| `search_gitignored` | `false` | Add `--no-ignore` to broad rg searches |
-| `git.branching_strategy` | `"none"` | Git branching approach: `"none"`, `"phase"`, or `"milestone"` |
-| `git.phase_branch_template` | `"gsd/phase-{phase}-{slug}"` | Branch template for phase strategy |
-| `git.milestone_branch_template` | `"gsd/{milestone}-{slug}"` | Branch template for milestone strategy |
-| `git.quick_branch_template` | `null` | Optional branch template for quick-task runs |
+| 选项 | 默认值 | 描述 |
+|------|--------|------|
+| `commit_docs` | `true` | 是否将规划产物提交到 git |
+| `search_gitignored` | `false` | 在广泛的 rg 搜索中添加 `--no-ignore` |
+| `git.branching_strategy` | `"none"` | Git 分支策略：`"none"`、`"phase"` 或 `"milestone"` |
+| `git.phase_branch_template` | `"gsd/phase-{phase}-{slug}"` | phase 策略的分支模板 |
+| `git.milestone_branch_template` | `"gsd/{milestone}-{slug}"` | milestone 策略的分支模板 |
+| `git.quick_branch_template` | `null` | quick-task 运行的可选分支模板 |
 </config_schema>
 
 <commit_docs_behavior>
 
-**When `commit_docs: true` (default):**
-- Planning files committed normally
-- SUMMARY.md, STATE.md, ROADMAP.md tracked in git
-- Full history of planning decisions preserved
+**当 `commit_docs: true`（默认）时：**
+- 规划文件正常提交
+- SUMMARY.md、STATE.md、ROADMAP.md 在 git 中跟踪
+- 规划决策的完整历史被保留
 
-**When `commit_docs: false`:**
-- Skip all `git add`/`git commit` for `.planning/` files
-- User must add `.planning/` to `.gitignore`
-- Useful for: OSS contributions, client projects, keeping planning private
+**当 `commit_docs: false` 时：**
+- 跳过 `.planning/` 文件的所有 `git add`/`git commit`
+- 用户必须将 `.planning/` 添加到 `.gitignore`
+- 适用于：开源贡献、客户项目、保持规划私密
 
-**Using gsd-tools.cjs (preferred):**
+**使用 gsd-tools.cjs（推荐）：**
 
 ```bash
-# Commit with automatic commit_docs + gitignore checks:
+# 提交，自动检查 commit_docs + gitignore：
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: update state" --files .planning/STATE.md
 
-# Load config via state load (returns JSON):
+# 通过 state load 加载配置（返回 JSON）：
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state load)
 if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
-# commit_docs is available in the JSON output
+# commit_docs 在 JSON 输出中可用
 
-# Or use init commands which include commit_docs:
+# 或使用包含 commit_docs 的 init commands：
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init execute-phase "1")
 if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
-# commit_docs is included in all init command outputs
+# commit_docs 包含在所有 init command 输出中
 ```
 
-**Auto-detection:** If `.planning/` is gitignored, `commit_docs` is automatically `false` regardless of config.json. This prevents git errors when users have `.planning/` in `.gitignore`.
+**自动检测：** 如果 `.planning/` 被 gitignore，无论 config.json 设置如何，`commit_docs` 自动为 `false`。这防止了当用户将 `.planning/` 放在 `.gitignore` 中时出现 git 错误。
 
-**Commit via CLI (handles checks automatically):**
+**通过 CLI 提交（自动处理检查）：**
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: update state" --files .planning/STATE.md
 ```
 
-The CLI checks `commit_docs` config and gitignore status internally — no manual conditionals needed.
+CLI 在内部检查 `commit_docs` 配置和 gitignore 状态 — 无需手动条件判断。
 
 </commit_docs_behavior>
 
 <search_behavior>
 
-**When `search_gitignored: false` (default):**
-- Standard rg behavior (respects .gitignore)
-- Direct path searches work: `rg "pattern" .planning/` finds files
-- Broad searches skip gitignored: `rg "pattern"` skips `.planning/`
+**当 `search_gitignored: false`（默认）时：**
+- 标准 rg 行为（遵守 .gitignore）
+- 直接路径搜索有效：`rg "pattern" .planning/` 能找到文件
+- 广泛搜索跳过 gitignored：`rg "pattern"` 跳过 `.planning/`
 
-**When `search_gitignored: true`:**
-- Add `--no-ignore` to broad rg searches that should include `.planning/`
-- Only needed when searching entire repo and expecting `.planning/` matches
+**当 `search_gitignored: true` 时：**
+- 在应包含 `.planning/` 的广泛 rg 搜索中添加 `--no-ignore`
+- 仅在搜索整个仓库并期望 `.planning/` 匹配时需要
 
-**Note:** Most GSD operations use direct file reads or explicit paths, which work regardless of gitignore status.
+**注意：** 大多数 GSD 操作使用直接文件读取或显式路径，无论 gitignore 状态如何都有效。
 
 </search_behavior>
 
 <setup_uncommitted_mode>
 
-To use uncommitted mode:
+使用未提交模式：
 
-1. **Set config:**
+1. **设置配置：**
    ```json
    "planning": {
      "commit_docs": false,
@@ -94,83 +94,83 @@ To use uncommitted mode:
    }
    ```
 
-2. **Add to .gitignore:**
+2. **添加到 .gitignore：**
    ```
    .planning/
    ```
 
-3. **Existing tracked files:** If `.planning/` was previously tracked:
+3. **已有跟踪文件：** 如果 `.planning/` 之前被跟踪：
    ```bash
    git rm -r --cached .planning/
    git commit -m "chore: stop tracking planning docs"
    ```
 
-4. **Branch merges:** When using `branching_strategy: phase` or `milestone`, the `complete-milestone` workflow automatically strips `.planning/` files from staging before merge commits when `commit_docs: false`.
+4. **分支合并：** 当使用 `branching_strategy: phase` 或 `milestone` 时，`complete-milestone` workflow 在 `commit_docs: false` 时自动从暂存区中移除 `.planning/` 文件再进行合并提交。
 
 </setup_uncommitted_mode>
 
 <branching_strategy_behavior>
 
-**Branching Strategies:**
+**分支策略：**
 
-| Strategy | When branch created | Branch scope | Merge point |
-|----------|---------------------|--------------|-------------|
-| `none` | Never | N/A | N/A |
-| `phase` | At `execute-phase` start | Single phase | User merges after phase |
-| `milestone` | At first `execute-phase` of milestone | Entire milestone | At `complete-milestone` |
+| 策略 | 创建分支时机 | 分支范围 | 合并点 |
+|------|-------------|----------|--------|
+| `none` | 从不 | N/A | N/A |
+| `phase` | `execute-phase` 开始时 | 单个 phase | phase 完成后用户合并 |
+| `milestone` | milestone 的第一次 `execute-phase` | 整个 milestone | `complete-milestone` 时 |
 
-**When `git.branching_strategy: "none"` (default):**
-- All work commits to current branch
-- Standard GSD behavior
+**当 `git.branching_strategy: "none"`（默认）时：**
+- 所有工作提交到当前分支
+- 标准 GSD 行为
 
-**When `git.branching_strategy: "phase"`:**
-- `execute-phase` creates/switches to a branch before execution
-- Branch name from `phase_branch_template` (e.g., `gsd/phase-03-authentication`)
-- All plan commits go to that branch
-- User merges branches manually after phase completion
-- `complete-milestone` offers to merge all phase branches
+**当 `git.branching_strategy: "phase"` 时：**
+- `execute-phase` 在执行前创建/切换到一个分支
+- 分支名称来自 `phase_branch_template`（例如 `gsd/phase-03-authentication`）
+- 所有 plan 提交到该分支
+- 用户在 phase 完成后手动合并分支
+- `complete-milestone` 提供合并所有 phase 分支的选项
 
-**When `git.branching_strategy: "milestone"`:**
-- First `execute-phase` of milestone creates the milestone branch
-- Branch name from `milestone_branch_template` (e.g., `gsd/v1.0-mvp`)
-- All phases in milestone commit to same branch
-- `complete-milestone` offers to merge milestone branch to main
+**当 `git.branching_strategy: "milestone"` 时：**
+- milestone 的第一次 `execute-phase` 创建 milestone 分支
+- 分支名称来自 `milestone_branch_template`（例如 `gsd/v1.0-mvp`）
+- milestone 中的所有 phases 提交到同一分支
+- `complete-milestone` 提供将 milestone 分支合并到 main 的选项
 
-**Template variables:**
+**模板变量：**
 
-| Variable | Available in | Description |
-|----------|--------------|-------------|
-| `{phase}` | phase_branch_template | Zero-padded phase number (e.g., "03") |
-| `{slug}` | Both | Lowercase, hyphenated name |
-| `{milestone}` | milestone_branch_template | Milestone version (e.g., "v1.0") |
+| 变量 | 可用于 | 描述 |
+|------|--------|------|
+| `{phase}` | phase_branch_template | 零填充的 phase 编号（例如 "03"） |
+| `{slug}` | 两者 | 小写、连字符分隔的名称 |
+| `{milestone}` | milestone_branch_template | Milestone 版本（例如 "v1.0"） |
 
-**Checking the config:**
+**检查配置：**
 
-Use `init execute-phase` which returns all config as JSON:
+使用 `init execute-phase`，它返回所有配置为 JSON：
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init execute-phase "1")
 if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
-# JSON output includes: branching_strategy, phase_branch_template, milestone_branch_template
+# JSON 输出包含：branching_strategy、phase_branch_template、milestone_branch_template
 ```
 
-Or use `state load` for the config values:
+或使用 `state load` 获取配置值：
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state load)
 if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
-# Parse branching_strategy, phase_branch_template, milestone_branch_template from JSON
+# 从 JSON 解析 branching_strategy、phase_branch_template、milestone_branch_template
 ```
 
-**Branch creation:**
+**分支创建：**
 
 ```bash
-# For phase strategy
+# 对于 phase 策略
 if [ "$BRANCHING_STRATEGY" = "phase" ]; then
   PHASE_SLUG=$(echo "$PHASE_NAME" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//')
   BRANCH_NAME=$(echo "$PHASE_BRANCH_TEMPLATE" | sed "s/{phase}/$PADDED_PHASE/g" | sed "s/{slug}/$PHASE_SLUG/g")
   git checkout -b "$BRANCH_NAME" 2>/dev/null || git checkout "$BRANCH_NAME"
 fi
 
-# For milestone strategy
+# 对于 milestone 策略
 if [ "$BRANCHING_STRATEGY" = "milestone" ]; then
   MILESTONE_SLUG=$(echo "$MILESTONE_NAME" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//')
   BRANCH_NAME=$(echo "$MILESTONE_BRANCH_TEMPLATE" | sed "s/{milestone}/$MILESTONE_VERSION/g" | sed "s/{slug}/$MILESTONE_SLUG/g")
@@ -178,24 +178,24 @@ if [ "$BRANCHING_STRATEGY" = "milestone" ]; then
 fi
 ```
 
-**Merge options at complete-milestone:**
+**complete-milestone 时的合并选项：**
 
-| Option | Git command | Result |
-|--------|-------------|--------|
-| Squash merge (recommended) | `git merge --squash` | Single clean commit per branch |
-| Merge with history | `git merge --no-ff` | Preserves all individual commits |
-| Delete without merging | `git branch -D` | Discard branch work |
-| Keep branches | (none) | Manual handling later |
+| 选项 | Git 命令 | 结果 |
+|------|----------|------|
+| Squash 合并（推荐） | `git merge --squash` | 每个分支一个干净的提交 |
+| 保留历史合并 | `git merge --no-ff` | 保留所有独立提交 |
+| 不合并直接删除 | `git branch -D` | 丢弃分支工作 |
+| 保留分支 | （无） | 稍后手动处理 |
 
-Squash merge is recommended — keeps main branch history clean while preserving the full development history in the branch (until deleted).
+推荐使用 squash 合并 — 保持 main 分支历史干净，同时在分支中保留完整开发历史（直到被删除）。
 
-**Use cases:**
+**适用场景：**
 
-| Strategy | Best for |
-|----------|----------|
-| `none` | Solo development, simple projects |
-| `phase` | Code review per phase, granular rollback, team collaboration |
-| `milestone` | Release branches, staging environments, PR per version |
+| 策略 | 最适合 |
+|------|--------|
+| `none` | 独立开发、简单项目 |
+| `phase` | 按 phase 代码审查、细粒度回退、团队协作 |
+| `milestone` | 发布分支、暂存环境、每个版本一个 PR |
 
 </branching_strategy_behavior>
 

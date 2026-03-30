@@ -1,106 +1,106 @@
 <purpose>
-Execute a phase plan (PLAN.md) and create the outcome summary (SUMMARY.md).
-Headless SDK variant — runs autonomously without interactive checkpoints or user prompts.
+执行 phase plan（PLAN.md）并创建结果摘要（SUMMARY.md）。
+Headless SDK 变体 -- 自主运行，无需交互式 checkpoint 或用户提示。
 </purpose>
 
 <process>
 
 <step name="init_context" priority="first">
-Load execution context from the session's injected context files. Extract: phase directory, phase number, plans, summaries, incomplete plans, state path, config path.
+从会话的注入上下文文件加载执行上下文。提取：phase 目录、phase 编号、plans、summaries、未完成的 plans、state 路径、config 路径。
 
-If planning directory is missing: report error via event stream.
+如果 planning 目录缺失：通过事件流报告错误。
 </step>
 
 <step name="identify_plan">
-Find the first PLAN without a matching SUMMARY. Decimal phases supported (e.g., `01.1-hotfix/`).
+找到第一个没有匹配 SUMMARY 的 PLAN。支持小数 phases（例如 `01.1-hotfix/`）。
 
-Proceed autonomously — no user confirmation needed.
+自主进行 -- 无需用户确认。
 </step>
 
 <step name="record_start_time">
-Record plan start timestamp for duration tracking.
+记录 plan 开始时间戳以进行时长跟踪。
 </step>
 
 <step name="parse_segments">
-Check for checkpoint types in the plan:
+检查 plan 中的 checkpoint 类型：
 
-**Routing by checkpoint type:**
+**按 checkpoint 类型路由：**
 
-| Checkpoints | Pattern | Execution |
+| Checkpoints | 模式 | 执行 |
 |-------------|---------|-----------|
-| None | A (autonomous) | Execute full plan + SUMMARY |
-| Verify-only | B (segmented) | Execute segments autonomously; log verification results instead of pausing |
-| Decision | C (main) | Make decisions autonomously based on available context |
+| 无 | A（自主） | 执行完整 plan + SUMMARY |
+| 仅验证 | B（分段） | 自主执行分段；记录验证结果而非暂停 |
+| 决策 | C（主要） | 基于可用上下文自主做出决策 |
 
-In headless mode, all checkpoint types are handled autonomously:
-- **human-verify** checkpoints: run automated verification, log results, continue
-- **decision** checkpoints: select the recommended option (first option), log the choice, continue
-- **human-action** checkpoints: log as a blocker if it requires credentials/auth; otherwise continue with best-effort automation
+在 headless 模式下，所有 checkpoint 类型都自主处理：
+- **human-verify** checkpoints：运行自动化验证，记录结果，继续
+- **decision** checkpoints：选择推荐选项（第一个选项），记录选择，继续
+- **human-action** checkpoints：如需要凭据/认证则记录为 blocker；否则继续以尽力自动化
 </step>
 
 <step name="load_prompt">
-Read the PLAN.md file. This IS the execution instructions. Follow exactly.
+读取 PLAN.md 文件。这就是执行说明。精确遵循。
 
-**If plan contains `<interfaces>` block:** Use pre-extracted type definitions directly — do not re-read source files to discover types.
+**如果 plan 包含 `<interfaces>` 块：** 直接使用预提取的类型定义 -- 不要重新读取源文件以发现类型。
 </step>
 
 <step name="execute">
-Deviations are normal — handle via rules below.
+偏差是正常的 -- 通过以下规则处理。
 
-1. Read context files from prompt
-2. Per task:
-   - **MANDATORY read_first gate:** If the task has a `<read_first>` field, read every listed file BEFORE making edits.
-   - `type="auto"`: Implement with deviation rules. Verify done criteria.
-   - `type="checkpoint:*"`: Handle autonomously per parse_segments routing above.
-   - **MANDATORY acceptance_criteria check:** After completing each task, verify EVERY criterion before moving to the next task.
-3. Run `<verification>` checks
-4. Confirm `<success_criteria>` met
-5. Document deviations in Summary
+1. 从 prompt 读取上下文文件
+2. 按 task：
+   - **强制 read_first 门控：** 如果 task 有 `<read_first>` 字段，在编辑前读取每个列出的文件。
+   - `type="auto"`：带偏差规则实现。验证 done 标准。
+   - `type="checkpoint:*"`：按上面的 parse_segments 路由自主处理。
+   - **强制 acceptance_criteria 检查：** 完成每个 task 后，在移动到下一个 task 前验证每个标准。
+3. 运行 `<verification>` 检查
+4. 确认 `<success_criteria>` 满足
+5. 在 Summary 中记录偏差
 </step>
 
 <authentication_gates>
-Auth errors during execution are interaction points, not failures.
+执行期间的认证错误是交互点，不是失败。
 
-**Indicators:** "Not authenticated", "Unauthorized", 401/403, "Please run {tool} login", "Set {ENV_VAR}"
+**指标：** "Not authenticated"、"Unauthorized"、401/403、"Please run {tool} login"、"Set {ENV_VAR}"
 
-**Headless protocol:**
-1. Recognize auth gate
-2. Log the authentication requirement as a blocker event
-3. Continue with remaining non-blocked tasks
-4. Report blocked tasks in summary
+**Headless 协议：**
+1. 识别认证门控
+2. 记录认证需求为 blocker 事件
+3. 继续处理剩余的非阻塞 tasks
+4. 在 summary 中报告被阻塞的 tasks
 </authentication_gates>
 
 <deviation_rules>
-| Rule | Trigger | Action | Permission |
+| 规则 | 触发条件 | 操作 | 权限 |
 |------|---------|--------|------------|
-| **1: Bug** | Broken behavior, errors, type errors, security vulns | Fix inline, track `[Rule 1 - Bug]` | Auto |
-| **2: Missing Critical** | Missing error handling, validation, auth, CSRF/CORS | Add inline, track `[Rule 2 - Missing Critical]` | Auto |
-| **3: Blocking** | Prevents completion: missing deps, wrong types, broken imports | Fix blocker, track `[Rule 3 - Blocking]` | Auto |
-| **4: Architectural** | Structural change: new DB table, schema change, new service | Log as blocker event; do NOT proceed with architectural changes autonomously | Report |
+| **1: Bug** | 错误行为、错误、类型错误、安全漏洞 | 内联修复，跟踪 `[Rule 1 - Bug]` | 自动 |
+| **2: 缺失关键项** | 缺少错误处理、验证、认证、CSRF/CORS | 内联添加，跟踪 `[Rule 2 - Missing Critical]` | 自动 |
+| **3: 阻塞** | 阻止完成：缺少依赖、错误类型、断裂的导入 | 修复阻塞项，跟踪 `[Rule 3 - Blocking]` | 自动 |
+| **4: 架构** | 结构性变更：新数据库表、schema 变更、新服务 | 记录为 blocker 事件；不要自主进行架构变更 | 报告 |
 </deviation_rules>
 
 <step name="verification_failure_gate">
-If verification fails, attempt repair autonomously:
-1. Analyze the failure
-2. Attempt fix (budget: 2 attempts)
-3. If repair succeeds: continue
-4. If repair exhausted: log failure, continue with remaining tasks, report in summary
+如果验证失败，尝试自主修复：
+1. 分析失败
+2. 尝试修复（预算：2 次尝试）
+3. 如修复成功：继续
+4. 如修复用尽：记录失败，继续处理剩余 tasks，在 summary 中报告
 </step>
 
 <step name="create_summary">
-Create SUMMARY.md with:
-- Frontmatter: phase, plan, subsystem, tags, dependency graph, tech-stack, key-files, key-decisions, duration, completion timestamp
-- Substantive one-liner (not vague)
-- Task completion details
-- Deviations documentation
-- Any blocked items from auth gates or architectural decisions
+创建 SUMMARY.md，包含：
+- Frontmatter：phase、plan、subsystem、tags、dependency graph、tech-stack、key-files、key-decisions、duration、completion timestamp
+- 有实质内容的一句话（非模糊）
+- Task 完成详情
+- 偏差文档
+- 来自认证门控或架构决策的任何被阻塞项目
 </step>
 
 </process>
 
 <success_criteria>
-- All tasks from PLAN.md completed (or blocked items documented)
-- All verifications pass (or failures documented)
-- SUMMARY.md created with substantive content
-- Deviations tracked and documented
+- PLAN.md 中的所有 tasks 已完成（或被阻塞项目已记录）
+- 所有验证通过（或失败已记录）
+- SUMMARY.md 已创建且包含实质内容
+- 偏差已跟踪并记录
 </success_criteria>

@@ -1,120 +1,82 @@
-# Stack Research Template
+# 技术栈研究模板
 
-Template for `.planning/research/STACK.md` — recommended technologies for the project domain.
+用于 `.planning/research/STACK.md` 的模板 — 项目领域的推荐技术。
 
 <template>
 
 ```markdown
-# Stack Research
+# 技术栈研究
 
-**Domain:** [domain type]
-**Researched:** [date]
-**Confidence:** [HIGH/MEDIUM/LOW]
+**领域：** [domain type]
+**调查日期：** [date]
+**置信度：** [HIGH/MEDIUM/LOW]
 
-## Recommended Stack
+## 推荐技术栈
 
-### Core Technologies
+### 核心技术
 
-| Technology | Version | Purpose | Why Recommended |
-|------------|---------|---------|-----------------|
-| [name] | [version] | [what it does] | [why experts use it for this domain] |
-| [name] | [version] | [what it does] | [why experts use it for this domain] |
-| [name] | [version] | [what it does] | [why experts use it for this domain] |
+| 技术 | 版本 | 目的 | 为何推荐 |
+|------|------|------|---------|
+| [name] | [version] | [它做什么] | [专家为何在此领域使用它] |
 
-### Supporting Libraries
+### 辅助库
 
-| Library | Version | Purpose | When to Use |
-|---------|---------|---------|-------------|
-| [name] | [version] | [what it does] | [specific use case] |
-| [name] | [version] | [what it does] | [specific use case] |
-| [name] | [version] | [what it does] | [specific use case] |
+| 库 | 版本 | 目的 | 何时使用 |
+|----|------|------|---------|
+| [name] | [version] | [它做什么] | [具体用例] |
 
-### Development Tools
+### 开发工具
 
-| Tool | Purpose | Notes |
-|------|---------|-------|
-| [name] | [what it does] | [configuration tips] |
-| [name] | [what it does] | [configuration tips] |
+| 工具 | 目的 | 注意事项 |
+|------|------|---------|
+| [name] | [它做什么] | [配置提示] |
 
-## Installation
+## 安装
 
 ```bash
-# Core
 npm install [packages]
-
-# Supporting
-npm install [packages]
-
-# Dev dependencies
-npm install -D [packages]
 ```
 
-## Alternatives Considered
+## 考虑的替代方案
 
-| Recommended | Alternative | When to Use Alternative |
-|-------------|-------------|-------------------------|
-| [our choice] | [other option] | [conditions where alternative is better] |
-| [our choice] | [other option] | [conditions where alternative is better] |
+| 推荐 | 替代方案 | 何时使用替代方案 |
+|------|---------|----------------|
+| [我们的选择] | [其他选项] | [替代方案更好的条件] |
 
-## What NOT to Use
+## 不要使用
 
-| Avoid | Why | Use Instead |
-|-------|-----|-------------|
-| [technology] | [specific problem] | [recommended alternative] |
-| [technology] | [specific problem] | [recommended alternative] |
+| 避免 | 原因 | 改用 |
+|------|------|------|
+| [technology] | [具体问题] | [推荐替代] |
 
-## Stack Patterns by Variant
+## 版本兼容性
 
-**If [condition]:**
-- Use [variation]
-- Because [reason]
+| 包 A | 兼容 | 注意事项 |
+|------|------|---------|
+| [package@version] | [package@version] | [兼容性注意事项] |
 
-**If [condition]:**
-- Use [variation]
-- Because [reason]
+## 来源
 
-## Version Compatibility
-
-| Package A | Compatible With | Notes |
-|-----------|-----------------|-------|
-| [package@version] | [package@version] | [compatibility notes] |
-
-## Sources
-
-- [Context7 library ID] — [topics fetched]
-- [Official docs URL] — [what was verified]
-- [Other source] — [confidence level]
+- [Context7 library ID] — [获取的主题]
+- [官方文档 URL] — [验证了什么]
 
 ---
-*Stack research for: [domain]*
-*Researched: [date]*
+*[领域] 的技术栈研究*
+*调查日期：[date]*
 ```
 
 </template>
 
 <guidelines>
 
-**Core Technologies:**
-- Include specific version numbers
-- Explain why this is the standard choice, not just what it does
-- Focus on technologies that affect architecture decisions
+**核心技术：** 包含具体版本号。解释为何这是标准选择。
 
-**Supporting Libraries:**
-- Include libraries commonly needed for this domain
-- Note when each is needed (not all projects need all libraries)
+**辅助库：** 包含此领域通常需要的库。注意每个何时需要。
 
-**Alternatives:**
-- Don't just dismiss alternatives
-- Explain when alternatives make sense
-- Helps user make informed decisions if they disagree
+**替代方案：** 不要只是否定替代方案。解释替代方案何时有意义。
 
-**What NOT to Use:**
-- Actively warn against outdated or problematic choices
-- Explain the specific problem, not just "it's old"
-- Provide the recommended alternative
+**不要使用：** 主动警告过时或有问题的选择。提供推荐的替代方案。
 
-**Version Compatibility:**
-- Note any known compatibility issues
-- Critical for avoiding debugging time later
+**版本兼容性：** 注意任何已知的兼容性问题。
 
 </guidelines>

@@ -1,7 +1,7 @@
 ---
 name: gsd:plant-seed
-description: Capture a forward-looking idea with trigger conditions — surfaces automatically at the right milestone
-argument-hint: "[idea summary]"
+description: 捕获带有触发条件的前瞻性想法——在合适的 milestone 时自动浮现
+argument-hint: "[想法摘要]"
 allowed-tools:
   - Read
   - Write
@@ -11,12 +11,10 @@ allowed-tools:
 ---
 
 <objective>
-Capture an idea that's too big for now but should surface automatically when the right
-milestone arrives. Seeds solve context rot: instead of a one-liner in Deferred that nobody
-reads, a seed preserves the full WHY, WHEN to surface, and breadcrumbs to details.
+捕获一个对现在来说太大但在合适的 milestone 到来时应该自动浮现的想法。Seed 解决上下文腐烂问题：代替在 Deferred 中无人阅读的一行描述，seed 保留完整的 WHY（为什么）、WHEN（何时浮现）和指向详情的面包屑。
 
-Creates: .planning/seeds/SEED-NNN-slug.md
-Consumed by: /gsd:new-milestone (scans seeds and presents matches)
+创建：.planning/seeds/SEED-NNN-slug.md
+被以下命令消费：/gsd:new-milestone（扫描 seed 并展示匹配项）
 </objective>
 
 <execution_context>
@@ -24,5 +22,5 @@ Consumed by: /gsd:new-milestone (scans seeds and presents matches)
 </execution_context>
 
 <process>
-Execute the plant-seed workflow from @~/.claude/get-shit-done/workflows/plant-seed.md end-to-end.
+执行 plant-seed workflow，来自 @~/.claude/get-shit-done/workflows/plant-seed.md，端到端执行。
 </process>

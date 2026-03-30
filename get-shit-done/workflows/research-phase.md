@@ -1,7 +1,7 @@
 <purpose>
-Research how to implement a phase. Spawns gsd-phase-researcher with phase context.
+研究如何实现 phase。使用 phase 上下文生成 gsd-phase-researcher。
 
-Standalone research command. For most workflows, use `/gsd:plan-phase` which integrates research automatically.
+独立研究命令。 对于大多数 workflows，使用 `/gsd:plan-phase`，它自动集成研究。
 </purpose>
 
 <available_agent_types>
@@ -11,14 +11,14 @@ Valid GSD subagent types (use exact names — do not fall back to 'general-purpo
 
 <process>
 
-## Step 0: Resolve Model Profile
+## 步骤 0：解析模型配置
 
 @~/.claude/get-shit-done/references/model-profile-resolution.md
 
 Resolve model for:
 - `gsd-phase-researcher`
 
-## Step 1: Normalize and Validate Phase
+## 步骤 1：规范化和验证 Phase
 
 @~/.claude/get-shit-done/references/phase-argument-parsing.md
 
@@ -28,7 +28,7 @@ PHASE_INFO=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" roadmap get-ph
 
 If `found` is false: Error and exit.
 
-## Step 2: Check Existing Research
+## 步骤 2：检查现有研究
 
 ```bash
 ls .planning/phases/${PHASE}-*/RESEARCH.md 2>/dev/null || true
@@ -36,7 +36,7 @@ ls .planning/phases/${PHASE}-*/RESEARCH.md 2>/dev/null || true
 
 If exists: Offer update/view/skip options.
 
-## Step 3: Gather Phase Context
+## 步骤 3：收集 Phase 上下文
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init phase-op "${PHASE}")
@@ -45,7 +45,7 @@ if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
 AGENT_SKILLS_RESEARCHER=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" agent-skills gsd-researcher 2>/dev/null)
 ```
 
-## Step 4: Spawn Researcher
+## 步骤 4：生成 Researcher
 
 ```
 Task(
@@ -73,7 +73,7 @@ Write to: .planning/phases/${PHASE}-{slug}/${PHASE}-RESEARCH.md
 )
 ```
 
-## Step 5: Handle Return
+## 步骤 5：处理返回
 
 - `## RESEARCH COMPLETE` — Display summary, offer: Plan/Dig deeper/Review/Done
 - `## CHECKPOINT REACHED` — Present to user, spawn continuation

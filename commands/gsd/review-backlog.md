@@ -1,6 +1,6 @@
 ---
 name: gsd:review-backlog
-description: Review and promote backlog items to active milestone
+description: 审查 backlog 条目并将其提升到活动 milestone
 allowed-tools:
   - Read
   - Write
@@ -8,54 +8,53 @@ allowed-tools:
 ---
 
 <objective>
-Review all 999.x backlog items and optionally promote them into the active
-milestone sequence or remove stale entries.
+审查所有 999.x backlog 条目，可选择将其提升到活动 milestone 序列或移除过时条目。
 </objective>
 
 <process>
 
-1. **List backlog items:**
+1. **列出 backlog 条目：**
    ```bash
    ls -d .planning/phases/999* 2>/dev/null || echo "No backlog items found"
    ```
 
-2. **Read ROADMAP.md** and extract all 999.x phase entries:
+2. **读取 ROADMAP.md** 并提取所有 999.x phase 条目：
    ```bash
    cat .planning/ROADMAP.md
    ```
-   Show each backlog item with its description, any accumulated context (CONTEXT.md, RESEARCH.md), and creation date.
+   展示每个 backlog 条目及其描述、任何积累的上下文（CONTEXT.md、RESEARCH.md）和创建日期。
 
-3. **Present the list to the user** via AskUserQuestion:
-   - For each backlog item, show: phase number, description, accumulated artifacts
-   - Options per item: **Promote** (move to active), **Keep** (leave in backlog), **Remove** (delete)
+3. **通过 AskUserQuestion 向用户展示列表：**
+   - 对每个 backlog 条目，展示：phase 编号、描述、已积累的产物
+   - 每个条目的选项：**提升**（移到活动状态）、**保留**（留在 backlog 中）、**移除**（删除）
 
-4. **For items to PROMOTE:**
-   - Find the next sequential phase number in the active milestone
-   - Rename the directory from `999.x-slug` to `{new_num}-slug`:
+4. **对于要提升的条目：**
+   - 在活动 milestone 中找到下一个顺序 phase 编号
+   - 将目录从 `999.x-slug` 重命名为 `{new_num}-slug`：
      ```bash
      NEW_NUM=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase add "${DESCRIPTION}" --raw)
      ```
-   - Move accumulated artifacts to the new phase directory
-   - Update ROADMAP.md: move the entry from `## Backlog` section to the active phase list
-   - Remove `(BACKLOG)` marker
-   - Add appropriate `**Depends on:**` field
+   - 将积累的产物移动到新的 phase 目录
+   - 更新 ROADMAP.md：将条目从 `## Backlog` 部分移动到活动 phase 列表
+   - 移除 `(BACKLOG)` 标记
+   - 添加适当的 `**Depends on:**` 字段
 
-5. **For items to REMOVE:**
-   - Delete the phase directory
-   - Remove the entry from ROADMAP.md `## Backlog` section
+5. **对于要移除的条目：**
+   - 删除 phase 目录
+   - 从 ROADMAP.md `## Backlog` 部分移除条目
 
-6. **Commit changes:**
+6. **提交更改：**
    ```bash
    node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: review backlog — promoted N, removed M" --files .planning/ROADMAP.md
    ```
 
-7. **Report summary:**
+7. **报告摘要：**
    ```
-   ## 📋 Backlog Review Complete
+   ## 📋 Backlog 审查完成
 
-   Promoted: {list of promoted items with new phase numbers}
-   Kept: {list of items remaining in backlog}
-   Removed: {list of deleted items}
+   已提升：{提升的条目列表及新 phase 编号}
+   已保留：{留在 backlog 中的条目列表}
+   已移除：{删除的条目列表}
    ```
 
 </process>

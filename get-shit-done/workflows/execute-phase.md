@@ -7,19 +7,19 @@ Orchestrator coordinates, not executes. Each subagent loads the full execute-pla
 </core_principle>
 
 <runtime_compatibility>
-**Subagent spawning is runtime-specific:**
-- **Claude Code:** Uses `Task(subagent_type="gsd-executor", ...)` — blocks until complete, returns result
-- **Copilot:** Subagent spawning does not reliably return completion signals. **Default to
-  sequential inline execution**: read and follow execute-plan.md directly for each plan
-  instead of spawning parallel agents. Only attempt parallel spawning if the user
+**Subagent 生成是运行时特定的：**
+- **Claude Code:** Uses `Task(subagent_type="gsd-executor", ...)` — 阻塞直到完成，返回结果
+- **Copilot:** Subagent spawning 不能可靠地返回完成信号. **Default to
+  sequential inline execution**: 对每个计划直接读取并遵循 execute-plan.md
+  而非生成并行 agent. Only attempt parallel spawning if the user
   explicitly requests it — and in that case, rely on the spot-check fallback in step 3
   to detect completion.
 - **Other runtimes:** If `Task`/`task` tool is unavailable, use sequential inline execution as the
   fallback. Check for tool availability at runtime rather than assuming based on runtime name.
 
-**Fallback rule:** If a spawned agent completes its work (commits visible, SUMMARY.md exists) but
-the orchestrator never receives the completion signal, treat it as successful based on spot-checks
-and continue to the next wave/plan. Never block indefinitely waiting for a signal — always verify
+**回退规则：** 如果生成的 agent 完成了工作 (commits visible, SUMMARY.md exists) but
+the orchestrator never receives the completion signal, 基于抽查视为成功
+并继续下一个 wave/plan. 永远不要无限期阻塞等待信号 — always verify
 via filesystem and git state.
 </runtime_compatibility>
 
@@ -58,7 +58,7 @@ If `--wave` is absent, preserve the current behavior of executing all incomplete
 </step>
 
 <step name="initialize" priority="first">
-Load all context in one call:
+一次调用加载所有上下文：
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init execute-phase "${PHASE_ARG}")
@@ -68,7 +68,7 @@ AGENT_SKILLS=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" agent-skills
 
 Parse JSON for: `executor_model`, `verifier_model`, `commit_docs`, `parallelization`, `branching_strategy`, `branch_name`, `phase_found`, `phase_dir`, `phase_number`, `phase_name`, `phase_slug`, `plans`, `incomplete_plans`, `plan_count`, `incomplete_count`, `state_exists`, `roadmap_exists`, `phase_req_ids`.
 
-**If `phase_found` is false:** Error — phase directory not found.
+**如果 `phase_found` 为 false：** Error — phase directory not found.
 **If `plan_count` is 0:** Error — no plans found in phase.
 **If `state_exists` is false but `.planning/` exists:** Offer reconstruct or continue.
 
@@ -111,7 +111,7 @@ checkpoints between tasks. The user can review, modify, or redirect work at any 
       Objective: {from plan file}
       Tasks: {task_count}
 
-      Options:
+      选项：
       - Execute (proceed with all tasks)
       - Review first (show task breakdown before starting)
       - Skip (move to next plan)
@@ -157,7 +157,7 @@ From init JSON: `phase_dir`, `plan_count`, `incomplete_count`.
 
 Report: "Found {plan_count} plans in {phase_dir} ({incomplete_count} incomplete)"
 
-**Update STATE.md for phase start:**
+**更新 STATE.md for phase start:**
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state begin-phase --phase "${PHASE_NUMBER}" --name "${PHASE_NAME}" --plans "${PLAN_COUNT}"
 ```
@@ -231,7 +231,7 @@ Execute each selected wave in sequence. Within a wave: parallel if `PARALLELIZAT
      prompt="
        <objective>
        Execute plan {plan_number} of phase {phase_number}-{phase_name}.
-       Commit each task atomically. Create SUMMARY.md. Update STATE.md and ROADMAP.md.
+       Commit each task atomically. Create SUMMARY.md. 更新 STATE.md and ROADMAP.md.
        </objective>
 
        <parallel_execution>
@@ -359,7 +359,7 @@ Execute each selected wave in sequence. Within a wave: parallel if `PARALLELIZAT
     |------|------|------|-----------------|--------|
     | {plan} | {via} | {from} | {pattern} | NOT FOUND |
 
-    Wave {N} artifacts may not be properly wired. Options:
+    Wave {N} artifacts may not be properly wired. 选项：
     1. Investigate and fix before continuing
     2. Continue (may cause cascading failures in wave {N+1})
 
@@ -395,8 +395,8 @@ When executor returns a checkpoint AND (`AUTO_CHAIN` is `"true"` OR `AUTO_CFG` i
    ```
    ## Checkpoint: [Type]
 
-   **Plan:** 03-03 Dashboard Layout
-   **Progress:** 2/3 tasks complete
+   **Plan：** 03-03 Dashboard Layout
+   **进度：** 2/3 tasks complete
 
    [Checkpoint Details from agent return]
    [Awaiting section from agent return]
@@ -706,7 +706,7 @@ Gap closure cycle: `/gsd:plan-phase {X} --gaps ${GSD_WS}` reads VERIFICATION.md 
 COMPLETION=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase complete "${PHASE_NUMBER}")
 ```
 
-The CLI handles:
+CLI 处理：
 - Marking phase checkbox `[x]` with completion date
 - Updating Progress table (Status → Complete, date)
 - Updating plan count to final
@@ -737,7 +737,7 @@ PROJECT.md tracks validated requirements, decisions, and current state. Without 
 PROJECT.md falls behind silently over multiple phases.
 
 1. Read `.planning/PROJECT.md`
-2. If the file exists and has a `## Validated Requirements` or `## Requirements` section:
+2. If the file exists and has a `## Validated Requirements` or `## 需求` section:
    - Move any requirements validated by this phase from Active → Validated
    - Add a brief note: `Validated in Phase {X}: {Name}`
 3. If the file has a `## Current State` or similar section:

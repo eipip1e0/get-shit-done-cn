@@ -1,6 +1,6 @@
 ---
 name: gsd:next
-description: Automatically advance to the next logical step in the GSD workflow
+description: 自动推进到 GSD workflow 中的下一个逻辑步骤
 allowed-tools:
   - Read
   - Bash
@@ -9,10 +9,10 @@ allowed-tools:
   - SlashCommand
 ---
 <objective>
-Detect the current project state and automatically invoke the next logical GSD workflow step.
-No arguments needed — reads STATE.md, ROADMAP.md, and phase directories to determine what comes next.
+检测当前项目状态并自动调用下一个逻辑 GSD workflow 步骤。
+无需参数——读取 STATE.md、ROADMAP.md 和 phase 目录以确定下一步。
 
-Designed for rapid multi-project workflows where remembering which phase/step you're on is overhead.
+专为快速多项目 workflow 设计，在这些场景中记住你在哪个 phase/步骤是额外负担。
 </objective>
 
 <execution_context>
@@ -20,5 +20,5 @@ Designed for rapid multi-project workflows where remembering which phase/step yo
 </execution_context>
 
 <process>
-Execute the next workflow from @~/.claude/get-shit-done/workflows/next.md end-to-end.
+执行 next workflow，来自 @~/.claude/get-shit-done/workflows/next.md，端到端执行。
 </process>

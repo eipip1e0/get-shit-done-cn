@@ -1,63 +1,63 @@
 ---
-description: Manage parallel workstreams — list, create, switch, status, progress, complete, and resume
+description: 管理并行 workstream——列出、创建、切换、状态、进度、完成和恢复
 ---
 
 # /gsd:workstreams
 
-Manage parallel workstreams for concurrent milestone work.
+管理并行 workstream 以进行并发 milestone 工作。
 
-## Usage
+## 用法
 
-`/gsd:workstreams [subcommand] [args]`
+`/gsd:workstreams [子命令] [参数]`
 
-### Subcommands
+### 子命令
 
-| Command | Description |
-|---------|-------------|
-| `list` | List all workstreams with status |
-| `create <name>` | Create a new workstream |
-| `status <name>` | Detailed status for one workstream |
-| `switch <name>` | Set active workstream |
-| `progress` | Progress summary across all workstreams |
-| `complete <name>` | Archive a completed workstream |
-| `resume <name>` | Resume work in a workstream |
+| 命令 | 描述 |
+|------|------|
+| `list` | 列出所有 workstream 及其状态 |
+| `create <名称>` | 创建新 workstream |
+| `status <名称>` | 单个 workstream 的详细状态 |
+| `switch <名称>` | 设置活动 workstream |
+| `progress` | 所有 workstream 的进度摘要 |
+| `complete <名称>` | 归档已完成的 workstream |
+| `resume <名称>` | 恢复 workstream 中的工作 |
 
-## Step 1: Parse Subcommand
+## 步骤 1：解析子命令
 
-Parse the user's input to determine which workstream operation to perform.
-If no subcommand given, default to `list`.
+解析用户输入以确定执行哪个 workstream 操作。
+如果未提供子命令，默认为 `list`。
 
-## Step 2: Execute Operation
+## 步骤 2：执行操作
 
 ### list
-Run: `node "$GSD_TOOLS" workstream list --raw --cwd "$CWD"`
-Display the workstreams in a table format showing name, status, current phase, and progress.
+运行：`node "$GSD_TOOLS" workstream list --raw --cwd "$CWD"`
+以表格形式展示 workstream，显示名称、状态、当前 phase 和进度。
 
 ### create
-Run: `node "$GSD_TOOLS" workstream create <name> --raw --cwd "$CWD"`
-After creation, display the new workstream path and suggest next steps:
-- `/gsd:new-milestone --ws <name>` to set up the milestone
+运行：`node "$GSD_TOOLS" workstream create <name> --raw --cwd "$CWD"`
+创建后，展示新 workstream 路径并建议后续步骤：
+- `/gsd:new-milestone --ws <name>` 来设置 milestone
 
 ### status
-Run: `node "$GSD_TOOLS" workstream status <name> --raw --cwd "$CWD"`
-Display detailed phase breakdown and state information.
+运行：`node "$GSD_TOOLS" workstream status <name> --raw --cwd "$CWD"`
+展示详细的 phase 分解和状态信息。
 
 ### switch
-Run: `node "$GSD_TOOLS" workstream set <name> --raw --cwd "$CWD"`
-Also set `GSD_WORKSTREAM` env var for the current session.
+运行：`node "$GSD_TOOLS" workstream set <name> --raw --cwd "$CWD"`
+同时为当前会话设置 `GSD_WORKSTREAM` 环境变量。
 
 ### progress
-Run: `node "$GSD_TOOLS" workstream progress --raw --cwd "$CWD"`
-Display a progress overview across all workstreams.
+运行：`node "$GSD_TOOLS" workstream progress --raw --cwd "$CWD"`
+展示所有 workstream 的进度概览。
 
 ### complete
-Run: `node "$GSD_TOOLS" workstream complete <name> --raw --cwd "$CWD"`
-Archive the workstream to milestones/.
+运行：`node "$GSD_TOOLS" workstream complete <name> --raw --cwd "$CWD"`
+将 workstream 归档到 milestones/。
 
 ### resume
-Set the workstream as active and suggest `/gsd:resume-work --ws <name>`.
+将 workstream 设置为活动状态并建议 `/gsd:resume-work --ws <name>`。
 
-## Step 3: Display Results
+## 步骤 3：展示结果
 
-Format the JSON output from gsd-tools into a human-readable display.
-Include the `${GSD_WS}` flag in any routing suggestions.
+将 gsd-tools 的 JSON 输出格式化为人类可读的展示。
+在任何路由建议中包含 `${GSD_WS}` 标志。

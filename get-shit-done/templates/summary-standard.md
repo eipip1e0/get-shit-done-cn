@@ -1,48 +1,48 @@
 ---
 phase: XX-name
 plan: YY
-subsystem: [primary category]
-tags: [searchable tech]
+subsystem: [主要类别]
+tags: [可搜索的技术]
 provides:
-  - [bullet list of what was built/delivered]
-affects: [list of phase names or keywords]
+  - [构建/交付内容的列表]
+affects: [phase 名称或关键词列表]
 tech-stack:
-  added: [libraries/tools]
-  patterns: [architectural/code patterns]
+  added: [库/工具]
+  patterns: [架构/代码模式]
 key-files:
-  created: [important files created]
-  modified: [important files modified]
+  created: [创建的重要文件]
+  modified: [修改的重要文件]
 key-decisions:
-  - "Decision 1"
+  - "决策 1"
 duration: Xmin
 completed: YYYY-MM-DD
 ---
 
-# Phase [X]: [Name] Summary
+# Phase [X]: [名称] Summary
 
-**[Substantive one-liner describing outcome]**
+**[描述结果的实质性一行]**
 
-## Performance
-- **Duration:** [time]
-- **Tasks:** [count completed]
-- **Files modified:** [count]
+## 性能
+- **时长：** [time]
+- **Tasks：** [完成数量]
+- **修改文件：** [count]
 
-## Accomplishments
-- [Key outcome 1]
-- [Key outcome 2]
+## 成就
+- [关键成果 1]
+- [关键成果 2]
 
 ## Task Commits
-1. **Task 1: [task name]** - `hash`
-2. **Task 2: [task name]** - `hash`
-3. **Task 3: [task name]** - `hash`
+1. **Task 1: [task 名称]** - `hash`
+2. **Task 2: [task 名称]** - `hash`
+3. **Task 3: [task 名称]** - `hash`
 
-## Files Created/Modified
-- `path/to/file.ts` - What it does
-- `path/to/another.ts` - What it does
+## 创建/修改的文件
+- `path/to/file.ts` - 它做什么
+- `path/to/another.ts` - 它做什么
 
-## Decisions & Deviations
-[Key decisions or "None - followed plan as specified"]
-[Minor deviations if any, or "None"]
+## 决策与偏离
+[关键决策或 "无 - 按计划执行"]
+[如有任何微小偏离，或 "无"]
 
-## Next Phase Readiness
-[What's ready for next phase]
+## 下一 Phase 就绪
+[为下一 phase 准备了什么]

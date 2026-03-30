@@ -1,14 +1,14 @@
-# GSD Configuration Reference
+# GSD 配置参考
 
-> Full configuration schema, workflow toggles, model profiles, and git branching options. For feature context, see [Feature Reference](FEATURES.md).
+> 完整的配置 schema、workflow 开关、model profile 和 git 分支选项。功能上下文请参阅 [功能参考](FEATURES.md)。
 
 ---
 
-## Configuration File
+## 配置文件
 
-GSD stores project settings in `.planning/config.json`. Created during `/gsd:new-project`, updated via `/gsd:settings`.
+GSD 将项目设置存储在 `.planning/config.json` 中。在 `/gsd:new-project` 时创建，通过 `/gsd:settings` 更新。
 
-### Full Schema
+### 完整 Schema
 
 ```json
 {
@@ -73,91 +73,91 @@ GSD stores project settings in `.planning/config.json`. Created during `/gsd:new
 
 ---
 
-## Core Settings
+## 核心设置
 
-| Setting | Type | Options | Default | Description |
-|---------|------|---------|---------|-------------|
-| `mode` | enum | `interactive`, `yolo` | `interactive` | `yolo` auto-approves decisions; `interactive` confirms at each step |
-| `granularity` | enum | `coarse`, `standard`, `fine` | `standard` | Controls phase count: `coarse` (3-5), `standard` (5-8), `fine` (8-12) |
-| `model_profile` | enum | `quality`, `balanced`, `budget`, `inherit` | `balanced` | Model tier for each agent (see [Model Profiles](#model-profiles)) |
+| 设置 | 类型 | 选项 | 默认值 | 描述 |
+|------|------|------|--------|------|
+| `mode` | enum | `interactive`、`yolo` | `interactive` | `yolo` 自动批准决策；`interactive` 在每步确认 |
+| `granularity` | enum | `coarse`、`standard`、`fine` | `standard` | 控制 phase 数量：`coarse`（3-5）、`standard`（5-8）、`fine`（8-12） |
+| `model_profile` | enum | `quality`、`balanced`、`budget`、`inherit` | `balanced` | 每个 agent 的模型 tier（参见 [模型 Profile](#模型-profile)） |
 
-> **Note:** `granularity` was renamed from `depth` in v1.22.3. Existing configs are auto-migrated.
-
----
-
-## Workflow Toggles
-
-All workflow toggles follow the **absent = enabled** pattern. If a key is missing from config, it defaults to `true`.
-
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `workflow.research` | boolean | `true` | Domain investigation before planning each phase |
-| `workflow.plan_check` | boolean | `true` | Plan verification loop (up to 3 iterations) |
-| `workflow.verifier` | boolean | `true` | Post-execution verification against phase goals |
-| `workflow.auto_advance` | boolean | `false` | Auto-chain discuss → plan → execute without stopping |
-| `workflow.nyquist_validation` | boolean | `true` | Test coverage mapping during plan-phase research |
-| `workflow.ui_phase` | boolean | `true` | Generate UI design contracts for frontend phases |
-| `workflow.ui_safety_gate` | boolean | `true` | Prompt to run /gsd:ui-phase for frontend phases during plan-phase |
-| `workflow.node_repair` | boolean | `true` | Autonomous task repair on verification failure |
-| `workflow.node_repair_budget` | number | `2` | Max repair attempts per failed task |
-| `workflow.research_before_questions` | boolean | `false` | Run research before discussion questions instead of after |
-| `workflow.discuss_mode` | string | `'discuss'` | Controls how `/gsd:discuss-phase` gathers context. `'discuss'` (default) asks questions one-by-one. `'assumptions'` reads the codebase first, generates structured assumptions with confidence levels, and only asks you to correct what's wrong. Added in v1.28 |
-| `workflow.skip_discuss` | boolean | `false` | When `true`, `/gsd:autonomous` bypasses the discuss-phase entirely, writing minimal CONTEXT.md from the ROADMAP phase goal. Useful for projects where developer preferences are fully captured in PROJECT.md/REQUIREMENTS.md. Added in v1.28 |
-| `workflow.text_mode` | boolean | `false` | Replaces AskUserQuestion TUI menus with plain-text numbered lists. Required for Claude Code remote sessions (`/rc` mode) where TUI menus don't render. Can also be set per-session with `--text` flag on discuss-phase. Added in v1.28 |
-
-### Recommended Presets
-
-| Scenario | mode | granularity | profile | research | plan_check | verifier |
-|----------|------|-------------|---------|----------|------------|----------|
-| Prototyping | `yolo` | `coarse` | `budget` | `false` | `false` | `false` |
-| Normal development | `interactive` | `standard` | `balanced` | `true` | `true` | `true` |
-| Production release | `interactive` | `fine` | `quality` | `true` | `true` | `true` |
+> **注意：** `granularity` 在 v1.22.3 中从 `depth` 重命名。现有配置会自动迁移。
 
 ---
 
-## Planning Settings
+## Workflow 开关
 
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `planning.commit_docs` | boolean | `true` | Whether `.planning/` files are committed to git |
-| `planning.search_gitignored` | boolean | `false` | Add `--no-ignore` to broad searches to include `.planning/` |
+所有 workflow 开关遵循 **缺省 = 启用** 模式。如果 config 中缺少某个键，则默认为 `true`。
 
-### Auto-Detection
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `workflow.research` | boolean | `true` | 在规划每个 phase 之前进行领域调查 |
+| `workflow.plan_check` | boolean | `true` | 计划验证循环（最多 3 次迭代） |
+| `workflow.verifier` | boolean | `true` | 执行后针对 phase 目标的验证 |
+| `workflow.auto_advance` | boolean | `false` | 自动链式执行 discuss → plan → execute 不停止 |
+| `workflow.nyquist_validation` | boolean | `true` | plan-phase 研究期间的测试覆盖映射 |
+| `workflow.ui_phase` | boolean | `true` | 为前端 phase 生成 UI 设计合约 |
+| `workflow.ui_safety_gate` | boolean | `true` | 在 plan-phase 期间提示为前端 phase 运行 /gsd:ui-phase |
+| `workflow.node_repair` | boolean | `true` | 验证失败时自主任务修复 |
+| `workflow.node_repair_budget` | number | `2` | 每个失败任务的最大修复尝试次数 |
+| `workflow.research_before_questions` | boolean | `false` | 在讨论提问之前而非之后运行研究 |
+| `workflow.discuss_mode` | string | `'discuss'` | 控制 `/gsd:discuss-phase` 收集上下文的方式。`'discuss'`（默认）逐个提问。`'assumptions'` 先读取代码库，生成带置信度的结构化假设，仅要求你纠正错误的部分。在 v1.28 中添加 |
+| `workflow.skip_discuss` | boolean | `false` | 为 `true` 时，`/gsd:autonomous` 完全跳过 discuss-phase，从 ROADMAP phase 目标写入最小的 CONTEXT.md。适用于开发者偏好已完全记录在 PROJECT.md/REQUIREMENTS.md 中的项目。在 v1.28 中添加 |
+| `workflow.text_mode` | boolean | `false` | 用纯文本编号列表替代 AskUserQuestion TUI 菜单。在 Claude Code 远程会话（`/rc` 模式）中 TUI 菜单无法渲染时需要。也可在 discuss-phase 上通过 `--text` flag 按会话设置。在 v1.28 中添加 |
 
-If `.planning/` is in `.gitignore`, `commit_docs` is automatically `false` regardless of config.json. This prevents git errors.
+### 推荐预设
 
----
-
-## Hook Settings
-
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `hooks.context_warnings` | boolean | `true` | Show context window usage warnings via context monitor hook |
-| `hooks.workflow_guard` | boolean | `false` | Warn when file edits happen outside GSD workflow context (advises using `/gsd:quick` or `/gsd:fast`) |
-
-The prompt injection guard hook (`gsd-prompt-guard.js`) is always active and cannot be disabled — it's a security feature, not a workflow toggle.
-
-### Private Planning Setup
-
-To keep planning artifacts out of git:
-
-1. Set `planning.commit_docs: false` and `planning.search_gitignored: true`
-2. Add `.planning/` to `.gitignore`
-3. If previously tracked: `git rm -r --cached .planning/ && git commit -m "chore: stop tracking planning docs"`
+| 场景 | mode | granularity | profile | research | plan_check | verifier |
+|------|------|-------------|---------|----------|------------|----------|
+| 原型开发 | `yolo` | `coarse` | `budget` | `false` | `false` | `false` |
+| 正常开发 | `interactive` | `standard` | `balanced` | `true` | `true` | `true` |
+| 生产发布 | `interactive` | `fine` | `quality` | `true` | `true` | `true` |
 
 ---
 
-## Agent Skills Injection
+## 规划设置
 
-Inject custom skill files into GSD subagent prompts. Skills are read by agents at spawn time, giving them project-specific instructions beyond what CLAUDE.md provides.
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `planning.commit_docs` | boolean | `true` | `.planning/` 文件是否提交到 git |
+| `planning.search_gitignored` | boolean | `false` | 在广泛搜索中添加 `--no-ignore` 以包含 `.planning/` |
 
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `agent_skills` | object | `{}` | Map of agent types to skill directory paths |
+### 自动检测
 
-### Configuration
+如果 `.planning/` 在 `.gitignore` 中，则 `commit_docs` 自动为 `false`，无论 config.json 如何设置。这防止了 git 错误。
 
-Add an `agent_skills` section to `.planning/config.json` mapping agent types to arrays of skill directory paths (relative to project root):
+---
+
+## Hook 设置
+
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `hooks.context_warnings` | boolean | `true` | 通过 context monitor hook 显示 context window 使用警告 |
+| `hooks.workflow_guard` | boolean | `false` | 在 GSD workflow 上下文之外进行文件编辑时警告（建议使用 `/gsd:quick` 或 `/gsd:fast`） |
+
+Prompt injection guard hook（`gsd-prompt-guard.js`）始终活跃且无法禁用 —— 它是安全功能，不是 workflow 开关。
+
+### 私有规划设置
+
+要将规划工件排除在 git 之外：
+
+1. 设置 `planning.commit_docs: false` 和 `planning.search_gitignored: true`
+2. 将 `.planning/` 添加到 `.gitignore`
+3. 如果之前已跟踪：`git rm -r --cached .planning/ && git commit -m "chore: stop tracking planning docs"`
+
+---
+
+## Agent Skills 注入
+
+将自定义 skill 文件注入 GSD subagent prompt。Skills 在 agent 生成时被读取，为它们提供超出 CLAUDE.md 的项目特定指令。
+
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `agent_skills` | object | `{}` | agent 类型到 skill 目录路径的映射 |
+
+### 配置
+
+在 `.planning/config.json` 中添加 `agent_skills` section，将 agent 类型映射到 skill 目录路径数组（相对于项目根目录）：
 
 ```json
 {
@@ -169,29 +169,29 @@ Add an `agent_skills` section to `.planning/config.json` mapping agent types to 
 }
 ```
 
-Each path must be a directory containing a `SKILL.md` file. Paths are validated for safety (no traversal outside project root).
+每个路径必须是包含 `SKILL.md` 文件的目录。路径经过安全性验证（不允许穿越项目根目录）。
 
-### Supported Agent Types
+### 支持的 Agent 类型
 
-Any GSD agent type can receive skills. Common types:
+任何 GSD agent 类型都可以接收 skills。常见类型：
 
-- `gsd-executor` -- executes implementation plans
-- `gsd-planner` -- creates phase plans
-- `gsd-checker` -- verifies plan quality
-- `gsd-verifier` -- post-execution verification
-- `gsd-researcher` -- phase research
-- `gsd-project-researcher` -- new-project research
-- `gsd-debugger` -- diagnostic agents
-- `gsd-codebase-mapper` -- codebase analysis
-- `gsd-advisor` -- discuss-phase advisors
-- `gsd-ui-researcher` -- UI design contract creation
-- `gsd-ui-checker` -- UI spec verification
-- `gsd-roadmapper` -- roadmap creation
-- `gsd-synthesizer` -- research synthesis
+- `gsd-executor` -- 执行实现计划
+- `gsd-planner` -- 创建 phase 计划
+- `gsd-checker` -- 验证计划质量
+- `gsd-verifier` -- 执行后验证
+- `gsd-researcher` -- Phase 研究
+- `gsd-project-researcher` -- 新项目研究
+- `gsd-debugger` -- 诊断 agent
+- `gsd-codebase-mapper` -- 代码库分析
+- `gsd-advisor` -- discuss-phase 顾问
+- `gsd-ui-researcher` -- UI 设计合约创建
+- `gsd-ui-checker` -- UI spec 验证
+- `gsd-roadmapper` -- Roadmap 创建
+- `gsd-synthesizer` -- 研究综合
 
-### How It Works
+### 工作原理
 
-At spawn time, workflows call `node gsd-tools.cjs agent-skills <type>` to load configured skills. If skills exist for the agent type, they are injected as an `<agent_skills>` block in the Task() prompt:
+在生成时，workflows 调用 `node gsd-tools.cjs agent-skills <type>` 来加载配置的 skills。如果该 agent 类型有 skills，它们将作为 `<agent_skills>` 块注入 Task() prompt：
 
 ```xml
 <agent_skills>
@@ -201,11 +201,11 @@ Read these user-configured skills:
 </agent_skills>
 ```
 
-If no skills are configured, the block is omitted (zero overhead).
+如果没有配置 skills，则省略该块（零开销）。
 
 ### CLI
 
-Set skills via the CLI:
+通过 CLI 设置 skills：
 
 ```bash
 node gsd-tools.cjs config-set agent_skills.gsd-executor '["skills/my-skill"]'
@@ -213,48 +213,48 @@ node gsd-tools.cjs config-set agent_skills.gsd-executor '["skills/my-skill"]'
 
 ---
 
-## Parallelization Settings
+## 并行化设置
 
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `parallelization.enabled` | boolean | `true` | Run independent plans simultaneously |
-| `parallelization.plan_level` | boolean | `true` | Parallelize at plan level |
-| `parallelization.task_level` | boolean | `false` | Parallelize tasks within a plan |
-| `parallelization.skip_checkpoints` | boolean | `true` | Skip checkpoints during parallel execution |
-| `parallelization.max_concurrent_agents` | number | `3` | Maximum simultaneous agents |
-| `parallelization.min_plans_for_parallel` | number | `2` | Minimum plans to trigger parallel execution |
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `parallelization.enabled` | boolean | `true` | 同时运行独立计划 |
+| `parallelization.plan_level` | boolean | `true` | 在计划级别并行化 |
+| `parallelization.task_level` | boolean | `false` | 在计划内并行化任务 |
+| `parallelization.skip_checkpoints` | boolean | `true` | 在并行执行期间跳过 checkpoint |
+| `parallelization.max_concurrent_agents` | number | `3` | 最大同时 agent 数 |
+| `parallelization.min_plans_for_parallel` | number | `2` | 触发并行执行的最小计划数 |
 
-> **Pre-commit hooks and parallel execution**: When parallelization is enabled, executor agents commit with `--no-verify` to avoid build lock contention (e.g., cargo lock fights in Rust projects). The orchestrator validates hooks once after each wave completes. STATE.md writes are protected by file-level locking to prevent concurrent write corruption. If you need hooks to run per-commit, set `parallelization.enabled: false`.
+> **Pre-commit hooks 和并行执行**：启用并行化时，executor agent 使用 `--no-verify` commit 以避免构建锁竞争（例如 Rust 项目中的 cargo lock 冲突）。Orchestrator 在每个 wave 完成后验证一次 hooks。STATE.md 写入通过文件级锁保护，防止并发写入损坏。如果需要每个 commit 都运行 hooks，请设置 `parallelization.enabled: false`。
 
 ---
 
-## Git Branching
+## Git 分支
 
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `git.branching_strategy` | enum | `none` | `none`, `phase`, or `milestone` |
-| `git.phase_branch_template` | string | `gsd/phase-{phase}-{slug}` | Branch name template for phase strategy |
-| `git.milestone_branch_template` | string | `gsd/{milestone}-{slug}` | Branch name template for milestone strategy |
-| `git.quick_branch_template` | string or null | `null` | Optional branch name template for `/gsd:quick` tasks |
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `git.branching_strategy` | enum | `none` | `none`、`phase` 或 `milestone` |
+| `git.phase_branch_template` | string | `gsd/phase-{phase}-{slug}` | Phase 策略的分支名模板 |
+| `git.milestone_branch_template` | string | `gsd/{milestone}-{slug}` | Milestone 策略的分支名模板 |
+| `git.quick_branch_template` | string 或 null | `null` | `/gsd:quick` 任务的可选分支名模板 |
 
-### Strategy Comparison
+### 策略对比
 
-| Strategy | Creates Branch | Scope | Merge Point | Best For |
-|----------|---------------|-------|-------------|----------|
-| `none` | Never | N/A | N/A | Solo development, simple projects |
-| `phase` | At `execute-phase` start | One phase | User merges after phase | Code review per phase, granular rollback |
-| `milestone` | At first `execute-phase` | All phases in milestone | At `complete-milestone` | Release branches, PR per version |
+| 策略 | 创建分支 | 范围 | 合并点 | 最适合 |
+|------|---------|------|--------|--------|
+| `none` | 从不 | N/A | N/A | 个人开发、简单项目 |
+| `phase` | 在 `execute-phase` 开始时 | 一个 phase | 用户在 phase 后合并 | 每个 phase 的代码审查、细粒度回滚 |
+| `milestone` | 在第一个 `execute-phase` 时 | milestone 中的所有 phase | 在 `complete-milestone` 时 | 发布分支、每个版本的 PR |
 
-### Template Variables
+### 模板变量
 
-| Variable | Available In | Example |
-|----------|-------------|---------|
-| `{phase}` | `phase_branch_template` | `03` (zero-padded) |
-| `{slug}` | Both templates | `user-authentication` (lowercase, hyphenated) |
+| 变量 | 可用模板 | 示例 |
+|------|---------|------|
+| `{phase}` | `phase_branch_template` | `03`（补零） |
+| `{slug}` | 两个模板 | `user-authentication`（小写、连字符） |
 | `{milestone}` | `milestone_branch_template` | `v1.0` |
-| `{num}` / `{quick}` | `quick_branch_template` | `260317-abc` (quick task ID) |
+| `{num}` / `{quick}` | `quick_branch_template` | `260317-abc`（快速任务 ID） |
 
-Example quick-task branching:
+快速任务分支示例：
 
 ```json
 "git": {
@@ -262,54 +262,54 @@ Example quick-task branching:
 }
 ```
 
-### Merge Options at Milestone Completion
+### Milestone 完成时的合并选项
 
-| Option | Git Command | Result |
-|--------|-------------|--------|
-| Squash merge (recommended) | `git merge --squash` | Single clean commit per branch |
-| Merge with history | `git merge --no-ff` | Preserves all individual commits |
-| Delete without merging | `git branch -D` | Discard branch work |
-| Keep branches | (none) | Manual handling later |
-
----
-
-## Gate Settings
-
-Control confirmation prompts during workflows.
-
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `gates.confirm_project` | boolean | `true` | Confirm project details before finalizing |
-| `gates.confirm_phases` | boolean | `true` | Confirm phase breakdown |
-| `gates.confirm_roadmap` | boolean | `true` | Confirm roadmap before proceeding |
-| `gates.confirm_breakdown` | boolean | `true` | Confirm task breakdown |
-| `gates.confirm_plan` | boolean | `true` | Confirm each plan before execution |
-| `gates.execute_next_plan` | boolean | `true` | Confirm before executing next plan |
-| `gates.issues_review` | boolean | `true` | Review issues before creating fix plans |
-| `gates.confirm_transition` | boolean | `true` | Confirm phase transition |
+| 选项 | Git 命令 | 结果 |
+|------|---------|------|
+| Squash 合并（推荐） | `git merge --squash` | 每个分支一个干净的 commit |
+| 带历史合并 | `git merge --no-ff` | 保留所有单独的 commit |
+| 不合并直接删除 | `git branch -D` | 丢弃分支工作 |
+| 保留分支 | （无） | 后续手动处理 |
 
 ---
 
-## Safety Settings
+## Gate 设置
 
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `safety.always_confirm_destructive` | boolean | `true` | Confirm destructive operations (deletes, overwrites) |
-| `safety.always_confirm_external_services` | boolean | `true` | Confirm external service interactions |
+控制 workflow 期间的确认提示。
+
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `gates.confirm_project` | boolean | `true` | 在确定前确认项目详情 |
+| `gates.confirm_phases` | boolean | `true` | 确认 phase 分解 |
+| `gates.confirm_roadmap` | boolean | `true` | 在继续前确认 roadmap |
+| `gates.confirm_breakdown` | boolean | `true` | 确认任务分解 |
+| `gates.confirm_plan` | boolean | `true` | 在执行前确认每个计划 |
+| `gates.execute_next_plan` | boolean | `true` | 在执行下一个计划前确认 |
+| `gates.issues_review` | boolean | `true` | 在创建修复计划前审查问题 |
+| `gates.confirm_transition` | boolean | `true` | 确认 phase 转换 |
 
 ---
 
-## Hook Settings
+## 安全设置
 
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `hooks.context_warnings` | boolean | `true` | Show context window usage warnings during sessions |
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `safety.always_confirm_destructive` | boolean | `true` | 确认破坏性操作（删除、覆盖） |
+| `safety.always_confirm_external_services` | boolean | `true` | 确认外部服务交互 |
 
 ---
 
-## Model Profiles
+## Hook 设置
 
-### Profile Definitions
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `hooks.context_warnings` | boolean | `true` | 在会话期间显示 context window 使用警告 |
+
+---
+
+## 模型 Profile
+
+### Profile 定义
 
 | Agent | `quality` | `balanced` | `budget` | `inherit` |
 |-------|-----------|------------|----------|-----------|
@@ -326,9 +326,9 @@ Control confirmation prompts during workflows.
 | gsd-integration-checker | Sonnet | Sonnet | Haiku | Inherit |
 | gsd-nyquist-auditor | Sonnet | Sonnet | Haiku | Inherit |
 
-### Per-Agent Overrides
+### 每个 Agent 的覆盖
 
-Override specific agents without changing the entire profile:
+在不更改整个 profile 的情况下覆盖特定 agent：
 
 ```json
 {
@@ -340,13 +340,13 @@ Override specific agents without changing the entire profile:
 }
 ```
 
-Valid override values: `opus`, `sonnet`, `haiku`, `inherit`, or any fully-qualified model ID (e.g., `"openai/o3"`, `"google/gemini-2.5-pro"`).
+有效的覆盖值：`opus`、`sonnet`、`haiku`、`inherit`，或任何完全限定的模型 ID（如 `"openai/o3"`、`"google/gemini-2.5-pro"`）。
 
-### Non-Claude Runtimes (Codex, OpenCode, Gemini CLI)
+### 非 Claude 运行时（Codex、OpenCode、Gemini CLI）
 
-When GSD is installed for a non-Claude runtime, the installer automatically sets `resolve_model_ids: "omit"` in `~/.gsd/defaults.json`. This causes GSD to return an empty model parameter for all agents, so each agent uses whatever model the runtime is configured with. No additional setup is needed for the default case.
+当 GSD 为非 Claude 运行时安装时，安装器自动在 `~/.gsd/defaults.json` 中设置 `resolve_model_ids: "omit"`。这导致 GSD 为所有 agent 返回空的模型参数，因此每个 agent 使用运行时配置的模型。默认情况下无需额外设置。
 
-If you want different agents to use different models, use `model_overrides` with fully-qualified model IDs that your runtime recognizes:
+如果希望不同的 agent 使用不同的模型，请使用带有运行时可识别的完全限定模型 ID 的 `model_overrides`：
 
 ```json
 {
@@ -360,50 +360,50 @@ If you want different agents to use different models, use `model_overrides` with
 }
 ```
 
-The intent is the same as the Claude profile tiers -- use a stronger model for planning and debugging (where reasoning quality matters most), and a cheaper model for execution and mapping (where the plan already contains the reasoning).
+意图与 Claude profile tier 相同 —— 在规划和调试（推理质量最重要）时使用更强的模型，在执行和映射（计划已包含推理）时使用更便宜的模型。
 
-**When to use which approach:**
+**何时使用哪种方案：**
 
-| Scenario | Setting | Effect |
-|----------|---------|--------|
-| Non-Claude runtime, single model | `resolve_model_ids: "omit"` (installer default) | All agents use the runtime's default model |
-| Non-Claude runtime, tiered models | `resolve_model_ids: "omit"` + `model_overrides` | Named agents use specific models, others use runtime default |
-| Claude Code with OpenRouter/local provider | `model_profile: "inherit"` | All agents follow the session model |
-| Claude Code with OpenRouter, tiered | `model_profile: "inherit"` + `model_overrides` | Named agents use specific models, others inherit |
+| 场景 | 设置 | 效果 |
+|------|------|------|
+| 非 Claude 运行时，单模型 | `resolve_model_ids: "omit"`（安装器默认） | 所有 agent 使用运行时的默认模型 |
+| 非 Claude 运行时，分层模型 | `resolve_model_ids: "omit"` + `model_overrides` | 命名 agent 使用特定模型，其他使用运行时默认 |
+| Claude Code 使用 OpenRouter/本地 provider | `model_profile: "inherit"` | 所有 agent 跟随会话模型 |
+| Claude Code 使用 OpenRouter，分层 | `model_profile: "inherit"` + `model_overrides` | 命名 agent 使用特定模型，其他继承 |
 
-**`resolve_model_ids` values:**
+**`resolve_model_ids` 值：**
 
-| Value | Behavior | Use When |
-|-------|----------|----------|
-| `false` (default) | Returns Claude aliases (`opus`, `sonnet`, `haiku`) | Claude Code with native Anthropic API |
-| `true` | Maps aliases to full Claude model IDs (`claude-opus-4-0`) | Claude Code with API that requires full IDs |
-| `"omit"` | Returns empty string (runtime picks its default) | Non-Claude runtimes (Codex, OpenCode, Gemini CLI) |
+| 值 | 行为 | 使用场景 |
+|----|------|---------|
+| `false`（默认） | 返回 Claude 别名（`opus`、`sonnet`、`haiku`） | 使用原生 Anthropic API 的 Claude Code |
+| `true` | 将别名映射到完整 Claude 模型 ID（`claude-opus-4-0`） | 需要完整 ID 的 API |
+| `"omit"` | 返回空字符串（运行时选择其默认模型） | 非 Claude 运行时（Codex、OpenCode、Gemini CLI） |
 
-### Profile Philosophy
+### Profile 哲学
 
-| Profile | Philosophy | When to Use |
-|---------|-----------|-------------|
-| `quality` | Opus for all decision-making, Sonnet for verification | Quota available, critical architecture work |
-| `balanced` | Opus for planning only, Sonnet for everything else | Normal development (default) |
-| `budget` | Sonnet for code-writing, Haiku for research/verification | High-volume work, less critical phases |
-| `inherit` | All agents use current session model | Dynamic model switching, **non-Anthropic providers** (OpenRouter, local models) |
-
----
-
-## Environment Variables
-
-| Variable | Purpose |
-|----------|---------|
-| `CLAUDE_CONFIG_DIR` | Override default config directory (`~/.claude/`) |
-| `GEMINI_API_KEY` | Detected by context monitor to switch hook event name |
-| `WSL_DISTRO_NAME` | Detected by installer for WSL path handling |
+| Profile | 理念 | 使用场景 |
+|---------|------|---------|
+| `quality` | 所有决策用 Opus，验证用 Sonnet | 有配额、关键架构工作 |
+| `balanced` | 仅规划用 Opus，其他都用 Sonnet | 正常开发（默认） |
+| `budget` | 写代码用 Sonnet，研究/验证用 Haiku | 高量工作、不太关键的 phase |
+| `inherit` | 所有 agent 使用当前会话模型 | 动态模型切换、**非 Anthropic provider**（OpenRouter、本地模型） |
 
 ---
 
-## Global Defaults
+## 环境变量
 
-Save settings as global defaults for future projects:
+| 变量 | 用途 |
+|------|------|
+| `CLAUDE_CONFIG_DIR` | 覆盖默认配置目录（`~/.claude/`） |
+| `GEMINI_API_KEY` | 由 context monitor 检测以切换 hook 事件名称 |
+| `WSL_DISTRO_NAME` | 由安装器检测以处理 WSL 路径 |
 
-**Location:** `~/.gsd/defaults.json`
+---
 
-When `/gsd:new-project` creates a new `config.json`, it reads global defaults and merges them as the starting configuration. Per-project settings always override globals.
+## 全局默认值
+
+将设置保存为未来项目的全局默认值：
+
+**位置：** `~/.gsd/defaults.json`
+
+当 `/gsd:new-project` 创建新的 `config.json` 时，它会读取全局默认值并将它们合并为起始配置。每个项目的设置始终覆盖全局设置。

@@ -1,14 +1,14 @@
 <purpose>
 
-Archive accumulated phase directories from completed milestones into `.planning/milestones/v{X.Y}-phases/`. Identifies which phases belong to each completed milestone, shows a dry-run summary, and moves directories on confirmation.
+归档已完成 milestones 中累积的 phase 目录到 `.planning/milestones/v{X.Y}-phases/`。识别哪些 phases 属于每个已完成的 milestone，展示 dry-run 摘要，并在确认后移动目录。
 
 </purpose>
 
 <required_reading>
 
 1. `.planning/MILESTONES.md`
-2. `.planning/milestones/` directory listing
-3. `.planning/phases/` directory listing
+2. `.planning/milestones/` 目录列表
+3. `.planning/phases/` 目录列表
 
 </required_reading>
 
@@ -16,113 +16,113 @@ Archive accumulated phase directories from completed milestones into `.planning/
 
 <step name="identify_completed_milestones">
 
-Read `.planning/MILESTONES.md` to identify completed milestones and their versions.
+读取 `.planning/MILESTONES.md` 以识别已完成的 milestones 及其版本。
 
 ```bash
 cat .planning/MILESTONES.md
 ```
 
-Extract each milestone version (e.g., v1.0, v1.1, v2.0).
+提取每个 milestone 版本（如 v1.0、v1.1、v2.0）。
 
-Check which milestone archive dirs already exist:
+检查哪些 milestone 归档目录已存在：
 
 ```bash
 ls -d .planning/milestones/v*-phases 2>/dev/null || true
 ```
 
-Filter to milestones that do NOT already have a `-phases` archive directory.
+过滤到尚未有 `-phases` 归档目录的 milestones。
 
-If all milestones already have phase archives:
+如果所有 milestones 已有 phase 归档：
 
 ```
-All completed milestones already have phase directories archived. Nothing to clean up.
+所有已完成的 milestones 已有 phase 目录归档。无需清理。
 ```
 
-Stop here.
+在此停止。
 
 </step>
 
 <step name="determine_phase_membership">
 
-For each completed milestone without a `-phases` archive, read the archived ROADMAP snapshot to determine which phases belong to it:
+对每个没有 `-phases` 归档的已完成 milestone，读取已归档的 ROADMAP 快照以确定哪些 phases 属于它：
 
 ```bash
 cat .planning/milestones/v{X.Y}-ROADMAP.md
 ```
 
-Extract phase numbers and names from the archived roadmap (e.g., Phase 1: Foundation, Phase 2: Auth).
+从归档的 roadmap 中提取 phase 编号和名称（如 Phase 1: Foundation、Phase 2: Auth）。
 
-Check which of those phase directories still exist in `.planning/phases/`:
+检查哪些 phase 目录仍存在于 `.planning/phases/` 中：
 
 ```bash
 ls -d .planning/phases/*/ 2>/dev/null || true
 ```
 
-Match phase directories to milestone membership. Only include directories that still exist in `.planning/phases/`.
+将 phase 目录匹配到 milestone 成员资格。仅包含仍存在于 `.planning/phases/` 中的目录。
 
 </step>
 
 <step name="show_dry_run">
 
-Present a dry-run summary for each milestone:
+对每个 milestone 展示 dry-run 摘要：
 
 ```
-## Cleanup Summary
+## 清理摘要
 
-### v{X.Y} — {Milestone Name}
-These phase directories will be archived:
+### v{X.Y} — {Milestone 名称}
+将归档以下 phase 目录：
 - 01-foundation/
 - 02-auth/
 - 03-core-features/
 
-Destination: .planning/milestones/v{X.Y}-phases/
+目标位置：.planning/milestones/v{X.Y}-phases/
 
-### v{X.Z} — {Milestone Name}
-These phase directories will be archived:
+### v{X.Z} — {Milestone 名称}
+将归档以下 phase 目录：
 - 04-security/
 - 05-hardening/
 
-Destination: .planning/milestones/v{X.Z}-phases/
+目标位置：.planning/milestones/v{X.Z}-phases/
 ```
 
-If no phase directories remain to archive (all already moved or deleted):
+如果没有剩余的 phase 目录需要归档（全部已移动或删除）：
 
 ```
-No phase directories found to archive. Phases may have been removed or archived previously.
+未找到需要归档的 phase 目录。Phases 可能已被移除或先前已归档。
 ```
 
-Stop here.
+在此停止。
 
-AskUserQuestion: "Proceed with archiving?" with options: "Yes — archive listed phases" | "Cancel"
+AskUserQuestion："继续归档？" 选项："是——归档列出的 phases" | "取消"
 
-If "Cancel": Stop.
+如果"取消"：停止。
 
 </step>
 
 <step name="archive_phases">
 
-For each milestone, move phase directories:
+对每个 milestone，移动 phase 目录：
 
 ```bash
 mkdir -p .planning/milestones/v{X.Y}-phases
 ```
 
-For each phase directory belonging to this milestone:
+对属于此 milestone 的每个 phase 目录：
 
 ```bash
 mv .planning/phases/{dir} .planning/milestones/v{X.Y}-phases/
 ```
 
-Repeat for all milestones in the cleanup set.
+对清理集中的所有 milestones 重复。
 
 </step>
 
 <step name="commit">
 
-Commit the changes:
+提交变更：
 
 ```bash
-node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "chore: archive phase directories from completed milestones" --files .planning/milestones/ .planning/phases/
+node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "chore: 归档已完成 milestones 的 phase 目录" --files .planning/milestones/ .planning/phases/
 ```
 
 </step>
@@ -130,11 +130,11 @@ node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "chore: archive phas
 <step name="report">
 
 ```
-Archived:
-{For each milestone}
-- v{X.Y}: {N} phase directories → .planning/milestones/v{X.Y}-phases/
+已归档：
+{对每个 milestone}
+- v{X.Y}：{N} 个 phase 目录 → .planning/milestones/v{X.Y}-phases/
 
-.planning/phases/ cleaned up.
+.planning/phases/ 已清理。
 ```
 
 </step>
@@ -143,10 +143,10 @@ Archived:
 
 <success_criteria>
 
-- [ ] All completed milestones without existing phase archives identified
-- [ ] Phase membership determined from archived ROADMAP snapshots
-- [ ] Dry-run summary shown and user confirmed
-- [ ] Phase directories moved to `.planning/milestones/v{X.Y}-phases/`
-- [ ] Changes committed
+- [ ] 已识别所有没有现有 phase 归档的已完成 milestones
+- [ ] 从归档的 ROADMAP 快照确定了 phase 成员资格
+- [ ] 已展示 dry-run 摘要并获得用户确认
+- [ ] Phase 目录已移至 `.planning/milestones/v{X.Y}-phases/`
+- [ ] 变更已提交
 
 </success_criteria>

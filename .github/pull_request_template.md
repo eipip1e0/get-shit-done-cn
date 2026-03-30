@@ -1,53 +1,53 @@
-## What
+## 做了什么
 
-<!-- One sentence: what does this PR do? -->
+<!-- 一句话：这个 PR 做了什么？ -->
 
-## Why
+## 为什么
 
-<!-- One sentence: why is this change needed? -->
+<!-- 一句话：为什么需要这个改动？ -->
 
-Closes #<!-- issue number -->
+Closes #<!-- issue 编号 -->
 
-## How
+## 怎么做的
 
-<!-- Brief description of the approach taken. Skip for trivial changes. -->
+<!-- 简要描述采用的方法。对于琐碎的改动可跳过。 -->
 
-## Testing
+## 测试
 
-### Platforms tested
+### 已测试的平台
 
 - [ ] macOS
-- [ ] Windows (including backslash path handling)
+- [ ] Windows（包括反斜杠路径处理）
 - [ ] Linux
 
-### Runtimes tested
+### 已测试的运行时
 
 - [ ] Claude Code
 - [ ] Gemini CLI
 - [ ] OpenCode
 - [ ] Codex
 - [ ] Copilot
-- [ ] N/A (not runtime-specific)
+- [ ] N/A（与运行时无关）
 
-### Test details
+### 测试详情
 
-<!-- How did you verify this works? Manual steps, automated tests, etc. -->
+<!-- 你如何验证改动是有效的？手动步骤、自动化测试等。 -->
 
-## Checklist
+## 检查清单
 
-- [ ] Follows GSD style (no enterprise patterns, no filler)
-- [ ] Updates CHANGELOG.md for user-facing changes
-- [ ] No unnecessary dependencies added
-- [ ] Works on Windows (backslash paths tested)
-- [ ] Templates/references updated if behavior changed
-- [ ] Existing tests pass (`npm test`)
+- [ ] 遵循 GSD 风格（无企业模式，无废话）
+- [ ] 对于面向用户的改动已更新 CHANGELOG.md
+- [ ] 未添加不必要的依赖
+- [ ] 在 Windows 上可正常工作（已测试反斜杠路径）
+- [ ] 如果行为发生变更，模板/参考文档已更新
+- [ ] 现有测试通过（`npm test`）
 
-## Breaking Changes
+## 破坏性变更
 
-<!-- List any breaking changes, or write "None" -->
+<!-- 列出所有破坏性变更，或写"无" -->
 
-None
+无
 
-## Screenshots / recordings
+## 截图 / 录屏
 
-<!-- If this is a visual change, add before/after screenshots. Delete this section if not applicable. -->
+<!-- 如果是视觉变更，请添加前后对比截图。如不适用请删除此部分。 -->

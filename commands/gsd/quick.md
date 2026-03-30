@@ -1,6 +1,6 @@
 ---
 name: gsd:quick
-description: Execute a quick task with GSD guarantees (atomic commits, state tracking) but skip optional agents
+description: 使用 GSD 保证（原子提交、状态跟踪）执行快速任务，但跳过可选 agent
 argument-hint: "[--full] [--discuss] [--research]"
 allowed-tools:
   - Read
@@ -13,22 +13,22 @@ allowed-tools:
   - AskUserQuestion
 ---
 <objective>
-Execute small, ad-hoc tasks with GSD guarantees (atomic commits, STATE.md tracking).
+使用 GSD 保证（原子提交、STATE.md 跟踪）执行小型临时任务。
 
-Quick mode is the same system with a shorter path:
-- Spawns gsd-planner (quick mode) + gsd-executor(s)
-- Quick tasks live in `.planning/quick/` separate from planned phases
-- Updates STATE.md "Quick Tasks Completed" table (NOT ROADMAP.md)
+Quick 模式是同一系统，但路径更短：
+- 生成 gsd-planner（quick 模式）+ gsd-executor(s)
+- Quick 任务位于 `.planning/quick/`，与计划 phase 分开
+- 更新 STATE.md "Quick Tasks Completed" 表（不是 ROADMAP.md）
 
-**Default:** Skips research, discussion, plan-checker, verifier. Use when you know exactly what to do.
+**默认：** 跳过研究、讨论、plan-checker、verifier。当你确切知道要做什么时使用。
 
-**`--discuss` flag:** Lightweight discussion phase before planning. Surfaces assumptions, clarifies gray areas, captures decisions in CONTEXT.md. Use when the task has ambiguity worth resolving upfront.
+**`--discuss` 标志：** 规划前的轻量讨论阶段。暴露假设，澄清灰色地带，在 CONTEXT.md 中捕获决策。当任务存在值得提前解决的模糊性时使用。
 
-**`--full` flag:** Enables plan-checking (max 2 iterations) and post-execution verification. Use when you want quality guarantees without full milestone ceremony.
+**`--full` 标志：** 启用计划检查（最多 2 次迭代）和执行后验证。当你想要质量保证但不需要完整的 milestone 仪式时使用。
 
-**`--research` flag:** Spawns a focused research agent before planning. Investigates implementation approaches, library options, and pitfalls for the task. Use when you're unsure of the best approach.
+**`--research` 标志：** 在规划前生成一个专注的研究 agent。调查实现方法、库选项和任务的陷阱。当你不确定最佳方法时使用。
 
-Flags are composable: `--discuss --research --full` gives discussion + research + plan-checking + verification.
+标志可组合：`--discuss --research --full` 提供讨论 + 研究 + 计划检查 + 验证。
 </objective>
 
 <execution_context>
@@ -38,10 +38,10 @@ Flags are composable: `--discuss --research --full` gives discussion + research 
 <context>
 $ARGUMENTS
 
-Context files are resolved inside the workflow (`init quick`) and delegated via `<files_to_read>` blocks.
+上下文文件在 workflow 内部解析（`init quick`），并通过 `<files_to_read>` 块委派。
 </context>
 
 <process>
-Execute the quick workflow from @~/.claude/get-shit-done/workflows/quick.md end-to-end.
-Preserve all workflow gates (validation, task description, planning, execution, state updates, commits).
+执行 quick workflow，来自 @~/.claude/get-shit-done/workflows/quick.md，端到端执行。
+保留所有 workflow 关卡（验证、任务描述、规划、执行、状态更新、提交）。
 </process>

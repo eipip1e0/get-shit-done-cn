@@ -1,7 +1,7 @@
 ---
 name: gsd:validate-phase
-description: Retroactively audit and fill Nyquist validation gaps for a completed phase
-argument-hint: "[phase number]"
+description: 回顾性审计并填补已完成 phase 的 Nyquist 验证差距
+argument-hint: "[phase 编号]"
 allowed-tools:
   - Read
   - Write
@@ -13,12 +13,12 @@ allowed-tools:
   - AskUserQuestion
 ---
 <objective>
-Audit Nyquist validation coverage for a completed phase. Three states:
-- (A) VALIDATION.md exists — audit and fill gaps
-- (B) No VALIDATION.md, SUMMARY.md exists — reconstruct from artifacts
-- (C) Phase not executed — exit with guidance
+审计已完成 phase 的 Nyquist 验证覆盖度。三种状态：
+- (A) VALIDATION.md 存在——审计并填补差距
+- (B) 无 VALIDATION.md，SUMMARY.md 存在——从产物重建
+- (C) Phase 未执行——带指导退出
 
-Output: updated VALIDATION.md + generated test files.
+输出：更新的 VALIDATION.md + 生成的测试文件。
 </objective>
 
 <execution_context>
@@ -26,10 +26,10 @@ Output: updated VALIDATION.md + generated test files.
 </execution_context>
 
 <context>
-Phase: $ARGUMENTS — optional, defaults to last completed phase.
+Phase: $ARGUMENTS——可选，默认为最后一个已完成的 phase。
 </context>
 
 <process>
-Execute @~/.claude/get-shit-done/workflows/validate-phase.md.
-Preserve all workflow gates.
+执行 @~/.claude/get-shit-done/workflows/validate-phase.md。
+保留所有 workflow 关卡。
 </process>

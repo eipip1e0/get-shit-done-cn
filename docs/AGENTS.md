@@ -1,17 +1,17 @@
-# GSD Agent Reference
+# GSD Agent 参考
 
-> All 18 specialized agents — roles, tools, spawn patterns, and relationships. For architecture context, see [Architecture](ARCHITECTURE.md).
+> 全部 18 个专业 agent —— 角色、工具、生成模式及关系。架构上下文请参阅 [架构](ARCHITECTURE.md)。
 
 ---
 
-## Overview
+## 概述
 
-GSD uses a multi-agent architecture where thin orchestrators (workflow files) spawn specialized agents with fresh context windows. Each agent has a focused role, limited tool access, and produces specific artifacts.
+GSD 使用多 agent 架构，其中轻量级 orchestrator（workflow 文件）会生成具有全新 context window 的专业 agent。每个 agent 有明确的角色、受限的工具访问权限，并产出特定的工件。
 
-### Agent Categories
+### Agent 分类
 
-| Category | Count | Agents |
-|----------|-------|--------|
+| 分类 | 数量 | Agents |
+|------|------|--------|
 | Researchers | 3 | project-researcher, phase-researcher, ui-researcher |
 | Analyzers | 2 | assumptions-analyzer, advisor-researcher |
 | Synthesizers | 1 | research-synthesizer |
@@ -26,379 +26,379 @@ GSD uses a multi-agent architecture where thin orchestrators (workflow files) sp
 
 ---
 
-## Agent Details
+## Agent 详情
 
 ### gsd-project-researcher
 
-**Role:** Researches domain ecosystem before roadmap creation.
+**角色：** 在创建 roadmap 之前研究领域生态。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:new-project`, `/gsd:new-milestone` |
-| **Parallelism** | 4 instances (stack, features, architecture, pitfalls) |
-| **Tools** | Read, Write, Bash, Grep, Glob, WebSearch, WebFetch, mcp (context7) |
-| **Model (balanced)** | Sonnet |
-| **Produces** | `.planning/research/STACK.md`, `FEATURES.md`, `ARCHITECTURE.md`, `PITFALLS.md` |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:new-project`, `/gsd:new-milestone` |
+| **并行度** | 4 个实例（stack、features、architecture、pitfalls） |
+| **工具** | Read, Write, Bash, Grep, Glob, WebSearch, WebFetch, mcp (context7) |
+| **模型（balanced）** | Sonnet |
+| **产出** | `.planning/research/STACK.md`, `FEATURES.md`, `ARCHITECTURE.md`, `PITFALLS.md` |
 
-**Capabilities:**
-- Web search for current ecosystem information
-- Context7 MCP integration for library documentation
-- Writes research documents directly to disk (reduces orchestrator context load)
+**能力：**
+- Web 搜索获取当前生态信息
+- Context7 MCP 集成获取库文档
+- 直接将研究文档写入磁盘（减少 orchestrator 上下文负载）
 
 ---
 
 ### gsd-phase-researcher
 
-**Role:** Researches how to implement a specific phase before planning.
+**角色：** 在规划之前研究如何实现特定 phase。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:plan-phase` |
-| **Parallelism** | 4 instances (same focus areas as project researcher) |
-| **Tools** | Read, Write, Bash, Grep, Glob, WebSearch, WebFetch, mcp (context7) |
-| **Model (balanced)** | Sonnet |
-| **Produces** | `{phase}-RESEARCH.md` |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:plan-phase` |
+| **并行度** | 4 个实例（与 project researcher 相同的关注领域） |
+| **工具** | Read, Write, Bash, Grep, Glob, WebSearch, WebFetch, mcp (context7) |
+| **模型（balanced）** | Sonnet |
+| **产出** | `{phase}-RESEARCH.md` |
 
-**Capabilities:**
-- Reads CONTEXT.md to focus research on user's decisions
-- Investigates implementation patterns for the specific phase domain
-- Detects test infrastructure for Nyquist validation mapping
+**能力：**
+- 读取 CONTEXT.md 以聚焦用户决策的研究
+- 调查特定 phase 领域的实现模式
+- 检测测试基础设施以进行 Nyquist 验证映射
 
 ---
 
 ### gsd-ui-researcher
 
-**Role:** Produces UI design contracts for frontend phases.
+**角色：** 为前端 phase 生成 UI 设计合约。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:ui-phase` |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Write, Bash, Grep, Glob, WebSearch, WebFetch, mcp (context7) |
-| **Model (balanced)** | Sonnet |
-| **Color** | `#E879F9` (fuchsia) |
-| **Produces** | `{phase}-UI-SPEC.md` |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:ui-phase` |
+| **并行度** | 单实例 |
+| **工具** | Read, Write, Bash, Grep, Glob, WebSearch, WebFetch, mcp (context7) |
+| **模型（balanced）** | Sonnet |
+| **颜色** | `#E879F9`（fuchsia） |
+| **产出** | `{phase}-UI-SPEC.md` |
 
-**Capabilities:**
-- Detects design system state (shadcn components.json, Tailwind config, existing tokens)
-- Offers shadcn initialization for React/Next.js/Vite projects
-- Asks only unanswered design contract questions
-- Enforces registry safety gate for third-party components
+**能力：**
+- 检测设计系统状态（shadcn components.json、Tailwind 配置、现有 tokens）
+- 为 React/Next.js/Vite 项目提供 shadcn 初始化
+- 仅询问未回答的设计合约问题
+- 对第三方组件强制执行 registry 安全门
 
 ---
 
 ### gsd-assumptions-analyzer
 
-**Role:** Deeply analyzes codebase for a phase and returns structured assumptions with evidence, confidence levels, and consequences if wrong.
+**角色：** 深入分析 phase 的代码库，返回包含证据、置信度及错误后果的结构化假设。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `discuss-phase-assumptions` workflow (when `workflow.discuss_mode = 'assumptions'`) |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Bash, Grep, Glob |
-| **Model (balanced)** | Sonnet |
-| **Color** | Cyan |
-| **Produces** | Structured assumptions with decision statements, evidence file paths, confidence levels |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `discuss-phase-assumptions` workflow（当 `workflow.discuss_mode = 'assumptions'` 时） |
+| **并行度** | 单实例 |
+| **工具** | Read, Bash, Grep, Glob |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Cyan |
+| **产出** | 包含决策声明、证据文件路径、置信度的结构化假设 |
 
-**Key behaviors:**
-- Reads ROADMAP.md phase description and prior CONTEXT.md files
-- Searches codebase for files related to the phase (components, patterns, similar features)
-- Reads 5-15 most relevant source files to form evidence-based assumptions
-- Classifies confidence: Confident (clear from code), Likely (reasonable inference), Unclear (could go multiple ways)
-- Flags topics that need external research (library compatibility, ecosystem best practices)
-- Output calibrated by tier: full_maturity (3-5 areas), standard (3-4), minimal_decisive (2-3)
+**关键行为：**
+- 读取 ROADMAP.md 的 phase 描述和先前的 CONTEXT.md 文件
+- 搜索与 phase 相关的代码库文件（组件、模式、类似功能）
+- 读取 5-15 个最相关的源文件以形成基于证据的假设
+- 分类置信度：Confident（代码明确）、Likely（合理推断）、Unclear（多种可能）
+- 标记需要外部研究的主题（库兼容性、生态最佳实践）
+- 按 tier 校准输出：full_maturity（3-5 个领域）、standard（3-4）、minimal_decisive（2-3）
 
 ---
 
 ### gsd-advisor-researcher
 
-**Role:** Researches a single gray area decision during discuss-phase advisor mode and returns a structured comparison table.
+**角色：** 在 discuss-phase 的 advisor 模式中研究单个灰色地带决策，返回结构化对比表。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `discuss-phase` workflow (when ADVISOR_MODE = true) |
-| **Parallelism** | Multiple instances (one per gray area) |
-| **Tools** | Read, Bash, Grep, Glob, WebSearch, WebFetch, mcp (context7) |
-| **Model (balanced)** | Sonnet |
-| **Color** | Cyan |
-| **Produces** | 5-column comparison table (Option / Pros / Cons / Complexity / Recommendation) with rationale paragraph |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `discuss-phase` workflow（当 ADVISOR_MODE = true 时） |
+| **并行度** | 多实例（每个灰色地带一个） |
+| **工具** | Read, Bash, Grep, Glob, WebSearch, WebFetch, mcp (context7) |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Cyan |
+| **产出** | 5 列对比表（选项 / 优点 / 缺点 / 复杂度 / 推荐）及推理段落 |
 
-**Key behaviors:**
-- Researches a single assigned gray area using Claude's knowledge, Context7, and web search
-- Produces genuinely viable options — no padding with filler alternatives
-- Complexity column uses impact surface + risk (never time estimates)
-- Recommendations are conditional ("Rec if X", "Rec if Y") — never single-winner ranking
-- Output calibrated by tier: full_maturity (3-5 options with maturity signals), standard (2-4), minimal_decisive (2 options, decisive recommendation)
+**关键行为：**
+- 使用 Claude 知识、Context7 和 Web 搜索研究单个指定的灰色地带
+- 产出真正可行的选项 —— 不用填充性替代方案凑数
+- 复杂度列使用影响面 + 风险（从不使用时间估算）
+- 推荐是条件性的（"如果 X 则推荐"、"如果 Y 则推荐"）—— 从不进行单一胜者排名
+- 按 tier 校准输出：full_maturity（3-5 个选项含成熟度信号）、standard（2-4）、minimal_decisive（2 个选项，果断推荐）
 
 ---
 
 ### gsd-research-synthesizer
 
-**Role:** Combines outputs from parallel researchers into a unified summary.
+**角色：** 将并行研究人员的输出合并为统一摘要。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:new-project` (after 4 researchers complete) |
-| **Parallelism** | Single instance (sequential after researchers) |
-| **Tools** | Read, Write, Bash |
-| **Model (balanced)** | Sonnet |
-| **Color** | Purple |
-| **Produces** | `.planning/research/SUMMARY.md` |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:new-project`（4 个 researcher 完成后） |
+| **并行度** | 单实例（researcher 完成后顺序执行） |
+| **工具** | Read, Write, Bash |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Purple |
+| **产出** | `.planning/research/SUMMARY.md` |
 
 ---
 
 ### gsd-planner
 
-**Role:** Creates executable phase plans with task breakdown, dependency analysis, and goal-backward verification.
+**角色：** 创建可执行的 phase 计划，含任务分解、依赖分析和目标逆向验证。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:plan-phase`, `/gsd:quick` |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Write, Bash, Glob, Grep, WebFetch, mcp (context7) |
-| **Model (balanced)** | Opus |
-| **Color** | Green |
-| **Produces** | `{phase}-{N}-PLAN.md` files |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:plan-phase`, `/gsd:quick` |
+| **并行度** | 单实例 |
+| **工具** | Read, Write, Bash, Glob, Grep, WebFetch, mcp (context7) |
+| **模型（balanced）** | Opus |
+| **颜色** | Green |
+| **产出** | `{phase}-{N}-PLAN.md` 文件 |
 
-**Key behaviors:**
-- Reads PROJECT.md, REQUIREMENTS.md, CONTEXT.md, RESEARCH.md
-- Creates 2-3 atomic task plans sized for single context windows
-- Uses XML structure with `<task>` elements
-- Includes `read_first` and `acceptance_criteria` sections
-- Groups plans into dependency waves
+**关键行为：**
+- 读取 PROJECT.md、REQUIREMENTS.md、CONTEXT.md、RESEARCH.md
+- 创建 2-3 个原子任务计划，大小适配单个 context window
+- 使用 XML 结构和 `<task>` 元素
+- 包含 `read_first` 和 `acceptance_criteria` 部分
+- 将计划分组为依赖波次
 
 ---
 
 ### gsd-roadmapper
 
-**Role:** Creates project roadmaps with phase breakdown and requirement mapping.
+**角色：** 创建项目 roadmap，含 phase 分解和需求映射。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:new-project` |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Write, Bash, Glob, Grep |
-| **Model (balanced)** | Sonnet |
-| **Color** | Purple |
-| **Produces** | `ROADMAP.md` |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:new-project` |
+| **并行度** | 单实例 |
+| **工具** | Read, Write, Bash, Glob, Grep |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Purple |
+| **产出** | `ROADMAP.md` |
 
-**Key behaviors:**
-- Maps requirements to phases (traceability)
-- Derives success criteria from requirements
-- Respects granularity setting for phase count
-- Validates coverage (every v1 requirement mapped to a phase)
+**关键行为：**
+- 将需求映射到 phase（可追溯性）
+- 从需求派生成功标准
+- 尊重粒度设置控制 phase 数量
+- 验证覆盖范围（每个 v1 需求都映射到一个 phase）
 
 ---
 
 ### gsd-executor
 
-**Role:** Executes GSD plans with atomic commits, deviation handling, and checkpoint protocols.
+**角色：** 执行 GSD 计划，含原子 commit、偏差处理和 checkpoint 协议。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:execute-phase`, `/gsd:quick` |
-| **Parallelism** | Multiple (parallel within waves, sequential across waves) |
-| **Tools** | Read, Write, Edit, Bash, Grep, Glob |
-| **Model (balanced)** | Sonnet |
-| **Color** | Yellow |
-| **Produces** | Code changes, git commits, `{phase}-{N}-SUMMARY.md` |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:execute-phase`, `/gsd:quick` |
+| **并行度** | 多个（wave 内并行，wave 间顺序） |
+| **工具** | Read, Write, Edit, Bash, Grep, Glob |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Yellow |
+| **产出** | 代码变更、git commit、`{phase}-{N}-SUMMARY.md` |
 
-**Key behaviors:**
-- Fresh 200K context window per plan
-- Follows XML task instructions precisely
-- Atomic git commit per completed task
-- Handles checkpoint types: auto, human-verify, decision, human-action
-- Reports deviations from plan in SUMMARY.md
-- Invokes node repair on verification failure
+**关键行为：**
+- 每个计划使用全新的 200K context window
+- 精确遵循 XML 任务指令
+- 每个完成的任务进行原子 git commit
+- 处理 checkpoint 类型：auto、human-verify、decision、human-action
+- 在 SUMMARY.md 中报告与计划的偏差
+- 验证失败时调用 node repair
 
 ---
 
 ### gsd-plan-checker
 
-**Role:** Verifies plans will achieve phase goals before execution.
+**角色：** 在执行前验证计划是否能达成 phase 目标。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:plan-phase` (verification loop, max 3 iterations) |
-| **Parallelism** | Single instance (iterative) |
-| **Tools** | Read, Bash, Glob, Grep |
-| **Model (balanced)** | Sonnet |
-| **Color** | Green |
-| **Produces** | PASS/FAIL verdict with specific feedback |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:plan-phase`（验证循环，最多 3 次迭代） |
+| **并行度** | 单实例（迭代式） |
+| **工具** | Read, Bash, Glob, Grep |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Green |
+| **产出** | PASS/FAIL 判定及具体反馈 |
 
-**8 Verification Dimensions:**
-1. Requirement coverage
-2. Task atomicity
-3. Dependency ordering
-4. File scope
-5. Verification commands
-6. Context fit
-7. Gap detection
-8. Nyquist compliance (when enabled)
+**8 个验证维度：**
+1. 需求覆盖
+2. 任务原子性
+3. 依赖排序
+4. 文件范围
+5. 验证命令
+6. 上下文适配
+7. 缺口检测
+8. Nyquist 合规（启用时）
 
 ---
 
 ### gsd-integration-checker
 
-**Role:** Verifies cross-phase integration and end-to-end flows.
+**角色：** 验证跨 phase 集成和端到端流程。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:audit-milestone` |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Bash, Grep, Glob |
-| **Model (balanced)** | Sonnet |
-| **Color** | Blue |
-| **Produces** | Integration verification report |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:audit-milestone` |
+| **并行度** | 单实例 |
+| **工具** | Read, Bash, Grep, Glob |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Blue |
+| **产出** | 集成验证报告 |
 
 ---
 
 ### gsd-ui-checker
 
-**Role:** Validates UI-SPEC.md design contracts against quality dimensions.
+**角色：** 根据质量维度验证 UI-SPEC.md 设计合约。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:ui-phase` (validation loop, max 2 iterations) |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Bash, Glob, Grep |
-| **Model (balanced)** | Sonnet |
-| **Color** | `#22D3EE` (cyan) |
-| **Produces** | BLOCK/FLAG/PASS verdict |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:ui-phase`（验证循环，最多 2 次迭代） |
+| **并行度** | 单实例 |
+| **工具** | Read, Bash, Glob, Grep |
+| **模型（balanced）** | Sonnet |
+| **颜色** | `#22D3EE`（cyan） |
+| **产出** | BLOCK/FLAG/PASS 判定 |
 
 ---
 
 ### gsd-verifier
 
-**Role:** Verifies phase goal achievement through goal-backward analysis.
+**角色：** 通过目标逆向分析验证 phase 目标达成情况。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:execute-phase` (after all executors complete) |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Write, Bash, Grep, Glob |
-| **Model (balanced)** | Sonnet |
-| **Color** | Green |
-| **Produces** | `{phase}-VERIFICATION.md` |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:execute-phase`（所有 executor 完成后） |
+| **并行度** | 单实例 |
+| **工具** | Read, Write, Bash, Grep, Glob |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Green |
+| **产出** | `{phase}-VERIFICATION.md` |
 
-**Key behaviors:**
-- Checks codebase against phase goals, not just task completion
-- PASS/FAIL with specific evidence
-- Logs issues for `/gsd:verify-work` to address
+**关键行为：**
+- 根据 phase 目标检查代码库，而非仅检查任务完成度
+- PASS/FAIL 配具体证据
+- 记录问题供 `/gsd:verify-work` 处理
 
 ---
 
 ### gsd-nyquist-auditor
 
-**Role:** Fills Nyquist validation gaps by generating tests.
+**角色：** 通过生成测试填补 Nyquist 验证缺口。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:validate-phase` |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Write, Edit, Bash, Grep, Glob |
-| **Model (balanced)** | Sonnet |
-| **Produces** | Test files, updated `VALIDATION.md` |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:validate-phase` |
+| **并行度** | 单实例 |
+| **工具** | Read, Write, Edit, Bash, Grep, Glob |
+| **模型（balanced）** | Sonnet |
+| **产出** | 测试文件、更新的 `VALIDATION.md` |
 
-**Key behaviors:**
-- Never modifies implementation code — only test files
-- Max 3 attempts per gap
-- Flags implementation bugs as escalations for user
+**关键行为：**
+- 永不修改实现代码 —— 仅修改测试文件
+- 每个缺口最多 3 次尝试
+- 将实现 bug 标记为需用户处理的升级事项
 
 ---
 
 ### gsd-ui-auditor
 
-**Role:** Retroactive 6-pillar visual audit of implemented frontend code.
+**角色：** 对已实现的前端代码进行回顾性 6 柱视觉审计。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:ui-review` |
-| **Parallelism** | Single instance |
-| **Tools** | Read, Write, Bash, Grep, Glob |
-| **Model (balanced)** | Sonnet |
-| **Color** | `#F472B6` (pink) |
-| **Produces** | `{phase}-UI-REVIEW.md` with scores |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:ui-review` |
+| **并行度** | 单实例 |
+| **工具** | Read, Write, Bash, Grep, Glob |
+| **模型（balanced）** | Sonnet |
+| **颜色** | `#F472B6`（pink） |
+| **产出** | `{phase}-UI-REVIEW.md` 及评分 |
 
-**6 Audit Pillars (scored 1-4):**
-1. Copywriting
-2. Visuals
-3. Color
-4. Typography
-5. Spacing
-6. Experience Design
+**6 个审计柱（1-4 分）：**
+1. 文案
+2. 视觉
+3. 颜色
+4. 排版
+5. 间距
+6. 体验设计
 
 ---
 
 ### gsd-codebase-mapper
 
-**Role:** Explores codebase and writes structured analysis documents.
+**角色：** 探索代码库并编写结构化分析文档。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:map-codebase` |
-| **Parallelism** | 4 instances (tech, architecture, quality, concerns) |
-| **Tools** | Read, Bash, Grep, Glob, Write |
-| **Model (balanced)** | Haiku |
-| **Color** | Cyan |
-| **Produces** | `.planning/codebase/*.md` (7 documents) |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:map-codebase` |
+| **并行度** | 4 个实例（tech、architecture、quality、concerns） |
+| **工具** | Read, Bash, Grep, Glob, Write |
+| **模型（balanced）** | Haiku |
+| **颜色** | Cyan |
+| **产出** | `.planning/codebase/*.md`（7 个文档） |
 
-**Key behaviors:**
-- Read-only exploration + structured output
-- Writes documents directly to disk
-- No reasoning required — pattern extraction from file contents
+**关键行为：**
+- 只读探索 + 结构化输出
+- 直接将文档写入磁盘
+- 无需推理 —— 从文件内容中提取模式
 
 ---
 
 ### gsd-debugger
 
-**Role:** Investigates bugs using scientific method with persistent state.
+**角色：** 使用科学方法调查 bug，具有持久化状态。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:debug`, `/gsd:verify-work` (for failures) |
-| **Parallelism** | Single instance (interactive) |
-| **Tools** | Read, Write, Edit, Bash, Grep, Glob, WebSearch |
-| **Model (balanced)** | Sonnet |
-| **Color** | Orange |
-| **Produces** | `.planning/debug/*.md`, knowledge-base updates |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:debug`, `/gsd:verify-work`（处理失败时） |
+| **并行度** | 单实例（交互式） |
+| **工具** | Read, Write, Edit, Bash, Grep, Glob, WebSearch |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Orange |
+| **产出** | `.planning/debug/*.md`、knowledge-base 更新 |
 
-**Debug Session Lifecycle:**
+**Debug 会话生命周期：**
 `gathering` → `investigating` → `fixing` → `verifying` → `awaiting_human_verify` → `resolved`
 
-**Key behaviors:**
-- Tracks hypotheses, evidence, and eliminated theories
-- State persists across context resets
-- Requires human verification before marking resolved
-- Appends to persistent knowledge base on resolution
-- Consults knowledge base on new sessions
+**关键行为：**
+- 跟踪假设、证据和已排除的理论
+- 状态在 context 重置后持久化
+- 标记为已解决前需要人工验证
+- 解决后追加到持久化 knowledge base
+- 新会话时查阅 knowledge base
 
 ---
 
 ### gsd-user-profiler
 
-**Role:** Analyzes session messages across 8 behavioral dimensions to produce a scored developer profile.
+**角色：** 跨 8 个行为维度分析会话消息，生成评分化的开发者画像。
 
-| Property | Value |
-|----------|-------|
-| **Spawned by** | `/gsd:profile-user` |
-| **Parallelism** | Single instance |
-| **Tools** | Read |
-| **Model (balanced)** | Sonnet |
-| **Color** | Magenta |
-| **Produces** | `USER-PROFILE.md`, `/gsd:dev-preferences`, `CLAUDE.md` profile section |
+| 属性 | 值 |
+|------|----|
+| **由谁生成** | `/gsd:profile-user` |
+| **并行度** | 单实例 |
+| **工具** | Read |
+| **模型（balanced）** | Sonnet |
+| **颜色** | Magenta |
+| **产出** | `USER-PROFILE.md`, `/gsd:dev-preferences`, `CLAUDE.md` 画像部分 |
 
-**Behavioral Dimensions:**
-Communication style, decision patterns, debugging approach, UX preferences, vendor choices, frustration triggers, learning style, explanation depth.
+**行为维度：**
+沟通风格、决策模式、调试方法、UX 偏好、技术选型、挫折触发点、学习风格、解释深度。
 
-**Key behaviors:**
-- Read-only agent — analyzes extracted session data, does not modify files
-- Produces scored dimensions with confidence levels and evidence citations
-- Questionnaire fallback when session history is unavailable
+**关键行为：**
+- 只读 agent —— 分析提取的会话数据，不修改文件
+- 产出带置信度和证据引用的评分明细
+- 当会话历史不可用时使用问卷回退方案
 
 ---
 
-## Agent Tool Permissions Summary
+## Agent 工具权限总结
 
 | Agent | Read | Write | Edit | Bash | Grep | Glob | WebSearch | WebFetch | MCP |
 |-------|------|-------|------|------|------|------|-----------|----------|-----|
@@ -421,8 +421,8 @@ Communication style, decision patterns, debugging approach, UX preferences, vend
 | debugger | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | |
 | user-profiler | ✓ | | | | | | | | |
 
-**Principle of Least Privilege:**
-- Checkers are read-only (no Write/Edit) — they evaluate, never modify
-- Researchers have web access — they need current ecosystem information
-- Executors have Edit — they modify code but not web access
-- Mappers have Write — they write analysis documents but not Edit (no code changes)
+**最小权限原则：**
+- Checkers 是只读的（无 Write/Edit）—— 它们评估，从不修改
+- Researchers 有 Web 访问 —— 它们需要当前生态信息
+- Executors 有 Edit —— 它们修改代码但无 Web 访问
+- Mappers 有 Write —— 它们编写分析文档但无 Edit（不修改代码）

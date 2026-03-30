@@ -1,6 +1,6 @@
 ---
 name: gsd:settings
-description: Configure GSD workflow toggles and model profile
+description: 配置 GSD workflow 开关和模型配置文件
 allowed-tools:
   - Read
   - Write
@@ -9,14 +9,14 @@ allowed-tools:
 ---
 
 <objective>
-Interactive configuration of GSD workflow agents and model profile via multi-question prompt.
+通过多问题提示交互式配置 GSD workflow agent 和模型配置文件。
 
-Routes to the settings workflow which handles:
-- Config existence ensuring
-- Current settings reading and parsing
-- Interactive 5-question prompt (model, research, plan_check, verifier, branching)
-- Config merging and writing
-- Confirmation display with quick command references
+路由到 settings workflow，该 workflow 处理以下内容：
+- 配置文件存在性确保
+- 当前设置读取和解析
+- 交互式 5 个问题的提示（模型、研究、plan_check、verifier、分支）
+- 配置合并和写入
+- 带快速命令引用的确认展示
 </objective>
 
 <execution_context>
@@ -24,13 +24,13 @@ Routes to the settings workflow which handles:
 </execution_context>
 
 <process>
-**Follow the settings workflow** from `@~/.claude/get-shit-done/workflows/settings.md`.
+**按照 settings workflow 执行**，来自 `@~/.claude/get-shit-done/workflows/settings.md`。
 
-The workflow handles all logic including:
-1. Config file creation with defaults if missing
-2. Current config reading
-3. Interactive settings presentation with pre-selection
-4. Answer parsing and config merging
-5. File writing
-6. Confirmation display
+该 workflow 处理所有逻辑，包括：
+1. 如果缺失则使用默认值创建配置文件
+2. 读取当前配置
+3. 带预选的交互式设置展示
+4. 答案解析和配置合并
+5. 文件写入
+6. 确认展示
 </process>

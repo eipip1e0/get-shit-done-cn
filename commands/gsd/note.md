@@ -1,7 +1,7 @@
 ---
 name: gsd:note
-description: Zero-friction idea capture. Append, list, or promote notes to todos.
-argument-hint: "<text> | list | promote <N> [--global]"
+description: 零摩擦想法捕获。追加、列出或将笔记提升为 todo。
+argument-hint: "<文本> | list | promote <N> [--global]"
 allowed-tools:
   - Read
   - Write
@@ -9,14 +9,14 @@ allowed-tools:
   - Grep
 ---
 <objective>
-Zero-friction idea capture — one Write call, one confirmation line.
+零摩擦想法捕获——一次 Write 调用，一行确认。
 
-Three subcommands:
-- **append** (default): Save a timestamped note file. No questions, no formatting.
-- **list**: Show all notes from project and global scopes.
-- **promote**: Convert a note into a structured todo.
+三个子命令：
+- **append**（默认）：保存带时间戳的笔记文件。不提问，不格式化。
+- **list**：显示项目和全局范围内的所有笔记。
+- **promote**：将笔记转换为结构化 todo。
 
-Runs inline — no Task, no AskUserQuestion, no Bash.
+内联运行——不使用 Task、AskUserQuestion、Bash。
 </objective>
 
 <execution_context>
@@ -29,6 +29,6 @@ $ARGUMENTS
 </context>
 
 <process>
-Execute the note workflow from @~/.claude/get-shit-done/workflows/note.md end-to-end.
-Capture the note, list notes, or promote to todo — depending on arguments.
+执行 note workflow，来自 @~/.claude/get-shit-done/workflows/note.md，端到端执行。
+根据参数捕获笔记、列出笔记或提升为 todo。
 </process>

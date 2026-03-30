@@ -1,6 +1,6 @@
 <purpose>
 
-Mark a shipped version (v1.0, v1.1, v2.0) as complete. Creates historical record in MILESTONES.md, performs full PROJECT.md evolution review, reorganizes ROADMAP.md with milestone groupings, and tags the release in git.
+标记已发布的版本（v1.0、v1.1、v2.0）为已完成。在 MILESTONES.md 中创建历史记录，执行完整的 PROJECT.md 演进审查，使用 milestone 分组重新组织 ROADMAP.md，并在 git 中标记发布。
 
 </purpose>
 
@@ -16,22 +16,22 @@ Mark a shipped version (v1.0, v1.1, v2.0) as complete. Creates historical record
 
 <archival_behavior>
 
-When a milestone completes:
+当 milestone 完成时：
 
-1. Extract full milestone details to `.planning/milestones/v[X.Y]-ROADMAP.md`
-2. Archive requirements to `.planning/milestones/v[X.Y]-REQUIREMENTS.md`
-3. Update ROADMAP.md — replace milestone details with one-line summary
-4. Delete REQUIREMENTS.md (fresh one for next milestone)
-5. Perform full PROJECT.md evolution review
-6. Offer to create next milestone inline
-7. Archive UI artifacts (`*-UI-SPEC.md`, `*-UI-REVIEW.md`) alongside other phase documents
-8. Clean up `.planning/ui-reviews/` screenshot files (binary assets, never archived)
+1. 将完整 milestone 详情提取到 `.planning/milestones/v[X.Y]-ROADMAP.md`
+2. 将需求归档到 `.planning/milestones/v[X.Y]-REQUIREMENTS.md`
+3. 更新 ROADMAP.md——用单行摘要替换 milestone 详情
+4. 删除 REQUIREMENTS.md（为下一个 milestone 准备新的）
+5. 执行完整的 PROJECT.md 演进审查
+6. 提供内联创建下一个 milestone 的选项
+7. 将 UI 产物（`*-UI-SPEC.md`、`*-UI-REVIEW.md`）与其他 phase 文档一起归档
+8. 清理 `.planning/ui-reviews/` 截图文件（二进制资产，从不归档）
 
-**Context Efficiency:** Archives keep ROADMAP.md constant-size and REQUIREMENTS.md milestone-scoped.
+**上下文效率：** 归档保持 ROADMAP.md 大小恒定和 REQUIREMENTS.md milestone 级范围。
 
-**ROADMAP archive** uses `templates/milestone-archive.md` — includes milestone header (status, phases, date), full phase details, milestone summary (decisions, issues, tech debt).
+**ROADMAP 归档**使用 `templates/milestone-archive.md`——包含 milestone 头部（状态、phases、日期）、完整 phase 详情、milestone 摘要（决策、问题、技术债务）。
 
-**REQUIREMENTS archive** contains all requirements marked complete with outcomes, traceability table with final status, notes on changed requirements.
+**REQUIREMENTS 归档**包含所有标记为已完成的需求及其结果、带有最终状态的追溯表、变更需求的说明。
 
 </archival_behavior>
 
@@ -39,92 +39,59 @@ When a milestone completes:
 
 <step name="verify_readiness">
 
-**Use `roadmap analyze` for comprehensive readiness check:**
+**使用 `roadmap analyze` 进行全面就绪检查：**
 
 ```bash
 ROADMAP=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" roadmap analyze)
 ```
 
-This returns all phases with plan/summary counts and disk status. Use this to verify:
-- Which phases belong to this milestone?
-- All phases complete (all plans have summaries)? Check `disk_status === 'complete'` for each.
-- `progress_percent` should be 100%.
+这返回所有 phases 的计划/摘要计数和磁盘状态。用此验证：
+- 哪些 phases 属于此 milestone？
+- 所有 phases 是否完成（所有计划都有摘要）？检查每个的 `disk_status === 'complete'`。
+- `progress_percent` 应为 100%。
 
-**Requirements completion check (REQUIRED before presenting):**
+**需求完成检查（展示前必需）：**
 
-Parse REQUIREMENTS.md traceability table:
-- Count total v1 requirements vs checked-off (`[x]`) requirements
-- Identify any non-Complete rows in the traceability table
+解析 REQUIREMENTS.md 追溯表：
+- 统计 v1 需求总数 vs 已勾选（`[x]`）的需求
+- 识别追溯表中任何非 Complete 的行
 
-Present:
-
-```
-Milestone: [Name, e.g., "v1.0 MVP"]
-
-Includes:
-- Phase 1: Foundation (2/2 plans complete)
-- Phase 2: Authentication (2/2 plans complete)
-- Phase 3: Core Features (3/3 plans complete)
-- Phase 4: Polish (1/1 plan complete)
-
-Total: {phase_count} phases, {total_plans} plans, all complete
-Requirements: {N}/{M} v1 requirements checked off
-```
-
-**If requirements incomplete** (N < M):
+展示：
 
 ```
-⚠ Unchecked Requirements:
+Milestone: [名称，如 "v1.0 MVP"]
 
-- [ ] {REQ-ID}: {description} (Phase {X})
-- [ ] {REQ-ID}: {description} (Phase {Y})
+包含：
+- Phase 1: Foundation（2/2 计划完成）
+- Phase 2: Authentication（2/2 计划完成）
+- Phase 3: Core Features（3/3 计划完成）
+- Phase 4: Polish（1/1 计划完成）
+
+总计：{phase_count} 个 phases，{total_plans} 个计划，全部完成
+需求：{N}/{M} v1 需求已勾选
 ```
 
-MUST present 3 options:
-1. **Proceed anyway** — mark milestone complete with known gaps
-2. **Run audit first** — `/gsd:audit-milestone` to assess gap severity
-3. **Abort** — return to development
-
-If user selects "Proceed anyway": note incomplete requirements in MILESTONES.md under `### Known Gaps` with REQ-IDs and descriptions.
-
-<config-check>
-
-```bash
-cat .planning/config.json 2>/dev/null || true
-```
-
-</config-check>
-
-<if mode="yolo">
+**如果需求未完成**（N < M）：
 
 ```
-⚡ Auto-approved: Milestone scope verification
-[Show breakdown summary without prompting]
-Proceeding to stats gathering...
+⚠ 未勾选的需求：
+
+- [ ] {REQ-ID}: {描述}（Phase {X}）
+- [ ] {REQ-ID}: {描述}（Phase {Y}）
 ```
 
-Proceed to gather_stats.
+必须提供 3 个选项：
+1. **仍然继续** — 标记 milestone 为完成，接受已知差距
+2. **先运行审计** — `/gsd:audit-milestone` 评估差距严重性
+3. **中止** — 返回开发
 
-</if>
-
-<if mode="interactive" OR="custom with gates.confirm_milestone_scope true">
-
-```
-Ready to mark this milestone as shipped?
-(yes / wait / adjust scope)
-```
-
-Wait for confirmation.
-- "adjust scope": Ask which phases to include.
-- "wait": Stop, user returns when ready.
-
-</if>
+如果用户选择"仍然继续"：在 MILESTONES.md 的 `### Known Gaps` 下记录未完成的需求及其 REQ-IDs 和描述。
 
 </step>
 
 <step name="gather_stats">
 
-Calculate milestone statistics:
+计算 milestone 统计数据：
 
 ```bash
 git log --oneline --grep="feat(" | head -20
@@ -134,305 +101,135 @@ git log --format="%ai" FIRST_COMMIT | tail -1
 git log --format="%ai" LAST_COMMIT | head -1
 ```
 
-Present:
+展示：
 
 ```
-Milestone Stats:
+Milestone 统计：
 - Phases: [X-Y]
-- Plans: [Z] total
-- Tasks: [N] total (from phase summaries)
-- Files modified: [M]
-- Lines of code: [LOC] [language]
-- Timeline: [Days] days ([Start] → [End])
-- Git range: feat(XX-XX) → feat(YY-YY)
+- 计划: [Z] 个总计
+- 任务: [N] 个总计（来自 phase 摘要）
+- 修改文件: [M]
+- 代码行数: [LOC] [语言]
+- 时间线: [Days] 天（[Start] → [End]）
+- Git 范围: feat(XX-XX) → feat(YY-YY)
 ```
 
 </step>
 
 <step name="extract_accomplishments">
 
-Extract one-liners from SUMMARY.md files using summary-extract:
+使用 summary-extract 从 SUMMARY.md 文件提取单行描述：
 
 ```bash
-# For each phase in milestone, extract one-liner
+# 对 milestone 中的每个 phase，提取单行描述
 for summary in .planning/phases/*-*/*-SUMMARY.md; do
   [ -e "$summary" ] || continue
   node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" summary-extract "$summary" --fields one_liner --pick one_liner
 done
 ```
 
-Extract 4-6 key accomplishments. Present:
+提取 4-6 个关键成就。展示：
 
 ```
-Key accomplishments for this milestone:
-1. [Achievement from phase 1]
-2. [Achievement from phase 2]
-3. [Achievement from phase 3]
-4. [Achievement from phase 4]
-5. [Achievement from phase 5]
+此 milestone 的关键成就：
+1. [来自 phase 1 的成就]
+2. [来自 phase 2 的成就]
+3. [来自 phase 3 的成就]
+4. [来自 phase 4 的成就]
+5. [来自 phase 5 的成就]
 ```
-
-</step>
-
-<step name="create_milestone_entry">
-
-**Note:** MILESTONES.md entry is now created automatically by `gsd-tools milestone complete` in the archive_milestone step. The entry includes version, date, phase/plan/task counts, and accomplishments extracted from SUMMARY.md files.
-
-If additional details are needed (e.g., user-provided "Delivered" summary, git range, LOC stats), add them manually after the CLI creates the base entry.
 
 </step>
 
 <step name="evolve_project_full_review">
 
-Full PROJECT.md evolution review at milestone completion.
+在 milestone 完成时进行完整的 PROJECT.md 演进审查。
 
-Read all phase summaries:
+读取所有 phase 摘要：
 
 ```bash
 cat .planning/phases/*-*/*-SUMMARY.md
 ```
 
-**Full review checklist:**
+**完整审查清单：**
 
-1. **"What This Is" accuracy:**
-   - Compare current description to what was built
-   - Update if product has meaningfully changed
+1. **"What This Is" 准确性：**
+   - 比较当前描述与实际构建的内容
+   - 如果产品有实质性变化则更新
 
-2. **Core Value check:**
-   - Still the right priority? Did shipping reveal a different core value?
-   - Update if the ONE thing has shifted
+2. **核心价值检查：**
+   - 仍是正确的优先级吗？发布是否揭示了不同的核心价值？
+   - 如果那个"一件事"已变化则更新
 
-3. **Requirements audit:**
+3. **需求审计：**
 
-   **Validated section:**
-   - All Active requirements shipped this milestone → Move to Validated
-   - Format: `- ✓ [Requirement] — v[X.Y]`
+   **已验证部分：**
+   - 本 milestone 发布的所有 Active 需求 → 移至 Validated
+   - 格式：`- ✓ [需求] — v[X.Y]`
 
-   **Active section:**
-   - Remove requirements moved to Validated
-   - Add new requirements for next milestone
-   - Keep unaddressed requirements
+   **Active 部分：**
+   - 移除已移至 Validated 的需求
+   - 为下一个 milestone 添加新需求
+   - 保留未处理的需求
 
-   **Out of Scope audit:**
-   - Review each item — reasoning still valid?
-   - Remove irrelevant items
-   - Add requirements invalidated during milestone
+   **Out of Scope 审计：**
+   - 审查每个项目——推理仍然有效吗？
+   - 移除不相关的项目
+   - 添加在 milestone 期间失效的需求
 
-4. **Context update:**
-   - Current codebase state (LOC, tech stack)
-   - User feedback themes (if any)
-   - Known issues or technical debt
+4. **上下文更新：**
+   - 当前代码库状态（LOC、技术栈）
+   - 用户反馈主题（如有）
+   - 已知问题或技术债务
 
-5. **Key Decisions audit:**
-   - Extract all decisions from milestone phase summaries
-   - Add to Key Decisions table with outcomes
-   - Mark ✓ Good, ⚠️ Revisit, or — Pending
+5. **关键决策审计：**
+   - 从 milestone phase 摘要中提取所有决策
+   - 添加到 Key Decisions 表并附结果
+   - 标记 ✓ Good、⚠️ Revisit 或 — Pending
 
-6. **Constraints check:**
-   - Any constraints changed during development? Update as needed
+6. **约束检查：**
+   - 开发期间是否有约束变更？按需更新
 
-Update PROJECT.md inline. Update "Last updated" footer:
+内联更新 PROJECT.md。更新 "Last updated" 页脚：
 
 ```markdown
 ---
-*Last updated: [date] after v[X.Y] milestone*
-```
-
-**Example full evolution (v1.0 → v1.1 prep):**
-
-Before:
-
-```markdown
-## What This Is
-
-A real-time collaborative whiteboard for remote teams.
-
-## Core Value
-
-Real-time sync that feels instant.
-
-## Requirements
-
-### Validated
-
-(None yet — ship to validate)
-
-### Active
-
-- [ ] Canvas drawing tools
-- [ ] Real-time sync < 500ms
-- [ ] User authentication
-- [ ] Export to PNG
-
-### Out of Scope
-
-- Mobile app — web-first approach
-- Video chat — use external tools
-```
-
-After v1.0:
-
-```markdown
-## What This Is
-
-A real-time collaborative whiteboard for remote teams with instant sync and drawing tools.
-
-## Core Value
-
-Real-time sync that feels instant.
-
-## Requirements
-
-### Validated
-
-- ✓ Canvas drawing tools — v1.0
-- ✓ Real-time sync < 500ms — v1.0 (achieved 200ms avg)
-- ✓ User authentication — v1.0
-
-### Active
-
-- [ ] Export to PNG
-- [ ] Undo/redo history
-- [ ] Shape tools (rectangles, circles)
-
-### Out of Scope
-
-- Mobile app — web-first approach, PWA works well
-- Video chat — use external tools
-- Offline mode — real-time is core value
-
-## Context
-
-Shipped v1.0 with 2,400 LOC TypeScript.
-Tech stack: Next.js, Supabase, Canvas API.
-Initial user testing showed demand for shape tools.
-```
-
-**Step complete when:**
-
-- [ ] "What This Is" reviewed and updated if needed
-- [ ] Core Value verified as still correct
-- [ ] All shipped requirements moved to Validated
-- [ ] New requirements added to Active for next milestone
-- [ ] Out of Scope reasoning audited
-- [ ] Context updated with current state
-- [ ] All milestone decisions added to Key Decisions
-- [ ] "Last updated" footer reflects milestone completion
-
-</step>
-
-<step name="reorganize_roadmap">
-
-Update `.planning/ROADMAP.md` — group completed milestone phases:
-
-```markdown
-# Roadmap: [Project Name]
-
-## Milestones
-
-- ✅ **v1.0 MVP** — Phases 1-4 (shipped YYYY-MM-DD)
-- 🚧 **v1.1 Security** — Phases 5-6 (in progress)
-- 📋 **v2.0 Redesign** — Phases 7-10 (planned)
-
-## Phases
-
-<details>
-<summary>✅ v1.0 MVP (Phases 1-4) — SHIPPED YYYY-MM-DD</summary>
-
-- [x] Phase 1: Foundation (2/2 plans) — completed YYYY-MM-DD
-- [x] Phase 2: Authentication (2/2 plans) — completed YYYY-MM-DD
-- [x] Phase 3: Core Features (3/3 plans) — completed YYYY-MM-DD
-- [x] Phase 4: Polish (1/1 plan) — completed YYYY-MM-DD
-
-</details>
-
-### 🚧 v[Next] [Name] (In Progress / Planned)
-
-- [ ] Phase 5: [Name] ([N] plans)
-- [ ] Phase 6: [Name] ([N] plans)
-
-## Progress
-
-| Phase             | Milestone | Plans Complete | Status      | Completed  |
-| ----------------- | --------- | -------------- | ----------- | ---------- |
-| 1. Foundation     | v1.0      | 2/2            | Complete    | YYYY-MM-DD |
-| 2. Authentication | v1.0      | 2/2            | Complete    | YYYY-MM-DD |
-| 3. Core Features  | v1.0      | 3/3            | Complete    | YYYY-MM-DD |
-| 4. Polish         | v1.0      | 1/1            | Complete    | YYYY-MM-DD |
-| 5. Security Audit | v1.1      | 0/1            | Not started | -          |
-| 6. Hardening      | v1.1      | 0/2            | Not started | -          |
+*最后更新：[date]，v[X.Y] milestone 之后*
 ```
 
 </step>
 
 <step name="archive_milestone">
 
-**Delegate archival to gsd-tools:**
+**委托归档给 gsd-tools：**
 
 ```bash
-ARCHIVE=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" milestone complete "v[X.Y]" --name "[Milestone Name]")
+ARCHIVE=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" milestone complete "v[X.Y]" --name "[Milestone 名称]")
 ```
 
-The CLI handles:
-- Creating `.planning/milestones/` directory
-- Archiving ROADMAP.md to `milestones/v[X.Y]-ROADMAP.md`
-- Archiving REQUIREMENTS.md to `milestones/v[X.Y]-REQUIREMENTS.md` with archive header
-- Moving audit file to milestones if it exists
-- Creating/appending MILESTONES.md entry with accomplishments from SUMMARY.md files
-- Updating STATE.md (status, last activity)
+CLI 处理：
+- 创建 `.planning/milestones/` 目录
+- 归档 ROADMAP.md 到 `milestones/v[X.Y]-ROADMAP.md`
+- 归档 REQUIREMENTS.md 到 `milestones/v[X.Y]-REQUIREMENTS.md`（含归档头）
+- 如果存在则移动审计文件到 milestones
+- 创建/追加 MILESTONES.md 条目（附 SUMMARY.md 中的成就）
+- 更新 STATE.md（状态、最后活动）
 
-Extract from result: `version`, `date`, `phases`, `plans`, `tasks`, `accomplishments`, `archived`.
+从结果提取：`version`、`date`、`phases`、`plans`、`tasks`、`accomplishments`、`archived`。
 
-Verify: `✅ Milestone archived to .planning/milestones/`
+**Phase 归档（可选）：** 归档完成后询问用户：
 
-**Phase archival (optional):** After archival completes, ask the user:
+AskUserQuestion(header="归档 Phases", question="将 phase 目录归档到 milestones/？", options: "是——移至 milestones/v[X.Y]-phases/" | "跳过——保留在原位")
 
-AskUserQuestion(header="Archive Phases", question="Archive phase directories to milestones/?", options: "Yes — move to milestones/v[X.Y]-phases/" | "Skip — keep phases in place")
-
-If "Yes": move phase directories to the milestone archive:
-```bash
-mkdir -p .planning/milestones/v[X.Y]-phases
-# For each phase directory in .planning/phases/:
-mv .planning/phases/{phase-dir} .planning/milestones/v[X.Y]-phases/
-```
-Verify: `✅ Phase directories archived to .planning/milestones/v[X.Y]-phases/`
-
-If "Skip": Phase directories remain in `.planning/phases/` as raw execution history. Use `/gsd:cleanup` later to archive retroactively.
-
-After archival, the AI still handles:
-- Reorganizing ROADMAP.md with milestone grouping (requires judgment)
-- Full PROJECT.md evolution review (requires understanding)
-- Deleting original ROADMAP.md and REQUIREMENTS.md
-- These are NOT fully delegated because they require AI interpretation of content
+如果"是"：移动 phase 目录到 milestone 归档。
 
 </step>
 
 <step name="reorganize_roadmap_and_delete_originals">
 
-After `milestone complete` has archived, reorganize ROADMAP.md with milestone groupings, then delete originals:
+归档后，使用 milestone 分组重新组织 ROADMAP.md，然后删除原始文件。
 
-**Reorganize ROADMAP.md** — group completed milestone phases:
-
-```markdown
-# Roadmap: [Project Name]
-
-## Milestones
-
-- ✅ **v1.0 MVP** — Phases 1-4 (shipped YYYY-MM-DD)
-- 🚧 **v1.1 Security** — Phases 5-6 (in progress)
-
-## Phases
-
-<details>
-<summary>✅ v1.0 MVP (Phases 1-4) — SHIPPED YYYY-MM-DD</summary>
-
-- [x] Phase 1: Foundation (2/2 plans) — completed YYYY-MM-DD
-- [x] Phase 2: Authentication (2/2 plans) — completed YYYY-MM-DD
-
-</details>
-```
-
-**Then delete originals:**
+**然后删除原始文件：**
 
 ```bash
 rm .planning/ROADMAP.md
@@ -443,276 +240,80 @@ rm .planning/REQUIREMENTS.md
 
 <step name="write_retrospective">
 
-**Append to living retrospective:**
+**追加到活的回顾文档：**
 
-Check for existing retrospective:
+检查现有回顾：
 ```bash
 ls .planning/RETROSPECTIVE.md 2>/dev/null || true
 ```
 
-**If exists:** Read the file, append new milestone section before the "## Cross-Milestone Trends" section.
+**如果存在：** 读取文件，在 "## Cross-Milestone Trends" 部分之前追加新的 milestone 部分。
 
-**If doesn't exist:** Create from template at `~/.claude/get-shit-done/templates/retrospective.md`.
+**如果不存在：** 从模板 `~/.claude/get-shit-done/templates/retrospective.md` 创建。
 
-**Gather retrospective data:**
-
-1. From SUMMARY.md files: Extract key deliverables, one-liners, tech decisions
-2. From VERIFICATION.md files: Extract verification scores, gaps found
-3. From UAT.md files: Extract test results, issues found
-4. From git log: Count commits, calculate timeline
-5. From the milestone work: Reflect on what worked and what didn't
-
-**Write the milestone section:**
-
-```markdown
-## Milestone: v{version} — {name}
-
-**Shipped:** {date}
-**Phases:** {phase_count} | **Plans:** {plan_count}
-
-### What Was Built
-{Extract from SUMMARY.md one-liners}
-
-### What Worked
-{Patterns that led to smooth execution}
-
-### What Was Inefficient
-{Missed opportunities, rework, bottlenecks}
-
-### Patterns Established
-{New conventions discovered during this milestone}
-
-### Key Lessons
-{Specific, actionable takeaways}
-
-### Cost Observations
-- Model mix: {X}% opus, {Y}% sonnet, {Z}% haiku
-- Sessions: {count}
-- Notable: {efficiency observation}
-```
-
-**Update cross-milestone trends:**
-
-If the "## Cross-Milestone Trends" section exists, update the tables with new data from this milestone.
-
-**Commit:**
+**提交：**
 ```bash
-node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: update retrospective for v${VERSION}" --files .planning/RETROSPECTIVE.md
+node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: 更新 v${VERSION} 的回顾" --files .planning/RETROSPECTIVE.md
 ```
-
-</step>
-
-<step name="update_state">
-
-Most STATE.md updates were handled by `milestone complete`, but verify and update remaining fields:
-
-**Project Reference:**
-
-```markdown
-## Project Reference
-
-See: .planning/PROJECT.md (updated [today])
-
-**Core value:** [Current core value from PROJECT.md]
-**Current focus:** [Next milestone or "Planning next milestone"]
-```
-
-**Accumulated Context:**
-- Clear decisions summary (full log in PROJECT.md)
-- Clear resolved blockers
-- Keep open blockers for next milestone
-
-</step>
-
-<step name="handle_branches">
-
-Check branching strategy and offer merge options.
-
-Use `init milestone-op` for context, or load config directly:
-
-```bash
-INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init execute-phase "1")
-if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
-```
-
-Extract `branching_strategy`, `phase_branch_template`, `milestone_branch_template`, and `commit_docs` from init JSON.
-
-**If "none":** Skip to git_tag.
-
-**For "phase" strategy:**
-
-```bash
-BRANCH_PREFIX=$(echo "$PHASE_BRANCH_TEMPLATE" | sed 's/{.*//')
-PHASE_BRANCHES=$(git branch --list "${BRANCH_PREFIX}*" 2>/dev/null | sed 's/^\*//' | tr -d ' ')
-```
-
-**For "milestone" strategy:**
-
-```bash
-BRANCH_PREFIX=$(echo "$MILESTONE_BRANCH_TEMPLATE" | sed 's/{.*//')
-MILESTONE_BRANCH=$(git branch --list "${BRANCH_PREFIX}*" 2>/dev/null | sed 's/^\*//' | tr -d ' ' | head -1)
-```
-
-**If no branches found:** Skip to git_tag.
-
-**If branches exist:**
-
-```
-## Git Branches Detected
-
-Branching strategy: {phase/milestone}
-Branches: {list}
-
-Options:
-1. **Merge to main** — Merge branch(es) to main
-2. **Delete without merging** — Already merged or not needed
-3. **Keep branches** — Leave for manual handling
-```
-
-AskUserQuestion with options: Squash merge (Recommended), Merge with history, Delete without merging, Keep branches.
-
-**Squash merge:**
-
-```bash
-CURRENT_BRANCH=$(git branch --show-current)
-git checkout main
-
-if [ "$BRANCHING_STRATEGY" = "phase" ]; then
-  for branch in $PHASE_BRANCHES; do
-    git merge --squash "$branch"
-    # Strip .planning/ from staging if commit_docs is false
-    if [ "$COMMIT_DOCS" = "false" ]; then
-      git reset HEAD .planning/ 2>/dev/null || true
-    fi
-    git commit -m "feat: $branch for v[X.Y]"
-  done
-fi
-
-if [ "$BRANCHING_STRATEGY" = "milestone" ]; then
-  git merge --squash "$MILESTONE_BRANCH"
-  # Strip .planning/ from staging if commit_docs is false
-  if [ "$COMMIT_DOCS" = "false" ]; then
-    git reset HEAD .planning/ 2>/dev/null || true
-  fi
-  git commit -m "feat: $MILESTONE_BRANCH for v[X.Y]"
-fi
-
-git checkout "$CURRENT_BRANCH"
-```
-
-**Merge with history:**
-
-```bash
-CURRENT_BRANCH=$(git branch --show-current)
-git checkout main
-
-if [ "$BRANCHING_STRATEGY" = "phase" ]; then
-  for branch in $PHASE_BRANCHES; do
-    git merge --no-ff --no-commit "$branch"
-    # Strip .planning/ from staging if commit_docs is false
-    if [ "$COMMIT_DOCS" = "false" ]; then
-      git reset HEAD .planning/ 2>/dev/null || true
-    fi
-    git commit -m "Merge branch '$branch' for v[X.Y]"
-  done
-fi
-
-if [ "$BRANCHING_STRATEGY" = "milestone" ]; then
-  git merge --no-ff --no-commit "$MILESTONE_BRANCH"
-  # Strip .planning/ from staging if commit_docs is false
-  if [ "$COMMIT_DOCS" = "false" ]; then
-    git reset HEAD .planning/ 2>/dev/null || true
-  fi
-  git commit -m "Merge branch '$MILESTONE_BRANCH' for v[X.Y]"
-fi
-
-git checkout "$CURRENT_BRANCH"
-```
-
-**Delete without merging:**
-
-```bash
-if [ "$BRANCHING_STRATEGY" = "phase" ]; then
-  for branch in $PHASE_BRANCHES; do
-    git branch -d "$branch" 2>/dev/null || git branch -D "$branch"
-  done
-fi
-
-if [ "$BRANCHING_STRATEGY" = "milestone" ]; then
-  git branch -d "$MILESTONE_BRANCH" 2>/dev/null || git branch -D "$MILESTONE_BRANCH"
-fi
-```
-
-**Keep branches:** Report "Branches preserved for manual handling"
 
 </step>
 
 <step name="git_tag">
 
-Create git tag:
+创建 git 标签：
 
 ```bash
-git tag -a v[X.Y] -m "v[X.Y] [Name]
+git tag -a v[X.Y] -m "v[X.Y] [名称]
 
-Delivered: [One sentence]
+交付：[一句话]
 
-Key accomplishments:
-- [Item 1]
-- [Item 2]
-- [Item 3]
+关键成就：
+- [项 1]
+- [项 2]
+- [项 3]
 
-See .planning/MILESTONES.md for full details."
+详见 .planning/MILESTONES.md。"
 ```
 
-Confirm: "Tagged: v[X.Y]"
-
-Ask: "Push tag to remote? (y/n)"
-
-If yes:
-```bash
-git push origin v[X.Y]
-```
+询问："推送标签到远程？(y/n)"
 
 </step>
 
 <step name="git_commit_milestone">
 
-Commit milestone completion.
+提交 milestone 完成。
 
 ```bash
-node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "chore: complete v[X.Y] milestone" --files .planning/milestones/v[X.Y]-ROADMAP.md .planning/milestones/v[X.Y]-REQUIREMENTS.md .planning/milestones/v[X.Y]-MILESTONE-AUDIT.md .planning/MILESTONES.md .planning/PROJECT.md .planning/STATE.md
+node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "chore: 完成 v[X.Y] milestone" --files .planning/milestones/v[X.Y]-ROADMAP.md .planning/milestones/v[X.Y]-REQUIREMENTS.md .planning/MILESTONES.md .planning/PROJECT.md .planning/STATE.md
 ```
-```
-
-Confirm: "Committed: chore: complete v[X.Y] milestone"
 
 </step>
 
 <step name="offer_next">
 
 ```
-✅ Milestone v[X.Y] [Name] complete
+✅ Milestone v[X.Y] [名称] 已完成
 
-Shipped:
-- [N] phases ([M] plans, [P] tasks)
-- [One sentence of what shipped]
+已发布：
+- [N] 个 phases（[M] 个计划，[P] 个任务）
+- [一句话描述发布了什么]
 
-Archived:
+已归档：
 - milestones/v[X.Y]-ROADMAP.md
 - milestones/v[X.Y]-REQUIREMENTS.md
 
-Summary: .planning/MILESTONES.md
-Tag: v[X.Y]
+摘要：.planning/MILESTONES.md
+标签：v[X.Y]
 
 ---
 
-## ▶ Next Up
+## ▶ 下一步
 
-**Start Next Milestone** — questioning → research → requirements → roadmap
+**开始下一个 Milestone** — 提问 → 研究 → 需求 → roadmap
 
 `/gsd:new-milestone`
 
-<sub>`/clear` first → fresh context window</sub>
+<sub>先 `/clear` → 刷新上下文窗口</sub>
 
 ---
 ```
@@ -723,45 +324,35 @@ Tag: v[X.Y]
 
 <milestone_naming>
 
-**Version conventions:**
-- **v1.0** — Initial MVP
-- **v1.1, v1.2** — Minor updates, new features, fixes
-- **v2.0, v3.0** — Major rewrites, breaking changes, new direction
+**版本约定：**
+- **v1.0** — 初始 MVP
+- **v1.1、v1.2** — 小更新、新功能、修复
+- **v2.0、v3.0** — 重大重写、破坏性变更、新方向
 
-**Names:** Short 1-2 words (v1.0 MVP, v1.1 Security, v1.2 Performance, v2.0 Redesign).
+**名称：** 简短 1-2 个词（v1.0 MVP、v1.1 Security、v1.2 Performance、v2.0 Redesign）。
 
 </milestone_naming>
 
-<what_qualifies>
-
-**Create milestones for:** Initial release, public releases, major feature sets shipped, before archiving planning.
-
-**Don't create milestones for:** Every phase completion (too granular), work in progress, internal dev iterations (unless truly shipped).
-
-Heuristic: "Is this deployed/usable/shipped?" If yes → milestone. If no → keep working.
-
-</what_qualifies>
-
 <success_criteria>
 
-Milestone completion is successful when:
+Milestone 完成在以下情况成功：
 
-- [ ] MILESTONES.md entry created with stats and accomplishments
-- [ ] PROJECT.md full evolution review completed
-- [ ] All shipped requirements moved to Validated in PROJECT.md
-- [ ] Key Decisions updated with outcomes
-- [ ] ROADMAP.md reorganized with milestone grouping
-- [ ] Roadmap archive created (milestones/v[X.Y]-ROADMAP.md)
-- [ ] Requirements archive created (milestones/v[X.Y]-REQUIREMENTS.md)
-- [ ] REQUIREMENTS.md deleted (fresh for next milestone)
-- [ ] STATE.md updated with fresh project reference
-- [ ] Git tag created (v[X.Y])
-- [ ] Milestone commit made (includes archive files and deletion)
-- [ ] Requirements completion checked against REQUIREMENTS.md traceability table
-- [ ] Incomplete requirements surfaced with proceed/audit/abort options
-- [ ] Known gaps recorded in MILESTONES.md if user proceeded with incomplete requirements
-- [ ] RETROSPECTIVE.md updated with milestone section
-- [ ] Cross-milestone trends updated
-- [ ] User knows next step (/gsd:new-milestone)
+- [ ] 已创建包含统计数据和成就的 MILESTONES.md 条目
+- [ ] 已完成 PROJECT.md 完整演进审查
+- [ ] 所有已发布的需求已在 PROJECT.md 中移至 Validated
+- [ ] Key Decisions 已更新结果
+- [ ] ROADMAP.md 已使用 milestone 分组重新组织
+- [ ] 已创建 roadmap 归档（milestones/v[X.Y]-ROADMAP.md）
+- [ ] 已创建需求归档（milestones/v[X.Y]-REQUIREMENTS.md）
+- [ ] 已删除 REQUIREMENTS.md（为下一个 milestone 准备新的）
+- [ ] STATE.md 已更新新的项目引用
+- [ ] 已创建 git 标签（v[X.Y]）
+- [ ] 已提交 milestone（包含归档文件和删除）
+- [ ] 已对照 REQUIREMENTS.md 追溯表检查需求完成情况
+- [ ] 未完成的需求已展示继续/审计/中止选项
+- [ ] 如果用户带着未完成需求继续，已知差距已记录在 MILESTONES.md 中
+- [ ] RETROSPECTIVE.md 已更新 milestone 部分
+- [ ] 跨 milestone 趋势已更新
+- [ ] 用户知道下一步（/gsd:new-milestone）
 
 </success_criteria>

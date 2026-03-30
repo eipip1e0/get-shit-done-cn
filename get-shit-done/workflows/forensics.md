@@ -25,7 +25,7 @@ Record the problem description for the report.
 
 Collect data from all available sources. Missing sources are fine — adapt to what exists.
 
-### 2a. Git History
+### 2a. Git 历史
 
 ```bash
 # Recent commits (last 30)
@@ -47,19 +47,19 @@ Record:
 - Most-edited files (potential stuck-loop indicator)
 - Uncommitted changes (potential crash/interruption indicator)
 
-### 2b. Planning State
+### 2b. 规划状态
 
 Read these files if they exist:
 - `.planning/STATE.md` — current milestone, phase, progress, blockers, last session
 - `.planning/ROADMAP.md` — phase list with status
 - `.planning/config.json` — workflow configuration
 
-Extract:
+提取：
 - Current phase and its status
 - Last recorded session stop point
 - Any blockers or flags
 
-### 2c. Phase Artifacts
+### 2c. Phase 产物
 
 For each phase directory in `.planning/phases/*/`:
 
@@ -76,12 +76,12 @@ For each phase, check which artifacts exist:
 
 Track: which phases have complete artifact sets vs gaps.
 
-### 2d. Session Reports
+### 2d. Session 报告
 
 Read `.planning/reports/SESSION_REPORT.md` if it exists — extract last session outcomes,
 work completed, token estimates.
 
-### 2e. Git Worktree State
+### 2e. Git Worktree 状态
 
 ```bash
 git worktree list
@@ -93,7 +93,7 @@ Check for orphaned worktrees (from crashed agents).
 
 Evaluate the gathered evidence against these anomaly patterns:
 
-### Stuck Loop Detection
+### 卡住循环检测
 
 **Signal:** Same file appears in 3+ consecutive commits within a short time window.
 
@@ -106,7 +106,7 @@ Parse commit boundaries. If any file appears in 3+ consecutive commits, flag as:
 - **Confidence HIGH** if the commit messages are similar (e.g., "fix:", "fix:", "fix:" on same file)
 - **Confidence MEDIUM** if the file appears frequently but commit messages vary
 
-### Missing Artifact Detection
+### 缺失产物检测
 
 **Signal:** Phase appears complete (has commits, is past in roadmap) but lacks expected artifacts.
 
@@ -115,7 +115,7 @@ For each phase that should be complete:
 - SUMMARY.md missing → phase was not properly closed
 - VERIFICATION.md missing → quality check was skipped
 
-### Abandoned Work Detection
+### 放弃ed Work Detection
 
 **Signal:** Large gap between last commit and current time, with STATE.md showing mid-execution.
 
@@ -127,7 +127,7 @@ git log -1 --format="%ai"
 If STATE.md shows an active phase but the last commit is >2 hours old and there are
 uncommitted changes, flag as potential abandonment or crash.
 
-### Crash/Interruption Detection
+### 崩溃/中断检测
 
 **Signal:** Uncommitted changes + STATE.md shows mid-execution + orphaned worktrees.
 
@@ -136,7 +136,7 @@ Combine:
 - STATE.md has an active execution entry
 - `git worktree list` shows worktrees beyond the main one
 
-### Scope Drift Detection
+### 范围漂移检测
 
 **Signal:** Recent commits touch files outside the current phase's expected scope.
 
@@ -144,7 +144,7 @@ Read the current phase PLAN.md to determine expected file paths. Compare against
 files actually modified in recent commits. Flag any files that are clearly outside
 the phase's domain.
 
-### Test Regression Detection
+### 测试回归检测
 
 **Signal:** Commit messages containing "fix test", "revert", or re-commits of test files.
 
@@ -256,7 +256,7 @@ gh issue create \
   --body "{formatted findings from report}"
 ```
 
-## Step 8: Update STATE.md
+## Step 8: 更新 STATE.md
 
 ```bash
 gsd-tools.cjs state record-session \

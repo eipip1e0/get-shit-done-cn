@@ -1,6 +1,6 @@
 ---
 name: gsd:manager
-description: Interactive command center for managing multiple phases from one terminal
+description: 从一个终端管理多个 phase 的交互式指挥中心
 allowed-tools:
   - Read
   - Write
@@ -11,15 +11,15 @@ allowed-tools:
   - Task
 ---
 <objective>
-Single-terminal command center for managing a milestone. Shows a dashboard of all phases with visual status indicators, recommends optimal next actions, and dispatches work — discuss runs inline, plan/execute run as background agents.
+单终端指挥中心，用于管理一个 milestone。显示所有 phase 的仪表板，带视觉状态指示器，推荐最佳下一步操作，并分发工作——discuss 内联运行，plan/execute 作为后台 agent 运行。
 
-Designed for power users who want to parallelize work across phases from one terminal: discuss a phase while another plans or executes in the background.
+为希望从一个终端跨 phase 并行工作的高级用户设计：在讨论一个 phase 的同时，另一个 phase 在后台规划或执行。
 
-**Creates/Updates:**
-- No files created directly — dispatches to existing GSD commands via Skill() and background Task agents.
-- Reads `.planning/STATE.md`, `.planning/ROADMAP.md`, phase directories for status.
+**创建/更新：**
+- 不直接创建文件——通过 Skill() 和后台 Task agent 分发到现有 GSD 命令。
+- 读取 `.planning/STATE.md`、`.planning/ROADMAP.md`、phase 目录以获取状态。
 
-**After:** User exits when done managing, or all phases complete and milestone lifecycle is suggested.
+**之后：** 用户管理完成后退出，或所有 phase 完成后建议 milestone 生命周期。
 </objective>
 
 <execution_context>
@@ -28,12 +28,12 @@ Designed for power users who want to parallelize work across phases from one ter
 </execution_context>
 
 <context>
-No arguments required. Requires an active milestone with ROADMAP.md and STATE.md.
+无需参数。需要一个包含 ROADMAP.md 和 STATE.md 的活跃 milestone。
 
-Project context, phase list, dependencies, and recommendations are resolved inside the workflow using `gsd-tools.cjs init manager`. No upfront context loading needed.
+项目上下文、phase 列表、依赖和推荐在 workflow 内部使用 `gsd-tools.cjs init manager` 解析。无需预先加载上下文。
 </context>
 
 <process>
-Execute the manager workflow from @~/.claude/get-shit-done/workflows/manager.md end-to-end.
-Maintain the dashboard refresh loop until the user exits or all phases complete.
+执行 manager workflow，来自 @~/.claude/get-shit-done/workflows/manager.md，端到端执行。
+维护仪表板刷新循环，直到用户退出或所有 phase 完成。
 </process>

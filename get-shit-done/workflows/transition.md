@@ -1,12 +1,12 @@
 <internal_workflow>
 
-**This is an INTERNAL workflow — NOT a user-facing command.**
+**这是内部 workflow — 不是用户面向的命令。**
 
-There is no `/gsd:transition` command. This workflow is invoked automatically by
+不存在 `/gsd:transition` 命令。 This workflow is invoked automatically by
 `execute-phase` during auto-advance, or inline by the orchestrator after phase
-verification. Users should never be told to run `/gsd:transition`.
+verification. 永远不应告诉用户运行 `/gsd:transition`。
 
-**Valid user commands for phase progression:**
+**phase 推进的有效用户命令：**
 - `/gsd:discuss-phase {N}` — discuss a phase before planning
 - `/gsd:plan-phase {N}` — plan a phase
 - `/gsd:execute-phase {N}` — execute a phase
@@ -28,9 +28,9 @@ verification. Users should never be told to run `/gsd:transition`.
 
 <purpose>
 
-Mark current phase complete and advance to next. This is the natural point where progress tracking and PROJECT.md evolution happen.
+标记当前 phase 完成并前进到下一个。 这是进度跟踪和 PROJECT.md 演进发生的自然节点。
 
-"Planning next phase" = "current phase is done"
+"规划下一个 phase" = "当前 phase 已完成"
 
 </purpose>
 
@@ -38,33 +38,33 @@ Mark current phase complete and advance to next. This is the natural point where
 
 <step name="load_project_state" priority="first">
 
-Before transition, read project state:
+转换前，读取项目状态：
 
 ```bash
 cat .planning/STATE.md 2>/dev/null || true
 cat .planning/PROJECT.md 2>/dev/null || true
 ```
 
-Parse current position to verify we're transitioning the right phase.
+解析当前位置以验证我们正在转换正确的 phase。
 Note accumulated context that may need updating after transition.
 
 </step>
 
 <step name="verify_completion">
 
-Check current phase has all plan summaries:
+检查当前 phase 有所有计划摘要：
 
 ```bash
 (ls .planning/phases/XX-current/*-PLAN.md 2>/dev/null || true) | sort
 (ls .planning/phases/XX-current/*-SUMMARY.md 2>/dev/null || true) | sort
 ```
 
-**Verification logic:**
+**验证逻辑：**
 
-- Count PLAN files
-- Count SUMMARY files
-- If counts match: all plans complete
-- If counts don't match: incomplete
+- 统计 PLAN 文件
+- 统计 SUMMARY 文件
+- 如果计数匹配：所有计划完成
+- 如果计数不匹配：未完成
 
 <config-check>
 
@@ -74,7 +74,7 @@ cat .planning/config.json 2>/dev/null || true
 
 </config-check>
 
-**Check for verification debt in this phase:**
+**检查此 phase 中的验证债务：**
 
 ```bash
 # Count outstanding items in current phase
@@ -115,7 +115,7 @@ Proceed directly to cleanup_handoff step.
 
 <if mode="interactive" OR="custom with gates.confirm_transition true">
 
-Ask: "Phase [X] complete — all [Y] plans finished. Ready to mark done and move to Phase [X+1]?"
+问： "Phase [X] complete — all [Y] plans finished. 准备标记完成并移动到 Phase [X+1]？"
 
 Wait for confirmation before proceeding.
 
@@ -148,25 +148,25 @@ Wait for user decision.
 
 <step name="cleanup_handoff">
 
-Check for lingering handoffs:
+检查残留的交接：
 
 ```bash
 ls .planning/phases/XX-current/.continue-here*.md 2>/dev/null || true
 ```
 
-If found, delete them — phase is complete, handoffs are stale.
+如果找到，删除它们——phase 已完成，交接已过时。
 
 </step>
 
 <step name="update_roadmap_and_state">
 
-**Delegate ROADMAP.md and STATE.md updates to gsd-tools:**
+**将 ROADMAP.md 和 STATE.md 更新委托给 gsd-tools：**
 
 ```bash
 TRANSITION=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase complete "${current_phase}")
 ```
 
-The CLI handles:
+CLI 处理：
 - Marking the phase checkbox as `[x]` complete with today's date
 - Updating plan count to final (e.g., "3/3 plans complete")
 - Updating the Progress table (Status → Complete, adding date)
@@ -375,7 +375,7 @@ Resume file: None
 
 <step name="offer_next_phase">
 
-**MANDATORY: Verify milestone status before presenting next steps.**
+**必需：展示下一步前验证 milestone 状态。**
 
 **Use the transition result from `gsd-tools phase complete`:**
 
@@ -629,7 +629,7 @@ Exit skill and invoke SlashCommand("/gsd:complete-milestone {version} ${GSD_WS}"
 </process>
 
 <implicit_tracking>
-Progress tracking is IMPLICIT: planning phase N implies phases 1-(N-1) complete. No separate progress step—forward motion IS progress.
+进度跟踪是隐式的：规划 phase N 意味着 phases 1-(N-1) 完成。 无单独的进度步骤——前进就是进度。
 </implicit_tracking>
 
 <partial_completion>

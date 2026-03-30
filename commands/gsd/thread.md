@@ -1,7 +1,7 @@
 ---
 name: gsd:thread
-description: Manage persistent context threads for cross-session work
-argument-hint: [name | description]
+description: 管理跨会话工作的持久上下文 thread
+argument-hint: [名称 | 描述]
 allowed-tools:
   - Read
   - Write
@@ -9,119 +9,117 @@ allowed-tools:
 ---
 
 <objective>
-Create, list, or resume persistent context threads. Threads are lightweight
-cross-session knowledge stores for work that spans multiple sessions but
-doesn't belong to any specific phase.
+创建、列出或恢复持久上下文 thread。Thread 是轻量级的
+跨会话知识存储，用于跨多个会话但
+不属于任何特定 phase 的工作。
 </objective>
 
 <process>
 
-**Parse $ARGUMENTS to determine mode:**
+**解析 $ARGUMENTS 以确定模式：**
 
 <mode_list>
-**If no arguments or $ARGUMENTS is empty:**
+**如果无参数或 $ARGUMENTS 为空：**
 
-List all threads:
+列出所有 thread：
 ```bash
 ls .planning/threads/*.md 2>/dev/null
 ```
 
-For each thread, read the first few lines to show title and status:
+对于每个 thread，读取前几行以展示标题和状态：
 ```
-## Active Threads
+## 活跃 Thread
 
-| Thread | Status | Last Updated |
-|--------|--------|-------------|
+| Thread | 状态 | 最后更新 |
+|--------|------|---------|
 | fix-deploy-key-auth | OPEN | 2026-03-15 |
 | pasta-tcp-timeout | RESOLVED | 2026-03-12 |
 | perf-investigation | IN PROGRESS | 2026-03-17 |
 ```
 
-If no threads exist, show:
+如果不存在 thread，显示：
 ```
-No threads found. Create one with: /gsd:thread <description>
+未找到 thread。使用以下命令创建：/gsd:thread <描述>
 ```
 </mode_list>
 
 <mode_resume>
-**If $ARGUMENTS matches an existing thread name (file exists):**
+**如果 $ARGUMENTS 匹配已有的 thread 名称（文件存在）：**
 
-Resume the thread — load its context into the current session:
+恢复 thread——将其上下文加载到当前会话：
 ```bash
 cat ".planning/threads/${THREAD_NAME}.md"
 ```
 
-Display the thread content and ask what the user wants to work on next.
-Update the thread's status to `IN PROGRESS` if it was `OPEN`.
+展示 thread 内容并询问用户下一步要处理什么。
+如果 thread 状态为 `OPEN`，则更新为 `IN PROGRESS`。
 </mode_resume>
 
 <mode_create>
-**If $ARGUMENTS is a new description (no matching thread file):**
+**如果 $ARGUMENTS 是新描述（无匹配的 thread 文件）：**
 
-Create a new thread:
+创建新 thread：
 
-1. Generate slug from description:
+1. 从描述生成 slug：
    ```bash
    SLUG=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" generate-slug "$ARGUMENTS")
    ```
 
-2. Create the threads directory if needed:
+2. 如果需要，创建 threads 目录：
    ```bash
    mkdir -p .planning/threads
    ```
 
-3. Write the thread file:
+3. 写入 thread 文件：
    ```bash
    cat > ".planning/threads/${SLUG}.md" << 'EOF'
-   # Thread: {description}
+   # Thread: {描述}
 
-   ## Status: OPEN
+   ## 状态: OPEN
 
-   ## Goal
+   ## 目标
 
-   {description}
+   {描述}
 
-   ## Context
+   ## 上下文
 
-   *Created from conversation on {today's date}.*
+   *创建于 {今天的日期} 的会话。*
 
-   ## References
+   ## 参考
 
-   - *(add links, file paths, or issue numbers)*
+   - *（添加链接、文件路径或 issue 编号）*
 
-   ## Next Steps
+   ## 后续步骤
 
-   - *(what the next session should do first)*
+   - *（下一个会话应首先做什么）*
    EOF
    ```
 
-4. If there's relevant context in the current conversation (code snippets,
-   error messages, investigation results), extract and add it to the Context
-   section.
+4. 如果当前会话中有相关上下文（代码片段、错误消息、调查结果），提取并添加到上下文部分。
 
-5. Commit:
+5. 提交：
    ```bash
    node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: create thread — ${ARGUMENTS}" --files ".planning/threads/${SLUG}.md"
    ```
 
-6. Report:
+6. 报告：
    ```
-   ## 🧵 Thread Created
+   ## 🧵 Thread 已创建
 
    Thread: {slug}
-   File: .planning/threads/{slug}.md
+   文件: .planning/threads/{slug}.md
 
-   Resume anytime with: /gsd:thread {slug}
+   随时恢复：/gsd:thread {slug}
    ```
 </mode_create>
 
 </process>
 
 <notes>
-- Threads are NOT phase-scoped — they exist independently of the roadmap
-- Lighter weight than /gsd:pause-work — no phase state, no plan context
-- The value is in Context and Next Steps — a cold-start session can pick up immediately
-- Threads can be promoted to phases or backlog items when they mature:
-  /gsd:add-phase or /gsd:add-backlog with context from the thread
-- Thread files live in .planning/threads/ — no collision with phases or other GSD structures
+- Thread 不是 phase 作用域的——它们独立于 roadmap 存在
+- 比 /gsd:pause-work 更轻量——没有 phase 状态，没有计划上下文
+- 价值在于上下文和后续步骤——冷启动会话可以立即接手
+- Thread 在成熟时可以提升为 phase 或 backlog 条目：
+  /gsd:add-phase 或 /gsd:add-backlog 并附带 thread 的上下文
+- Thread 文件位于 .planning/threads/——不会与 phase 或其他 GSD 结构冲突
 </notes>

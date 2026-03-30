@@ -1,6 +1,6 @@
 ---
 name: gsd:audit-uat
-description: Cross-phase audit of all outstanding UAT and verification items
+description: 所有未完成 UAT 和验证条目的跨 phase 审计
 allowed-tools:
   - Read
   - Glob
@@ -8,7 +8,7 @@ allowed-tools:
   - Bash
 ---
 <objective>
-Scan all phases for pending, skipped, blocked, and human_needed UAT items. Cross-reference against codebase to detect stale documentation. Produce prioritized human test plan.
+扫描所有 phase 中的待处理、已跳过、已阻塞和 human_needed 状态的 UAT 条目。与代码库交叉引用以检测过时的文档。生成优先级化的人工测试计划。
 </objective>
 
 <execution_context>
@@ -16,9 +16,9 @@ Scan all phases for pending, skipped, blocked, and human_needed UAT items. Cross
 </execution_context>
 
 <context>
-Core planning files are loaded in-workflow via CLI.
+核心规划文件在 workflow 内通过 CLI 加载。
 
-**Scope:**
+**范围：**
 Glob: .planning/phases/*/*-UAT.md
 Glob: .planning/phases/*/*-VERIFICATION.md
 </context>

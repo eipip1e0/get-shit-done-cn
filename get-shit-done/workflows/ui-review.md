@@ -1,5 +1,5 @@
 <purpose>
-Retroactive 6-pillar visual audit of implemented frontend code. Standalone command that works on any project — GSD-managed or not. Produces scored UI-REVIEW.md with actionable findings.
+对已实现的前端代码进行回顾性六维视觉审计。 独立命令，适用于任何项目——无论是否由 GSD 管理。 生成带评分的 UI-REVIEW.md，包含可操作的发现。
 </purpose>
 
 <required_reading>
@@ -27,7 +27,7 @@ Parse: `phase_dir`, `phase_number`, `phase_name`, `phase_slug`, `padded_phase`, 
 UI_AUDITOR_MODEL=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" resolve-model gsd-ui-auditor --raw)
 ```
 
-Display banner:
+展示 banner：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► UI AUDIT — PHASE {N}: {name}
@@ -42,17 +42,17 @@ UI_SPEC_FILE=$(ls "${PHASE_DIR}"/*-UI-SPEC.md 2>/dev/null | head -1)
 UI_REVIEW_FILE=$(ls "${PHASE_DIR}"/*-UI-REVIEW.md 2>/dev/null | head -1)
 ```
 
-**If `SUMMARY_FILES` empty:** Exit — "Phase {N} not executed. Run /gsd:execute-phase {N} first."
+**如果 `SUMMARY_FILES` 为空：** 退出 — "Phase {N} 未执行. 先运行 /gsd:execute-phase {N}。"
 
-**If `UI_REVIEW_FILE` non-empty:** Use AskUserQuestion:
+**如果 `UI_REVIEW_FILE` 不为空：** Use AskUserQuestion:
 - header: "Existing UI Review"
 - question: "UI-REVIEW.md already exists for Phase {N}."
 - options:
-  - "Re-audit — run fresh audit"
-  - "View — display current review and exit"
+  - "重新审计 — run fresh audit"
+  - "查看 — display current review and exit"
 
-If "View": display file, exit.
-If "Re-audit": continue.
+If "查看": display file, exit.
+If "重新审计": continue.
 
 ## 2. Gather Context Paths
 
@@ -107,7 +107,7 @@ Task(
 
 ## 4. Handle Return
 
-**If `## UI REVIEW COMPLETE`:**
+**如果 `## UI REVIEW COMPLETE`：**
 
 Display score summary:
 

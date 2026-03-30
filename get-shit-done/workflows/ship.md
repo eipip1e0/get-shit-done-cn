@@ -1,5 +1,5 @@
 <purpose>
-Create a pull request from completed phase/milestone work, generate a rich PR body from planning artifacts, optionally run code review, and prepare for merge. Closes the plan → execute → verify → ship loop.
+从完成的 phase/milestone 工作创建 pull request，从规划产物生成丰富的 PR 正文，可选运行代码审查，并准备合并。 关闭 plan → execute → verify → ship 循环。
 </purpose>
 
 <required_reading>
@@ -9,7 +9,7 @@ Read all files referenced by the invoking prompt's execution_context before star
 <process>
 
 <step name="initialize">
-Parse arguments and load project state:
+解析参数并加载项目状态：
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init phase-op "${PHASE_ARG}")
@@ -23,33 +23,33 @@ Also load config for branching strategy:
 CONFIG=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state load)
 ```
 
-Extract: `branching_strategy`, `branch_name`.
+提取： `branching_strategy`, `branch_name`.
 </step>
 
 <step name="preflight_checks">
-Verify the work is ready to ship:
+验证工作准备发布：
 
-1. **Verification passed?**
+1. **验证已通过？**
    ```bash
    VERIFICATION=$(cat ${PHASE_DIR}/*-VERIFICATION.md 2>/dev/null)
    ```
    Check for `status: passed` or `status: human_needed` (with human approval).
    If no VERIFICATION.md or status is `gaps_found`: warn and ask user to confirm.
 
-2. **Clean working tree?**
+2. **干净的工作树？**
    ```bash
    git status --short
    ```
    If uncommitted changes exist: ask user to commit or stash first.
 
-3. **On correct branch?**
+3. **在正确的分支上？**
    ```bash
    CURRENT_BRANCH=$(git branch --show-current)
    ```
    If on `main`/`master`: warn — should be on a feature branch.
    If branching_strategy is `none`: offer to create a branch now.
 
-4. **Remote configured?**
+4. **远程已配置？**
    ```bash
    git remote -v | head -2
    ```
@@ -63,7 +63,7 @@ Verify the work is ready to ship:
 </step>
 
 <step name="push_branch">
-Push the current branch to remote:
+推送当前分支到远程：
 
 ```bash
 git push origin ${CURRENT_BRANCH} 2>&1
@@ -78,15 +78,15 @@ Report: "Pushed `{branch}` to origin ({commit_count} commits ahead of main)"
 </step>
 
 <step name="generate_pr_body">
-Auto-generate a rich PR body from planning artifacts:
+从规划产物自动生成丰富的 PR 正文：
 
-**1. Title:**
+**1. 标题：**
 ```
 Phase {phase_number}: {phase_name}
 ```
 Or for milestone: `Milestone {version}: {name}`
 
-**2. Summary section:**
+**2. 摘要部分：**
 Read ROADMAP.md for phase goal. Read VERIFICATION.md for verification status.
 
 ```markdown
@@ -99,7 +99,7 @@ Read ROADMAP.md for phase goal. Read VERIFICATION.md for verification status.
 {One paragraph synthesized from SUMMARY.md files — what was built}
 ```
 
-**3. Changes section:**
+**3. 变更部分：**
 For each SUMMARY.md in the phase directory:
 ```markdown
 ## Changes
@@ -111,14 +111,14 @@ For each SUMMARY.md in the phase directory:
 {key-files.created and key-files.modified from SUMMARY.md frontmatter}
 ```
 
-**4. Requirements section:**
+**4. 需求部分：**
 ```markdown
 ## Requirements Addressed
 
 {REQ-IDs from plan frontmatter, linked to REQUIREMENTS.md descriptions}
 ```
 
-**5. Testing section:**
+**5. 测试部分：**
 ```markdown
 ## Verification
 
@@ -126,7 +126,7 @@ For each SUMMARY.md in the phase directory:
 - {human verification items from VERIFICATION.md, if any}
 ```
 
-**6. Decisions section:**
+**6. 决策部分：**
 ```markdown
 ## Key Decisions
 
@@ -135,7 +135,7 @@ For each SUMMARY.md in the phase directory:
 </step>
 
 <step name="create_pr">
-Create the PR using the generated body:
+使用生成的正文创建 PR：
 
 ```bash
 gh pr create \
@@ -150,7 +150,7 @@ Report: "PR #{number} created: {url}"
 </step>
 
 <step name="optional_review">
-Ask if user wants to trigger a code review:
+询问用户是否想触发代码审查：
 
 ```
 AskUserQuestion:
@@ -174,7 +174,7 @@ Report the PR URL and suggest: "Review the diff at {url}/files"
 </step>
 
 <step name="track_shipping">
-Update STATE.md to reflect the shipping action:
+更新 STATE.md 以反映发布操作：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" state update "Last Activity" "$(date +%Y-%m-%d)"

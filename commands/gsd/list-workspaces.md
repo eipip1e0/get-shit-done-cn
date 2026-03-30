@@ -1,12 +1,12 @@
 ---
 name: gsd:list-workspaces
-description: List active GSD workspaces and their status
+description: 列出活跃的 GSD workspace 及其状态
 allowed-tools:
   - Bash
   - Read
 ---
 <objective>
-Scan `~/gsd-workspaces/` for workspace directories containing `WORKSPACE.md` manifests. Display a summary table with name, path, repo count, strategy, and GSD project status.
+扫描 `~/gsd-workspaces/` 中包含 `WORKSPACE.md` 清单的 workspace 目录。显示摘要表格，包含名称、路径、仓库数量、策略和 GSD 项目状态。
 </objective>
 
 <execution_context>
@@ -15,5 +15,5 @@ Scan `~/gsd-workspaces/` for workspace directories containing `WORKSPACE.md` man
 </execution_context>
 
 <process>
-Execute the list-workspaces workflow from @~/.claude/get-shit-done/workflows/list-workspaces.md end-to-end.
+执行 list-workspaces workflow，来自 @~/.claude/get-shit-done/workflows/list-workspaces.md，端到端执行。
 </process>

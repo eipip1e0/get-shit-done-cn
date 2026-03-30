@@ -1,202 +1,202 @@
-# Roadmap Template
+# Roadmap 模板
 
-Template for `.planning/ROADMAP.md`.
+用于 `.planning/ROADMAP.md` 的模板。
 
-## Initial Roadmap (v1.0 Greenfield)
+## 初始 Roadmap（v1.0 Greenfield）
 
 ```markdown
-# Roadmap: [Project Name]
+# Roadmap：[项目名称]
 
-## Overview
+## 概述
 
-[One paragraph describing the journey from start to finish]
+[一段话描述从开始到完成的旅程]
 
 ## Phases
 
-**Phase Numbering:**
-- Integer phases (1, 2, 3): Planned milestone work
-- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+**Phase 编号：**
+- 整数 phases（1, 2, 3）：规划的 milestone 工作
+- 小数 phases（2.1, 2.2）：紧急插入（标记为 INSERTED）
 
-Decimal phases appear between their surrounding integers in numeric order.
+小数 phases 按数字顺序出现在其周围整数之间。
 
-- [ ] **Phase 1: [Name]** - [One-line description]
-- [ ] **Phase 2: [Name]** - [One-line description]
-- [ ] **Phase 3: [Name]** - [One-line description]
-- [ ] **Phase 4: [Name]** - [One-line description]
+- [ ] **Phase 1：[名称]** - [一行描述]
+- [ ] **Phase 2：[名称]** - [一行描述]
+- [ ] **Phase 3：[名称]** - [一行描述]
+- [ ] **Phase 4：[名称]** - [一行描述]
 
-## Phase Details
+## Phase 详情
 
-### Phase 1: [Name]
-**Goal**: [What this phase delivers]
-**Depends on**: Nothing (first phase)
-**Requirements**: [REQ-01, REQ-02, REQ-03]  <!-- brackets optional, parser handles both formats -->
-**Success Criteria** (what must be TRUE):
-  1. [Observable behavior from user perspective]
-  2. [Observable behavior from user perspective]
-  3. [Observable behavior from user perspective]
-**Plans**: [Number of plans, e.g., "3 plans" or "TBD"]
-
-Plans:
-- [ ] 01-01: [Brief description of first plan]
-- [ ] 01-02: [Brief description of second plan]
-- [ ] 01-03: [Brief description of third plan]
-
-### Phase 2: [Name]
-**Goal**: [What this phase delivers]
-**Depends on**: Phase 1
-**Requirements**: [REQ-04, REQ-05]
-**Success Criteria** (what must be TRUE):
-  1. [Observable behavior from user perspective]
-  2. [Observable behavior from user perspective]
-**Plans**: [Number of plans]
+### Phase 1：[名称]
+**目标**: [此 phase 交付什么]
+**依赖**: 无（第一个 phase）
+**需求**: [REQ-01, REQ-02, REQ-03]  <!-- 方括号可选，parser 两种格式都处理 -->
+**成功标准**（必须为真的条件）：
+  1. [用户视角的可观察行为]
+  2. [用户视角的可观察行为]
+  3. [用户视角的可观察行为]
+**Plans**: [plan 数量，例如 "3 plans" 或 "TBD"]
 
 Plans:
-- [ ] 02-01: [Brief description]
-- [ ] 02-02: [Brief description]
+- [ ] 01-01：[第一个 plan 的简要描述]
+- [ ] 01-02：[第二个 plan 的简要描述]
+- [ ] 01-03：[第三个 plan 的简要描述]
 
-### Phase 2.1: Critical Fix (INSERTED)
-**Goal**: [Urgent work inserted between phases]
-**Depends on**: Phase 2
-**Success Criteria** (what must be TRUE):
-  1. [What the fix achieves]
-**Plans**: 1 plan
-
-Plans:
-- [ ] 02.1-01: [Description]
-
-### Phase 3: [Name]
-**Goal**: [What this phase delivers]
-**Depends on**: Phase 2
-**Requirements**: [REQ-06, REQ-07, REQ-08]
-**Success Criteria** (what must be TRUE):
-  1. [Observable behavior from user perspective]
-  2. [Observable behavior from user perspective]
-  3. [Observable behavior from user perspective]
-**Plans**: [Number of plans]
+### Phase 2：[名称]
+**目标**: [此 phase 交付什么]
+**依赖**: Phase 1
+**需求**: [REQ-04, REQ-05]
+**成功标准**（必须为真的条件）：
+  1. [用户视角的可观察行为]
+  2. [用户视角的可观察行为]
+**Plans**: [plan 数量]
 
 Plans:
-- [ ] 03-01: [Brief description]
-- [ ] 03-02: [Brief description]
+- [ ] 02-01：[简要描述]
+- [ ] 02-02：[简要描述]
 
-### Phase 4: [Name]
-**Goal**: [What this phase delivers]
-**Depends on**: Phase 3
-**Requirements**: [REQ-09, REQ-10]
-**Success Criteria** (what must be TRUE):
-  1. [Observable behavior from user perspective]
-  2. [Observable behavior from user perspective]
-**Plans**: [Number of plans]
+### Phase 2.1：紧急修复 (INSERTED)
+**目标**: [插入 phases 之间的紧急工作]
+**依赖**: Phase 2
+**成功标准**（必须为真的条件）：
+  1. [修复达成的目标]
+**Plans**: 1 个 plan
 
 Plans:
-- [ ] 04-01: [Brief description]
+- [ ] 02.1-01：[描述]
 
-## Progress
+### Phase 3：[名称]
+**目标**: [此 phase 交付什么]
+**依赖**: Phase 2
+**需求**: [REQ-06, REQ-07, REQ-08]
+**成功标准**（必须为真的条件）：
+  1. [用户视角的可观察行为]
+  2. [用户视角的可观察行为]
+  3. [用户视角的可观察行为]
+**Plans**: [plan 数量]
 
-**Execution Order:**
-Phases execute in numeric order: 2 → 2.1 → 2.2 → 3 → 3.1 → 4
+Plans:
+- [ ] 03-01：[简要描述]
+- [ ] 03-02：[简要描述]
 
-| Phase | Plans Complete | Status | Completed |
-|-------|----------------|--------|-----------|
-| 1. [Name] | 0/3 | Not started | - |
-| 2. [Name] | 0/2 | Not started | - |
-| 3. [Name] | 0/2 | Not started | - |
-| 4. [Name] | 0/1 | Not started | - |
+### Phase 4：[名称]
+**目标**: [此 phase 交付什么]
+**依赖**: Phase 3
+**需求**: [REQ-09, REQ-10]
+**成功标准**（必须为真的条件）：
+  1. [用户视角的可观察行为]
+  2. [用户视角的可观察行为]
+**Plans**: [plan 数量]
+
+Plans:
+- [ ] 04-01：[简要描述]
+
+## 进度
+
+**执行顺序：**
+Phases 按数字顺序执行：2 → 2.1 → 2.2 → 3 → 3.1 → 4
+
+| Phase | Plans 完成 | 状态 | 完成日期 |
+|-------|-----------|------|---------|
+| 1. [名称] | 0/3 | 未开始 | - |
+| 2. [名称] | 0/2 | 未开始 | - |
+| 3. [名称] | 0/2 | 未开始 | - |
+| 4. [名称] | 0/1 | 未开始 | - |
 ```
 
 <guidelines>
-**Initial planning (v1.0):**
-- Phase count depends on granularity setting (coarse: 3-5, standard: 5-8, fine: 8-12)
-- Each phase delivers something coherent
-- Phases can have 1+ plans (split if >3 tasks or multiple subsystems)
-- Plans use naming: {phase}-{plan}-PLAN.md (e.g., 01-02-PLAN.md)
-- No time estimates (this isn't enterprise PM)
-- Progress table updated by execute workflow
-- Plan count can be "TBD" initially, refined during planning
+**初始 planning（v1.0）：**
+- Phase 数量取决于粒度设置（粗：3-5，标准：5-8，细：8-12）
+- 每个 phase 交付连贯的内容
+- Phases 可以有 1+ 个 plans（如果 >3 个 tasks 或多个子系统则拆分）
+- Plans 命名：{phase}-{plan}-PLAN.md（例如 01-02-PLAN.md）
+- 无时间估计（这不是企业 PM）
+- 进度表由 execute workflow 更新
+- Plan 数量可以初始为 "TBD"，在 planning 期间细化
 
-**Success criteria:**
-- 2-5 observable behaviors per phase (from user's perspective)
-- Cross-checked against requirements during roadmap creation
-- Flow downstream to `must_haves` in plan-phase
-- Verified by verify-phase after execution
-- Format: "User can [action]" or "[Thing] works/exists"
+**成功标准：**
+- 每个 phase 2-5 个可观察行为（从用户视角）
+- 在 roadmap 创建期间与需求交叉检查
+- 下游流向 plan-phase 中的 `must_haves`
+- 执行后由 verify-phase 验证
+- 格式："用户可以 [action]" 或 "[东西] 可工作/存在"
 
-**After milestones ship:**
-- Collapse completed milestones in `<details>` tags
-- Add new milestone sections for upcoming work
-- Keep continuous phase numbering (never restart at 01)
+**Milestone 发布后：**
+- 用 `<details>` 标签折叠已完成的 milestones
+- 为即将到来的工作添加新的 milestone 部分
+- 保持连续的 phase 编号（永不从 01 重新开始）
 </guidelines>
 
 <status_values>
-- `Not started` - Haven't begun
-- `In progress` - Currently working
-- `Complete` - Done (add completion date)
-- `Deferred` - Pushed to later (with reason)
+- `Not started` — 未开始
+- `In progress` — 正在进行
+- `Complete` — 完成（添加完成日期）
+- `Deferred` — 推迟到以后（附原因）
 </status_values>
 
-## Milestone-Grouped Roadmap (After v1.0 Ships)
+## 按 Milestone 分组的 Roadmap（v1.0 发布后）
 
-After completing first milestone, reorganize with milestone groupings:
+完成第一个 milestone 后，重新组织为 milestone 分组：
 
 ```markdown
-# Roadmap: [Project Name]
+# Roadmap：[项目名称]
 
 ## Milestones
 
-- ✅ **v1.0 MVP** - Phases 1-4 (shipped YYYY-MM-DD)
-- 🚧 **v1.1 [Name]** - Phases 5-6 (in progress)
-- 📋 **v2.0 [Name]** - Phases 7-10 (planned)
+- ✅ **v1.0 MVP** - Phases 1-4（发布于 YYYY-MM-DD）
+- 🚧 **v1.1 [名称]** - Phases 5-6（进行中）
+- 📋 **v2.0 [名称]** - Phases 7-10（计划中）
 
 ## Phases
 
 <details>
-<summary>✅ v1.0 MVP (Phases 1-4) - SHIPPED YYYY-MM-DD</summary>
+<summary>✅ v1.0 MVP (Phases 1-4) - 发布于 YYYY-MM-DD</summary>
 
-### Phase 1: [Name]
-**Goal**: [What this phase delivers]
-**Plans**: 3 plans
+### Phase 1：[名称]
+**目标**: [此 phase 交付什么]
+**Plans**: 3 个 plans
 
 Plans:
-- [x] 01-01: [Brief description]
-- [x] 01-02: [Brief description]
-- [x] 01-03: [Brief description]
+- [x] 01-01：[简要描述]
+- [x] 01-02：[简要描述]
+- [x] 01-03：[简要描述]
 
-[... remaining v1.0 phases ...]
+[... 剩余的 v1.0 phases ...]
 
 </details>
 
-### 🚧 v1.1 [Name] (In Progress)
+### 🚧 v1.1 [名称]（进行中）
 
-**Milestone Goal:** [What v1.1 delivers]
+**Milestone 目标：** [v1.1 交付什么]
 
-#### Phase 5: [Name]
-**Goal**: [What this phase delivers]
-**Depends on**: Phase 4
-**Plans**: 2 plans
+#### Phase 5：[名称]
+**目标**: [此 phase 交付什么]
+**依赖**: Phase 4
+**Plans**: 2 个 plans
 
 Plans:
-- [ ] 05-01: [Brief description]
-- [ ] 05-02: [Brief description]
+- [ ] 05-01：[简要描述]
+- [ ] 05-02：[简要描述]
 
-[... remaining v1.1 phases ...]
+[... 剩余的 v1.1 phases ...]
 
-### 📋 v2.0 [Name] (Planned)
+### 📋 v2.0 [名称]（计划中）
 
-**Milestone Goal:** [What v2.0 delivers]
+**Milestone 目标：** [v2.0 交付什么]
 
 [... v2.0 phases ...]
 
-## Progress
+## 进度
 
-| Phase | Milestone | Plans Complete | Status | Completed |
-|-------|-----------|----------------|--------|-----------|
-| 1. Foundation | v1.0 | 3/3 | Complete | YYYY-MM-DD |
-| 2. Features | v1.0 | 2/2 | Complete | YYYY-MM-DD |
-| 5. Security | v1.1 | 0/2 | Not started | - |
+| Phase | Milestone | Plans 完成 | 状态 | 完成日期 |
+|-------|-----------|-----------|------|---------|
+| 1. Foundation | v1.0 | 3/3 | 完成 | YYYY-MM-DD |
+| 2. Features | v1.0 | 2/2 | 完成 | YYYY-MM-DD |
+| 5. Security | v1.1 | 0/2 | 未开始 | - |
 ```
 
-**Notes:**
-- Milestone emoji: ✅ shipped, 🚧 in progress, 📋 planned
-- Completed milestones collapsed in `<details>` for readability
-- Current/future milestones expanded
-- Continuous phase numbering (01-99)
-- Progress table includes milestone column
+**注意：**
+- Milestone emoji：✅ 已发布，🚧 进行中，📋 计划中
+- 已完成的 milestones 折叠在 `<details>` 中以提高可读性
+- 当前/未来的 milestones 展开
+- 连续的 phase 编号（01-99）
+- 进度表包含 milestone 列

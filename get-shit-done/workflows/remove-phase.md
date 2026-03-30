@@ -1,5 +1,5 @@
 <purpose>
-Remove an unstarted future phase from the project roadmap, delete its directory, renumber all subsequent phases to maintain a clean linear sequence, and commit the change. The git commit serves as the historical record of removal.
+从项目 roadmap 中移除未开始的未来 phase，删除其目录，重新编号所有后续 phases 以维护干净的线性序列，并提交变更。 The git commit serves as the historical record of removal.
 </purpose>
 
 <required_reading>
@@ -33,16 +33,16 @@ INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init phase-op "${tar
 if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
 ```
 
-Extract: `phase_found`, `phase_dir`, `phase_number`, `commit_docs`, `roadmap_exists`.
+提取： `phase_found`, `phase_dir`, `phase_number`, `commit_docs`, `roadmap_exists`.
 
 Also read STATE.md and ROADMAP.md content for parsing current position.
 </step>
 
 <step name="validate_future_phase">
-Verify the phase is a future phase (not started):
+验证 phase 是未来 phase（未开始）：
 
-1. Compare target phase to current phase from STATE.md
-2. Target must be > current phase number
+1. 比较目标 phase 和 STATE.md 中的当前 phase
+2. 目标必须 > 当前 phase 编号
 
 If target <= current phase:
 
@@ -60,7 +60,7 @@ Exit.
 </step>
 
 <step name="confirm_removal">
-Present removal summary and confirm:
+展示移除摘要并确认：
 
 ```
 Removing Phase {target}: {Name}
@@ -77,19 +77,19 @@ Wait for confirmation.
 </step>
 
 <step name="execute_removal">
-**Delegate the entire removal operation to gsd-tools:**
+**将整个移除操作委托给 gsd-tools：**
 
 ```bash
 RESULT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase remove "${target}")
 ```
 
-If the phase has executed plans (SUMMARY.md files), gsd-tools will error. Use `--force` only if the user confirms:
+如果 phase 有已执行的计划（SUMMARY.md 文件），gsd-tools 将报错。 仅在用户确认时使用 `--force`：
 
 ```bash
 RESULT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase remove "${target}" --force)
 ```
 
-The CLI handles:
+CLI 处理：
 - Deleting the phase directory
 - Renumbering all subsequent directories (in reverse order to avoid conflicts)
 - Renaming all files inside renumbered directories (PLAN.md, SUMMARY.md, etc.)
@@ -100,13 +100,13 @@ Extract from result: `removed`, `directory_deleted`, `renamed_directories`, `ren
 </step>
 
 <step name="commit">
-Stage and commit the removal:
+暂存并提交移除：
 
 ```bash
 node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "chore: remove phase {target} ({original-phase-name})" --files .planning/
 ```
 
-The commit message preserves the historical record of what was removed.
+提交消息保留了被移除内容的历史记录。
 </step>
 
 <step name="completion">

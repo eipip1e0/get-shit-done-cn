@@ -1,11 +1,11 @@
 ---
 name: gsd:cleanup
-description: Archive accumulated phase directories from completed milestones
+description: 归档已完成 milestone 中累积的 phase 目录
 ---
 <objective>
-Archive phase directories from completed milestones into `.planning/milestones/v{X.Y}-phases/`.
+将已完成 milestone 中的 phase 目录归档到 `.planning/milestones/v{X.Y}-phases/`。
 
-Use when `.planning/phases/` has accumulated directories from past milestones.
+当 `.planning/phases/` 中积累了过去 milestone 的目录时使用此命令。
 </objective>
 
 <execution_context>
@@ -13,6 +13,6 @@ Use when `.planning/phases/` has accumulated directories from past milestones.
 </execution_context>
 
 <process>
-Follow the cleanup workflow at @~/.claude/get-shit-done/workflows/cleanup.md.
-Identify completed milestones, show a dry-run summary, and archive on confirmation.
+按照 cleanup workflow 执行，来自 @~/.claude/get-shit-done/workflows/cleanup.md。
+识别已完成的 milestone，展示试运行摘要，并在确认后归档。
 </process>

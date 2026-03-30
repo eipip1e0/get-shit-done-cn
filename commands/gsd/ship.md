@@ -1,7 +1,7 @@
 ---
 name: gsd:ship
-description: Create PR, run review, and prepare for merge after verification passes
-argument-hint: "[phase number or milestone, e.g., '4' or 'v1.0']"
+description: 创建 PR，运行审查，并在验证通过后准备合并
+argument-hint: "[phase 编号或 milestone，如 '4' 或 'v1.0']"
 allowed-tools:
   - Read
   - Bash
@@ -11,13 +11,13 @@ allowed-tools:
   - AskUserQuestion
 ---
 <objective>
-Bridge local completion → merged PR. After /gsd:verify-work passes, ship the work: push branch, create PR with auto-generated body, optionally trigger review, and track the merge.
+桥接本地完成 → 已合并 PR。在 /gsd:verify-work 通过后，发布工作：推送分支、创建带有自动生成正文的 PR、可选触发审查并跟踪合并。
 
-Closes the plan → execute → verify → ship loop.
+关闭 plan → execute → verify → ship 循环。
 </objective>
 
 <execution_context>
 @~/.claude/get-shit-done/workflows/ship.md
 </execution_context>
 
-Execute the ship workflow from @~/.claude/get-shit-done/workflows/ship.md end-to-end.
+执行 ship workflow，来自 @~/.claude/get-shit-done/workflows/ship.md，端到端执行。

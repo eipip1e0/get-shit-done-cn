@@ -34,11 +34,11 @@ Use AskUserQuestion:
 - header: "Existing Profile"
 - question: "You already have a profile. What would you like to do?"
 - options:
-  - "View it" -- Display summary card from existing profile data, then exit
+  - "查看 it" -- Display summary card from existing profile data, then exit
   - "Refresh it" -- Continue with --refresh behavior
   - "Cancel" -- Exit workflow
 
-If "View it": Read USER-PROFILE.md, display its content formatted as a summary card, then exit.
+If "查看 it": Read USER-PROFILE.md, display its content formatted as a summary card, then exit.
 If "Refresh it": Set --refresh behavior and continue.
 If "Cancel": Display "No changes made." and exit.
 
@@ -49,7 +49,7 @@ Backup existing profile:
 cp "$HOME/.claude/get-shit-done/USER-PROFILE.md" "$HOME/.claude/get-shit-done/USER-PROFILE.backup.md"
 ```
 
-Display: "Re-analyzing your sessions to update your profile."
+展示： "Re-analyzing your sessions to update your profile."
 Continue to step 2.
 
 **If no profile exists:** Continue to step 2.
@@ -124,7 +124,7 @@ Use AskUserQuestion:
 
 ## 3. Session Scan
 
-Display: "◆ Scanning sessions..."
+展示： "◆ Scanning sessions..."
 
 Run session scan:
 ```bash
@@ -133,7 +133,7 @@ SCAN_RESULT=$(node $HOME/.claude/get-shit-done/bin/gsd-tools.cjs scan-sessions -
 
 Parse the JSON output to get session count and project count.
 
-Display: "✓ Found N sessions across M projects"
+展示： "✓ Found N sessions across M projects"
 
 **Determine data sufficiency:**
 - Count total messages available from the scan result (sum sessions across projects)
@@ -144,7 +144,7 @@ Display: "✓ Found N sessions across M projects"
 
 ## 4a. Session Analysis Path
 
-Display: "◆ Sampling messages..."
+展示： "◆ Sampling messages..."
 
 Run profile sampling:
 ```bash
@@ -153,9 +153,9 @@ SAMPLE_RESULT=$(node $HOME/.claude/get-shit-done/bin/gsd-tools.cjs profile-sampl
 
 Parse the JSON output to get the temp directory path and message count.
 
-Display: "✓ Sampled N messages from M projects"
+展示： "✓ Sampled N messages from M projects"
 
-Display: "◆ Analyzing patterns..."
+展示： "◆ Analyzing patterns..."
 
 **Spawn gsd-user-profiler agent using Task tool:**
 
@@ -183,11 +183,11 @@ ANALYSIS_PATH="{temp_dir}/analysis.json"
 
 Write the analysis JSON to `$ANALYSIS_PATH`.
 
-Display: "✓ Analysis complete (N dimensions scored)"
+展示： "✓ Analysis complete (N dimensions scored)"
 
 **Check for thin data:**
 - Read the analysis JSON and check the total message count
-- If < 50 messages were analyzed: Note that a questionnaire supplement could improve accuracy. Display: "Note: Limited session data (N messages). Results may have lower confidence."
+- If < 50 messages were analyzed: Note that a questionnaire supplement could improve accuracy. 展示： "Note: Limited session data (N messages). Results may have lower confidence."
 
 Continue to step 5.
 
@@ -195,7 +195,7 @@ Continue to step 5.
 
 ## 4b. Questionnaire Path
 
-Display: "Using questionnaire to build your profile."
+展示： "Using questionnaire to build your profile."
 
 **Get questions:**
 ```bash
@@ -266,13 +266,13 @@ Write updated analysis JSON back to `$ANALYSIS_PATH`.
 
 ## 6. Profile Write
 
-Display: "◆ Writing profile..."
+展示： "◆ Writing profile..."
 
 ```bash
 node $HOME/.claude/get-shit-done/bin/gsd-tools.cjs write-profile --input "$ANALYSIS_PATH" --json 2>/dev/null
 ```
 
-Display: "✓ Profile written to $HOME/.claude/get-shit-done/USER-PROFILE.md"
+展示： "✓ Profile written to $HOME/.claude/get-shit-done/USER-PROFILE.md"
 
 ---
 
@@ -351,7 +351,7 @@ Generate selected artifacts sequentially (file I/O is fast, no benefit from para
 node $HOME/.claude/get-shit-done/bin/gsd-tools.cjs generate-dev-preferences --analysis "$ANALYSIS_PATH" --json 2>/dev/null
 ```
 
-Display: "✓ Generated /gsd:dev-preferences at $HOME/.claude/commands/gsd/dev-preferences.md"
+展示： "✓ Generated /gsd:dev-preferences at $HOME/.claude/commands/gsd/dev-preferences.md"
 
 **For CLAUDE.md profile section (if selected):**
 
@@ -359,7 +359,7 @@ Display: "✓ Generated /gsd:dev-preferences at $HOME/.claude/commands/gsd/dev-p
 node $HOME/.claude/get-shit-done/bin/gsd-tools.cjs generate-claude-profile --analysis "$ANALYSIS_PATH" --json 2>/dev/null
 ```
 
-Display: "✓ Added profile section to CLAUDE.md"
+展示： "✓ Added profile section to CLAUDE.md"
 
 **For Global CLAUDE.md (if selected):**
 
@@ -367,7 +367,7 @@ Display: "✓ Added profile section to CLAUDE.md"
 node $HOME/.claude/get-shit-done/bin/gsd-tools.cjs generate-claude-profile --analysis "$ANALYSIS_PATH" --global --json 2>/dev/null
 ```
 
-Display: "✓ Added profile section to $HOME/.claude/CLAUDE.md"
+展示： "✓ Added profile section to $HOME/.claude/CLAUDE.md"
 
 **Error handling:** If any gsd-tools.cjs call fails, display the error message and use AskUserQuestion to offer "Retry" or "Skip this artifact". On retry, re-run the command. On skip, continue to next artifact.
 

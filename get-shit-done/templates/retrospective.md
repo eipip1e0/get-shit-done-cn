@@ -1,54 +1,54 @@
-# Project Retrospective
+# 项目回顾
 
-*A living document updated after each milestone. Lessons feed forward into future planning.*
+*每个 milestone 后更新的活文档。经验教训向前反馈到未来的 planning 中。*
 
-## Milestone: v{version} — {name}
+## Milestone：v{version} — {name}
 
-**Shipped:** {date}
-**Phases:** {count} | **Plans:** {count} | **Sessions:** {count}
+**发布日期：** {date}
+**Phases：** {count} | **Plans：** {count} | **Sessions：** {count}
 
-### What Was Built
-- {Key deliverable 1}
-- {Key deliverable 2}
-- {Key deliverable 3}
+### 构建了什么
+- {关键交付物 1}
+- {关键交付物 2}
+- {关键交付物 3}
 
-### What Worked
-- {Efficiency win or successful pattern}
-- {What went smoothly}
+### 什么有效
+- {效率提升或成功模式}
+- {什么进展顺利}
 
-### What Was Inefficient
-- {Missed opportunity}
-- {What took longer than expected}
+### 什么效率低下
+- {错失的机会}
+- {什么花了比预期更长的时间}
 
-### Patterns Established
-- {New pattern or convention that should persist}
+### 建立的模式
+- {应该持续的新模式或惯例}
 
-### Key Lessons
-1. {Specific, actionable lesson}
-2. {Another lesson}
+### 关键经验教训
+1. {具体、可操作的经验教训}
+2. {另一个经验教训}
 
-### Cost Observations
-- Model mix: {X}% opus, {Y}% sonnet, {Z}% haiku
-- Sessions: {count}
-- Notable: {efficiency observation}
+### 成本观察
+- 模型组合：{X}% opus，{Y}% sonnet，{Z}% haiku
+- Sessions：{count}
+- 值得注意：{效率观察}
 
 ---
 
-## Cross-Milestone Trends
+## 跨 Milestone 趋势
 
-### Process Evolution
+### 流程演化
 
-| Milestone | Sessions | Phases | Key Change |
-|-----------|----------|--------|------------|
-| v{X} | {N} | {M} | {What changed in process} |
+| Milestone | Sessions | Phases | 关键变更 |
+|-----------|----------|--------|---------|
+| v{X} | {N} | {M} | [流程中变更了什么] |
 
-### Cumulative Quality
+### 累计质量
 
-| Milestone | Tests | Coverage | Zero-Dep Additions |
-|-----------|-------|----------|-------------------|
+| Milestone | 测试 | 覆盖率 | Zero-Dep 添加 |
+|-----------|------|--------|---------------|
 | v{X} | {N} | {Y}% | {count} |
 
-### Top Lessons (Verified Across Milestones)
+### 顶级经验教训（跨 Milestone 验证）
 
-1. {Lesson verified by multiple milestones}
-2. {Another cross-validated lesson}
+1. {经多个 milestone 验证的经验教训}
+2. {另一个交叉验证的经验教训}

@@ -1,146 +1,146 @@
-# Discovery Template
+# Discovery 模板
 
-Template for `.planning/phases/XX-name/DISCOVERY.md` - shallow research for library/option decisions.
+用于 `.planning/phases/XX-name/DISCOVERY.md` 的模板 — 用于库/选项决策的浅层调查。
 
-**Purpose:** Answer "which library/option should we use" questions during mandatory discovery in plan-phase.
+**目的：** 回答 "应该使用哪个库/选项" 的问题，在 plan-phase 中进行强制性 discovery。
 
-For deep ecosystem research ("how do experts build this"), use `/gsd:research-phase` which produces RESEARCH.md.
+对于深度生态系统调查（"专家如何构建这个"），使用 `/gsd:research-phase` 生成 RESEARCH.md。
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
 ---
 phase: XX-name
 type: discovery
-topic: [discovery-topic]
+topic: [discovery 主题]
 ---
 
 <session_initialization>
-Before beginning discovery, verify today's date:
+开始 discovery 前，验证今天的日期：
 !`date +%Y-%m-%d`
 
-Use this date when searching for "current" or "latest" information.
-Example: If today is 2025-11-22, search for "2025" not "2024".
+搜索 "current" 或 "latest" 信息时使用此日期。
+示例：如果今天是 2025-11-22，搜索 "2025" 而非 "2024"。
 </session_initialization>
 
 <discovery_objective>
-Discover [topic] to inform [phase name] implementation.
+发现 [topic] 以指导 [phase name] 实现。
 
-Purpose: [What decision/implementation this enables]
-Scope: [Boundaries]
-Output: DISCOVERY.md with recommendation
+目的：[这支持什么决策/实现]
+范围：[边界]
+输出：包含推荐的 DISCOVERY.md
 </discovery_objective>
 
 <discovery_scope>
 <include>
-- [Question to answer]
-- [Area to investigate]
-- [Specific comparison if needed]
+- [要回答的问题]
+- [要调查的领域]
+- [如需要，具体的比较]
 </include>
 
 <exclude>
-- [Out of scope for this discovery]
-- [Defer to implementation phase]
+- [不在本次 discovery 范围内]
+- [推迟到实现 phase]
 </exclude>
 </discovery_scope>
 
 <discovery_protocol>
 
-**Source Priority:**
-1. **Context7 MCP** - For library/framework documentation (current, authoritative)
-2. **Official Docs** - For platform-specific or non-indexed libraries
-3. **WebSearch** - For comparisons, trends, community patterns (verify all findings)
+**来源优先级：**
+1. **Context7 MCP** — 用于库/框架文档（当前、权威）
+2. **官方文档** — 用于特定平台或未索引的库
+3. **WebSearch** — 用于比较、趋势、社区模式（验证所有发现）
 
-**Quality Checklist:**
-Before completing discovery, verify:
-- [ ] All claims have authoritative sources (Context7 or official docs)
-- [ ] Negative claims ("X is not possible") verified with official documentation
-- [ ] API syntax/configuration from Context7 or official docs (never WebSearch alone)
-- [ ] WebSearch findings cross-checked with authoritative sources
-- [ ] Recent updates/changelogs checked for breaking changes
-- [ ] Alternative approaches considered (not just first solution found)
+**质量清单：**
+完成 discovery 前验证：
+- [ ] 所有声明都有权威来源（Context7 或官方文档）
+- [ ] 否定声明（"X 不可能"）用官方文档验证
+- [ ] API 语法/配置来自 Context7 或官方文档（绝不仅靠 WebSearch）
+- [ ] WebSearch 发现用权威来源交叉验证
+- [ ] 检查最近的更新/changelog 是否有 breaking changes
+- [ ] 考虑了替代方案（不只是找到的第一个解决方案）
 
-**Confidence Levels:**
-- HIGH: Context7 or official docs confirm
-- MEDIUM: WebSearch + Context7/official docs confirm
-- LOW: WebSearch only or training knowledge only (mark for validation)
+**置信度级别：**
+- 高：Context7 或官方文档确认
+- 中：WebSearch + Context7/官方文档确认
+- 低：仅 WebSearch 或仅训练知识（标记待验证）
 
 </discovery_protocol>
 
 
 <output_structure>
-Create `.planning/phases/XX-name/DISCOVERY.md`:
+创建 `.planning/phases/XX-name/DISCOVERY.md`：
 
 ```markdown
-# [Topic] Discovery
+# [主题] Discovery
 
-## Summary
-[2-3 paragraph executive summary - what was researched, what was found, what's recommended]
+## 摘要
+[2-3 段执行摘要 — 研究了什么、发现了什么、推荐什么]
 
-## Primary Recommendation
-[What to do and why - be specific and actionable]
+## 主要推荐
+[做什么以及为什么 — 具体且可操作]
 
-## Alternatives Considered
-[What else was evaluated and why not chosen]
+## 考虑的替代方案
+[评估了什么其他方案以及为何未选择]
 
-## Key Findings
+## 关键发现
 
-### [Category 1]
-- [Finding with source URL and relevance to our case]
+### [类别 1]
+- [带来源 URL 和与我们案例相关性的发现]
 
-### [Category 2]
-- [Finding with source URL and relevance]
+### [类别 2]
+- [带来源 URL 和相关性的发现]
 
-## Code Examples
-[Relevant implementation patterns, if applicable]
+## 代码示例
+[相关实现模式（如适用）]
 
-## Metadata
+## 元数据
 
 <metadata>
 <confidence level="high|medium|low">
-[Why this confidence level - based on source quality and verification]
+[为何此置信度级别 — 基于来源质量和验证]
 </confidence>
 
 <sources>
-- [Primary authoritative sources used]
+- [使用的主要权威来源]
 </sources>
 
 <open_questions>
-[What couldn't be determined or needs validation during implementation]
+[无法确定或需要在实现期间验证的内容]
 </open_questions>
 
 <validation_checkpoints>
-[If confidence is LOW or MEDIUM, list specific things to verify during implementation]
+[如果置信度为低或中，列出实现期间需验证的具体事项]
 </validation_checkpoints>
 </metadata>
 ```
 </output_structure>
 
 <success_criteria>
-- All scope questions answered with authoritative sources
-- Quality checklist items completed
-- Clear primary recommendation
-- Low-confidence findings marked with validation checkpoints
-- Ready to inform PLAN.md creation
+- 所有范围问题都有权威来源回答
+- 质量清单项已完成
+- 明确的主要推荐
+- 低置信度发现标记了验证 checkpoint
+- 准备好用于 PLAN.md 创建
 </success_criteria>
 
 <guidelines>
-**When to use discovery:**
-- Technology choice unclear (library A vs B)
-- Best practices needed for unfamiliar integration
-- API/library investigation required
-- Single decision pending
+**何时使用 discovery：**
+- 技术选择不明确（库 A 对比 B）
+- 不熟悉的集成需要最佳实践
+- 需要 API/库调查
+- 单个决策待定
 
-**When NOT to use:**
-- Established patterns (CRUD, auth with known library)
-- Implementation details (defer to execution)
-- Questions answerable from existing project context
+**何时不使用：**
+- 已建立的模式（CRUD、使用已知库的 auth）
+- 实现细节（推迟到执行）
+- 可从现有项目上下文回答的问题
 
-**When to use RESEARCH.md instead:**
-- Niche/complex domains (3D, games, audio, shaders)
-- Need ecosystem knowledge, not just library choice
-- "How do experts build this" questions
-- Use `/gsd:research-phase` for these
+**何时改用 RESEARCH.md：**
+- 小众/复杂领域（3D、游戏、音频、shaders）
+- 需要生态系统知识，不仅仅是库选择
+- "专家如何构建这个" 的问题
+- 使用 `/gsd:research-phase` 处理这些
 </guidelines>

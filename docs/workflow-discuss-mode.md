@@ -1,68 +1,65 @@
-# Discuss Mode: Assumptions vs Interview
+# Discuss 模式：Assumptions vs Interview
 
-GSD's discuss-phase has two modes for gathering implementation context before planning.
+GSD 的 discuss-phase 有两种在规划前收集实现上下文的模式。
 
-## Modes
+## 模式
 
-### `discuss` (default)
+### `discuss`（默认）
 
-The original interview-style flow. Claude identifies gray areas in the phase, presents them
-for selection, then asks ~4 questions per area. Good for:
+原始的面试式流程。Claude 识别 phase 中的灰色地带，呈现它们供选择，然后对每个领域提问约 4 个问题。适用于：
 
-- Early phases where the codebase is new
-- Phases where the user has strong opinions they want to express proactively
-- Users who prefer guided, conversational context gathering
+- 代码库是新的早期 phase
+- 用户有强烈意见想要主动表达的 phase
+- 偏好引导式、对话式上下文收集的用户
 
 ### `assumptions`
 
-A codebase-first flow. Claude deeply analyzes the codebase via a subagent (reading 5-15
-relevant files), forms assumptions with evidence, and presents them for confirmation or
-correction. Good for:
+代码库优先的流程。Claude 通过 subagent 深入分析代码库（读取 5-15 个相关文件），形成带证据的假设，并呈现给用户确认或纠正。适用于：
 
-- Established codebases with clear patterns
-- Users who find the interview questions obvious
-- Faster context gathering (~2-4 interactions vs ~15-20)
+- 有清晰模式的成熟代码库
+- 认为面试式问题很明显的用户
+- 更快的上下文收集（约 2-4 次交互 vs 约 15-20 次）
 
-## Configuration
+## 配置
 
 ```bash
-# Enable assumptions mode
+# 启用 assumptions 模式
 gsd-tools config-set workflow.discuss_mode assumptions
 
-# Switch back to interview mode
+# 切换回 interview 模式
 gsd-tools config-set workflow.discuss_mode discuss
 ```
 
-The setting is per-project (stored in `.planning/config.json`).
+该设置是每个项目的（存储在 `.planning/config.json` 中）。
 
-## How Assumptions Mode Works
+## Assumptions 模式工作原理
 
-1. **Init** — Same as discuss mode (load prior context, scout codebase, check todos)
-2. **Deep analysis** — Explore subagent reads 5-15 codebase files related to the phase
-3. **Surface assumptions** — Each assumption includes:
-   - What Claude would do and why (citing file paths)
-   - What goes wrong if the assumption is incorrect
-   - Confidence level (Confident / Likely / Unclear)
-4. **Confirm or correct** — User reviews assumptions, selects any that need changing
-5. **Write CONTEXT.md** — Identical output format to discuss mode
+1. **Init** —— 与 discuss 模式相同（加载先前上下文、侦察代码库、检查 todos）
+2. **深度分析** —— 探索 subagent 读取 5-15 个与 phase 相关的代码库文件
+3. **呈现假设** —— 每个假设包含：
+   - Claude 会怎么做及为什么（引用文件路径）
+   - 如果假设不正确会出什么问题
+   - 置信度（Confident / Likely / Unclear）
+4. **确认或纠正** —— 用户审查假设，选择需要更改的
+5. **写入 CONTEXT.md** —— 输出格式与 discuss 模式完全相同
 
-## Flag Compatibility
+## Flag 兼容性
 
-| Flag | `discuss` mode | `assumptions` mode |
-|------|----------------|-------------------|
-| `--auto` | Auto-selects recommended answers | Skips confirm gate, auto-resolves Unclear items |
-| `--batch` | Groups questions in batches | N/A (corrections already batched) |
-| `--text` | Plain-text questions (remote sessions) | Plain-text questions (remote sessions) |
-| `--analyze` | Shows trade-off tables per question | N/A (assumptions include evidence) |
+| Flag | `discuss` 模式 | `assumptions` 模式 |
+|------|---------------|-------------------|
+| `--auto` | 自动选择推荐答案 | 跳过确认 gate，自动解决 Unclear 项 |
+| `--batch` | 将问题分组批量处理 | N/A（纠正已批量处理） |
+| `--text` | 纯文本问题（远程会话） | 纯文本问题（远程会话） |
+| `--analyze` | 每个问题显示权衡表 | N/A（假设已包含证据） |
 
-## Output
+## 输出
 
-Both modes produce identical CONTEXT.md with the same 6 sections:
-- `<domain>` — Phase boundary
-- `<decisions>` — Locked implementation decisions
-- `<canonical_refs>` — Specs/docs downstream agents must read
-- `<code_context>` — Reusable assets, patterns, integration points
-- `<specifics>` — User references and preferences
-- `<deferred>` — Ideas noted for future phases
+两种模式产出完全相同的 CONTEXT.md，包含相同的 6 个部分：
+- `<domain>` —— Phase 边界
+- `<decisions>` —— 已锁定的实现决策
+- `<canonical_refs>` —— 下游 agent 必须读取的 spec/文档
+- `<code_context>` —— 可重用的资产、模式、集成点
+- `<specifics>` —— 用户引用和偏好
+- `<deferred>` —— 为未来 phase 记录的想法
 
-Downstream agents (researcher, planner, checker) consume this identically regardless of mode.
+下游 agent（researcher、planner、checker）以相同方式消费此文件，无论模式如何。

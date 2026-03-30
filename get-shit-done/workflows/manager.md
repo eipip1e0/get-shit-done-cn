@@ -235,7 +235,7 @@ Important: You are running in the background. Do NOT use AskUserQuestion — mak
 )
 ```
 
-Display:
+展示：
 
 ```
 ◆ Spawning planner for Phase {N}: {phase_name}...
@@ -270,7 +270,7 @@ Important: You are running in the background. Do NOT use AskUserQuestion — mak
 )
 ```
 
-Display:
+展示：
 
 ```
 ◆ Spawning executor for Phase {N}: {phase_name}...
@@ -312,11 +312,11 @@ Classify the error:
 **Other errors** (git lock, file conflict, logic error, etc.):
 - Display the error, then offer options via AskUserQuestion:
   - **question:** "Background agent for Phase {N} encountered an issue: {error}. What next?"
-  - **options:** "Retry" / "Run inline instead" / "Skip and continue" / "View details"
+  - **options:** "Retry" / "Run inline instead" / "Skip and continue" / "查看 details"
   - "Retry": Re-spawn the same background agent. Loop to dashboard.
   - "Run inline instead": Dispatch the action inline via `Skill()`. Loop to dashboard after.
   - "Skip and continue": Loop to dashboard (phase stays in current state).
-  - "View details": Read STATE.md blockers section, display, then re-present options.
+  - "查看 details": Read STATE.md blockers section, display, then re-present options.
 
 </step>
 

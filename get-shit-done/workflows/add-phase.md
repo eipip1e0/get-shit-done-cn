@@ -1,101 +1,101 @@
 <purpose>
-Add a new integer phase to the end of the current milestone in the roadmap. Automatically calculates next phase number, creates phase directory, and updates roadmap structure.
+向 roadmap 中当前 milestone 末尾添加一个新的整数 phase。自动计算下一个 phase 编号、创建 phase 目录并更新 roadmap 结构。
 </purpose>
 
 <required_reading>
-Read all files referenced by the invoking prompt's execution_context before starting.
+在开始之前，读取调用 prompt 的 execution_context 中引用的所有文件。
 </required_reading>
 
 <process>
 
 <step name="parse_arguments">
-Parse the command arguments:
-- All arguments become the phase description
-- Example: `/gsd:add-phase Add authentication` → description = "Add authentication"
-- Example: `/gsd:add-phase Fix critical performance issues` → description = "Fix critical performance issues"
+解析命令参数：
+- 所有参数作为 phase 描述
+- 示例：`/gsd:add-phase 添加认证` → 描述 = "添加认证"
+- 示例：`/gsd:add-phase 修复关键性能问题` → 描述 = "修复关键性能问题"
 
-If no arguments provided:
+如果未提供参数：
 
 ```
-ERROR: Phase description required
-Usage: /gsd:add-phase <description>
-Example: /gsd:add-phase Add authentication system
+ERROR: 需要 phase 描述
+用法: /gsd:add-phase <描述>
+示例: /gsd:add-phase 添加认证系统
 ```
 
-Exit.
+退出。
 </step>
 
 <step name="init_context">
-Load phase operation context:
+加载 phase 操作上下文：
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init phase-op "0")
 if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
 ```
 
-Check `roadmap_exists` from init JSON. If false:
+从 init JSON 中检查 `roadmap_exists`。如果为 false：
 ```
-ERROR: No roadmap found (.planning/ROADMAP.md)
-Run /gsd:new-project to initialize.
+ERROR: 未找到 roadmap (.planning/ROADMAP.md)
+运行 /gsd:new-project 进行初始化。
 ```
-Exit.
+退出。
 </step>
 
 <step name="add_phase">
-**Delegate the phase addition to gsd-tools:**
+**委托 gsd-tools 执行 phase 添加：**
 
 ```bash
 RESULT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase add "${description}")
 ```
 
-The CLI handles:
-- Finding the highest existing integer phase number
-- Calculating next phase number (max + 1)
-- Generating slug from description
-- Creating the phase directory (`.planning/phases/{NN}-{slug}/`)
-- Inserting the phase entry into ROADMAP.md with Goal, Depends on, and Plans sections
+CLI 处理：
+- 查找已存在的最大整数 phase 编号
+- 计算下一个 phase 编号（最大值 + 1）
+- 从描述生成 slug
+- 创建 phase 目录 (`.planning/phases/{NN}-{slug}/`)
+- 将 phase 条目插入 ROADMAP.md，包含 Goal、Depends on 和 Plans 部分
 
-Extract from result: `phase_number`, `padded`, `name`, `slug`, `directory`.
+从结果中提取：`phase_number`、`padded`、`name`、`slug`、`directory`。
 </step>
 
 <step name="update_project_state">
-Update STATE.md to reflect the new phase:
+更新 STATE.md 以反映新 phase：
 
-1. Read `.planning/STATE.md`
-2. Under "## Accumulated Context" → "### Roadmap Evolution" add entry:
+1. 读取 `.planning/STATE.md`
+2. 在 "## Accumulated Context" → "### Roadmap Evolution" 下添加条目：
    ```
-   - Phase {N} added: {description}
+   - Phase {N} 已添加：{description}
    ```
 
-If "Roadmap Evolution" section doesn't exist, create it.
+如果 "Roadmap Evolution" 部分不存在，则创建它。
 </step>
 
 <step name="completion">
-Present completion summary:
+展示完成摘要：
 
 ```
-Phase {N} added to current milestone:
-- Description: {description}
-- Directory: .planning/phases/{phase-num}-{slug}/
-- Status: Not planned yet
+Phase {N} 已添加到当前 milestone：
+- 描述：{description}
+- 目录：.planning/phases/{phase-num}-{slug}/
+- 状态：尚未规划
 
-Roadmap updated: .planning/ROADMAP.md
+Roadmap 已更新：.planning/ROADMAP.md
 
 ---
 
-## ▶ Next Up
+## ▶ 下一步
 
 **Phase {N}: {description}**
 
 `/gsd:plan-phase {N}`
 
-<sub>`/clear` first → fresh context window</sub>
+<sub>先 `/clear` → 刷新上下文窗口</sub>
 
 ---
 
-**Also available:**
-- `/gsd:add-phase <description>` — add another phase
-- Review roadmap
+**也可用：**
+- `/gsd:add-phase <描述>` — 添加另一个 phase
+- 查看 roadmap
 
 ---
 ```
@@ -104,9 +104,9 @@ Roadmap updated: .planning/ROADMAP.md
 </process>
 
 <success_criteria>
-- [ ] `gsd-tools phase add` executed successfully
-- [ ] Phase directory created
-- [ ] Roadmap updated with new phase entry
-- [ ] STATE.md updated with roadmap evolution note
-- [ ] User informed of next steps
+- [ ] `gsd-tools phase add` 成功执行
+- [ ] Phase 目录已创建
+- [ ] Roadmap 已更新，包含新 phase 条目
+- [ ] STATE.md 已更新，包含 roadmap 演进记录
+- [ ] 已告知用户下一步操作
 </success_criteria>

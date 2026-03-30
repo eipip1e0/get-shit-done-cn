@@ -11,22 +11,22 @@ requirements:
   - TEST-01
 must_haves:
   truths:
-    - output.txt exists with expected content
+    - output.txt 包含预期内容
   artifacts:
     - output.txt
   key_links: []
 ---
 
 <objective>
-Create a simple output file to prove the SDK can execute a plan end-to-end.
+创建一个简单的输出文件以证明 SDK 可以端到端执行计划。
 </objective>
 
 <tasks>
 <task type="auto">
-<name>Create output file</name>
+<name>创建输出文件</name>
 <files>output.txt</files>
-<action>Create output.txt with content 'hello from gsd-sdk'</action>
+<action>创建 output.txt，内容为 'hello from gsd-sdk'</action>
 <verify>test -f output.txt</verify>
-<done>output.txt exists with expected content</done>
+<done>output.txt 包含预期内容</done>
 </task>
 </tasks>

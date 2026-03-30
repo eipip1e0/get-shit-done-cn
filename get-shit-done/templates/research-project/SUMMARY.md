@@ -1,170 +1,118 @@
-# Research Summary Template
+# 研究汇总模板
 
-Template for `.planning/research/SUMMARY.md` — executive summary of project research with roadmap implications.
+用于 `.planning/research/SUMMARY.md` 的模板 — 项目研究的执行摘要及 roadmap 含义。
 
 <template>
 
 ```markdown
-# Project Research Summary
+# 项目研究汇总
 
-**Project:** [name from PROJECT.md]
-**Domain:** [inferred domain type]
-**Researched:** [date]
-**Confidence:** [HIGH/MEDIUM/LOW]
+**项目：** [来自 PROJECT.md 的名称]
+**领域：** [推断的领域类型]
+**调查日期：** [date]
+**置信度：** [HIGH/MEDIUM/LOW]
 
-## Executive Summary
+## 执行摘要
 
-[2-3 paragraph overview of research findings]
+[2-3 段研究发现概述]
 
-- What type of product this is and how experts build it
-- The recommended approach based on research
-- Key risks and how to mitigate them
+- 这是什么类型的产品，专家如何构建它
+- 基于研究的推荐方法
+- 关键风险及如何缓解
 
-## Key Findings
+## 关键发现
 
-### Recommended Stack
+### 推荐技术栈
 
-[Summary from STACK.md — 1-2 paragraphs]
+[来自 STACK.md 的摘要 — 1-2 段]
 
-**Core technologies:**
-- [Technology]: [purpose] — [why recommended]
-- [Technology]: [purpose] — [why recommended]
-- [Technology]: [purpose] — [why recommended]
+**核心技术：**
+- [技术]：[目的] — [为何推荐]
 
-### Expected Features
+### 预期功能
 
-[Summary from FEATURES.md]
+[来自 FEATURES.md 的摘要]
 
-**Must have (table stakes):**
-- [Feature] — users expect this
-- [Feature] — users expect this
+**必须有（基本功能）：**
+- [功能] — 用户期望这个
 
-**Should have (competitive):**
-- [Feature] — differentiator
-- [Feature] — differentiator
+**应该有（竞争性）：**
+- [功能] — 差异化
 
-**Defer (v2+):**
-- [Feature] — not essential for launch
+**推迟（v2+）：**
+- [功能] — 发布非必需
 
-### Architecture Approach
+### 架构方法
 
-[Summary from ARCHITECTURE.md — 1 paragraph]
+[来自 ARCHITECTURE.md 的摘要 — 1 段]
 
-**Major components:**
-1. [Component] — [responsibility]
-2. [Component] — [responsibility]
-3. [Component] — [responsibility]
+**主要组件：**
+1. [组件] — [职责]
 
-### Critical Pitfalls
+### 关键陷阱
 
-[Top 3-5 from PITFALLS.md]
+[来自 PITFALLS.md 的前 3-5 个]
 
-1. **[Pitfall]** — [how to avoid]
-2. **[Pitfall]** — [how to avoid]
-3. **[Pitfall]** — [how to avoid]
+1. **[陷阱]** — [如何避免]
 
-## Implications for Roadmap
+## 对 Roadmap 的含义
 
-Based on research, suggested phase structure:
+基于研究，建议的 phase 结构：
 
-### Phase 1: [Name]
-**Rationale:** [why this comes first based on research]
-**Delivers:** [what this phase produces]
-**Addresses:** [features from FEATURES.md]
-**Avoids:** [pitfall from PITFALLS.md]
+### Phase 1：[名称]
+**理由：** [为何首先做这个]
+**交付：** [此 phase 产出什么]
 
-### Phase 2: [Name]
-**Rationale:** [why this order]
-**Delivers:** [what this phase produces]
-**Uses:** [stack elements from STACK.md]
-**Implements:** [architecture component]
+### Phase 排序理由
 
-### Phase 3: [Name]
-**Rationale:** [why this order]
-**Delivers:** [what this phase produces]
+- [基于发现的依赖为何此顺序]
 
-[Continue for suggested phases...]
+### 研究标记
 
-### Phase Ordering Rationale
+可能在 planning 期间需要更深入研究的 phases：
+- **Phase [X]：** [原因]
 
-- [Why this order based on dependencies discovered]
-- [Why this grouping based on architecture patterns]
-- [How this avoids pitfalls from research]
+具有标准模式的 phases（跳过 research-phase）：
+- **Phase [X]：** [原因]
 
-### Research Flags
+## 置信度评估
 
-Phases likely needing deeper research during planning:
-- **Phase [X]:** [reason — e.g., "complex integration, needs API research"]
-- **Phase [Y]:** [reason — e.g., "niche domain, sparse documentation"]
+| 领域 | 置信度 | 注意事项 |
+|------|--------|---------|
+| 技术栈 | [HIGH/MEDIUM/LOW] | [原因] |
+| 功能 | [HIGH/MEDIUM/LOW] | [原因] |
 
-Phases with standard patterns (skip research-phase):
-- **Phase [X]:** [reason — e.g., "well-documented, established patterns"]
+**整体置信度：** [HIGH/MEDIUM/LOW]
 
-## Confidence Assessment
+### 需要解决的差距
 
-| Area | Confidence | Notes |
-|------|------------|-------|
-| Stack | [HIGH/MEDIUM/LOW] | [reason] |
-| Features | [HIGH/MEDIUM/LOW] | [reason] |
-| Architecture | [HIGH/MEDIUM/LOW] | [reason] |
-| Pitfalls | [HIGH/MEDIUM/LOW] | [reason] |
+- [差距]：[如何在 planning/execution 期间处理]
 
-**Overall confidence:** [HIGH/MEDIUM/LOW]
+## 来源
 
-### Gaps to Address
+### 主要（高置信度）
+- [Context7 library ID] — [主题]
 
-[Any areas where research was inconclusive or needs validation during implementation]
-
-- [Gap]: [how to handle during planning/execution]
-- [Gap]: [how to handle during planning/execution]
-
-## Sources
-
-### Primary (HIGH confidence)
-- [Context7 library ID] — [topics]
-- [Official docs URL] — [what was checked]
-
-### Secondary (MEDIUM confidence)
-- [Source] — [finding]
-
-### Tertiary (LOW confidence)
-- [Source] — [finding, needs validation]
+### 次要（中置信度）
+- [来源] — [发现]
 
 ---
-*Research completed: [date]*
-*Ready for roadmap: yes*
+*研究完成：[date]*
+*准备就绪可供 roadmap：yes*
 ```
 
 </template>
 
 <guidelines>
 
-**Executive Summary:**
-- Write for someone who will only read this section
-- Include the key recommendation and main risk
-- 2-3 paragraphs maximum
+**执行摘要：** 为只读此部分的人撰写。包含关键推荐和主要风险。最多 2-3 段。
 
-**Key Findings:**
-- Summarize, don't duplicate full documents
-- Link to detailed docs (STACK.md, FEATURES.md, etc.)
-- Focus on what matters for roadmap decisions
+**关键发现：** 摘要而非复制完整文档。链接到详细文档。聚焦对 roadmap 决策重要的内容。
 
-**Implications for Roadmap:**
-- This is the most important section
-- Directly informs roadmap creation
-- Be explicit about phase suggestions and rationale
-- Include research flags for each suggested phase
+**对 Roadmap 的含义：** 这是最重要的部分。直接指导 roadmap 创建。明确说明 phase 建议和理由。
 
-**Confidence Assessment:**
-- Be honest about uncertainty
-- Note gaps that need resolution during planning
-- HIGH = verified with official sources
-- MEDIUM = community consensus, multiple sources agree
-- LOW = single source or inference
+**置信度评估：** 诚实说明不确定性。高 = 用官方来源验证。中 = 社区共识。低 = 单一来源或推断。
 
-**Integration with roadmap creation:**
-- This file is loaded as context during roadmap creation
-- Phase suggestions here become starting point for roadmap
-- Research flags inform phase planning
+**与 roadmap 创建的集成：** 此文件作为上下文在 roadmap 创建期间加载。此处的 phase 建议成为 roadmap 的起点。
 
 </guidelines>

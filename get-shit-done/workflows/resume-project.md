@@ -7,7 +7,7 @@ Use this workflow when:
 </trigger>
 
 <purpose>
-Instantly restore full project context so "Where were we?" has an immediate, complete answer.
+立即恢复完整项目上下文，让"我们到哪了？"有即时、完整的答案。
 </purpose>
 
 <required_reading>
@@ -17,7 +17,7 @@ Instantly restore full project context so "Where were we?" has an immediate, com
 <process>
 
 <step name="initialize">
-Load all context in one call:
+一次调用加载所有上下文：
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init resume)
@@ -26,21 +26,21 @@ if [[ "$INIT" == @file:* ]]; then INIT=$(cat "${INIT#@file:}"); fi
 
 Parse JSON for: `state_exists`, `roadmap_exists`, `project_exists`, `planning_exists`, `has_interrupted_agent`, `interrupted_agent_id`, `commit_docs`.
 
-**If `state_exists` is true:** Proceed to load_state
-**If `state_exists` is false but `roadmap_exists` or `project_exists` is true:** Offer to reconstruct STATE.md
-**If `planning_exists` is false:** This is a new project - route to /gsd:new-project
+**如果 `state_exists` 为 true：** 继续到 load_state
+**如果 `state_exists` 为 false 但 `roadmap_exists` 或 `project_exists` 为 true：** 提供重建 STATE.md
+**如果 `planning_exists` 为 false：** This is a new project - route to /gsd:new-project
 </step>
 
 <step name="load_state">
 
-Read and parse STATE.md, then PROJECT.md:
+读取并解析 STATE.md，然后 PROJECT.md：
 
 ```bash
 cat .planning/STATE.md
 cat .planning/PROJECT.md
 ```
 
-**From STATE.md extract:**
+**从 STATE.md 提取：**
 
 - **Project Reference**: Core value and current focus
 - **Current Position**: Phase X of Y, Plan A of B, Status
@@ -50,7 +50,7 @@ cat .planning/PROJECT.md
 - **Blockers/Concerns**: Issues carried forward
 - **Session Continuity**: Where we left off, any resume files
 
-**From PROJECT.md extract:**
+**从 PROJECT.md 提取：**
 
 - **What This Is**: Current accurate description
 - **Requirements**: Validated, Active, Out of Scope
@@ -60,7 +60,7 @@ cat .planning/PROJECT.md
 </step>
 
 <step name="check_incomplete_work">
-Look for incomplete work that needs attention:
+查找需要注意的未完成工作：
 
 ```bash
 # Check for structured handoff (preferred — machine-readable)
@@ -82,7 +82,7 @@ if [ "$has_interrupted_agent" = "true" ]; then
 fi
 ```
 
-**If HANDOFF.json exists:**
+**如果 HANDOFF.json 存在：**
 
 - This is the primary resumption source — structured data from `/gsd:pause-work`
 - Parse `status`, `phase`, `plan`, `task`, `total_tasks`, `next_action`
@@ -93,18 +93,18 @@ fi
 - Flag: "Found structured handoff — resuming from task {task}/{total_tasks}"
 - **After successful resumption, delete HANDOFF.json** (it's a one-shot artifact)
 
-**If .continue-here file exists (fallback):**
+**如果 .continue-here 文件存在（回退）：**
 
 - This is a mid-plan resumption point
 - Read the file for specific resumption context
 - Flag: "Found mid-plan checkpoint"
 
-**If PLAN without SUMMARY exists:**
+**如果存在无 SUMMARY 的 PLAN：**
 
 - Execution was started but not completed
 - Flag: "Found incomplete plan execution"
 
-**If interrupted agent found:**
+**如果发现中断的 agent：**
 
 - Subagent was spawned but session ended before completion
 - Read agent-history.json for task details
@@ -112,7 +112,7 @@ fi
   </step>
 
 <step name="present_status">
-Present complete project status to user:
+向用户展示完整项目状态：
 
 ```
 ╔══════════════════════════════════════════════════════════════╗
@@ -154,29 +154,29 @@ Present complete project status to user:
 </step>
 
 <step name="determine_next_action">
-Based on project state, determine the most logical next action:
+根据项目状态，确定最合乎逻辑的下一个操作：
 
-**If interrupted agent exists:**
+**如果存在中断的 agent：**
 → Primary: Resume interrupted agent (Task tool with resume parameter)
 → Option: Start fresh (abandon agent work)
 
-**If HANDOFF.json exists:**
+**如果 HANDOFF.json 存在：**
 → Primary: Resume from structured handoff (highest priority — specific task/blocker context)
 → Option: Discard handoff and reassess from files
 
-**If .continue-here file exists:**
+**如果 .continue-here 文件存在：**
 → Fallback: Resume from checkpoint
 → Option: Start fresh on current plan
 
-**If incomplete plan (PLAN without SUMMARY):**
+**如果计划不完整（无 SUMMARY 的 PLAN）：**
 → Primary: Complete the incomplete plan
-→ Option: Abandon and move on
+→ Option: 放弃 and move on
 
-**If phase in progress, all plans complete:**
+**如果 phase 进行中，所有计划完成：**
 → Primary: Advance to next phase (via internal transition workflow)
 → Option: Review completed work
 
-**If phase ready to plan:**
+**如果 phase 准备规划：**
 → Check if CONTEXT.md exists for this phase:
 
 - If CONTEXT.md missing:
@@ -186,13 +186,13 @@ Based on project state, determine the most logical next action:
   → Primary: Plan the phase
   → Option: Review roadmap
 
-**If phase ready to execute:**
+**如果 phase 准备执行：**
 → Primary: Execute next plan
 → Option: Review the plan first
 </step>
 
 <step name="offer_options">
-Present contextual options based on project state:
+根据项目状态提供上下文相关选项：
 
 ```
 What would you like to do?
@@ -225,13 +225,13 @@ Wait for user selection.
 </step>
 
 <step name="route_to_workflow">
-Based on user selection, route to appropriate workflow:
+根据用户选择，路由到适当的 workflow：
 
 - **Execute plan** → Show command for user to run after clearing:
   ```
   ---
 
-  ## ▶ Next Up
+  ## ▶ 下一步
 
   **{phase}-{plan}: [Plan Name]** — [objective from PLAN.md]
 
@@ -245,7 +245,7 @@ Based on user selection, route to appropriate workflow:
   ```
   ---
 
-  ## ▶ Next Up
+  ## ▶ 下一步
 
   **Phase [N]: [Name]** — [Goal from ROADMAP.md]
 
@@ -255,7 +255,7 @@ Based on user selection, route to appropriate workflow:
 
   ---
 
-  **Also available:**
+  **也可用：**
   - `/gsd:discuss-phase [N] ${GSD_WS}` — gather context first
   - `/gsd:research-phase [N] ${GSD_WS}` — investigate unknowns
 
@@ -264,13 +264,13 @@ Based on user selection, route to appropriate workflow:
 - **Advance to next phase** → ./transition.md (internal workflow, invoked inline — NOT a user command)
 - **Check todos** → Read .planning/todos/pending/, present summary
 - **Review alignment** → Read PROJECT.md, compare to current state
-- **Something else** → Ask what they need
+- **其他** → Ask what they need
 </step>
 
 <step name="update_session">
-Before proceeding to routed workflow, update session continuity:
+在继续到路由的 workflow 前，更新 session 连续性：
 
-Update STATE.md:
+更新 STATE.md:
 
 ```markdown
 ## Session Continuity
@@ -293,7 +293,7 @@ If STATE.md is missing but other artifacts exist:
 1. Read PROJECT.md → Extract "What This Is" and Core Value
 2. Read ROADMAP.md → Determine phases, find current position
 3. Scan \*-SUMMARY.md files → Extract decisions, concerns
-4. Count pending todos in .planning/todos/pending/
+4. Count 个待处理 todos in .planning/todos/pending/
 5. Check for .continue-here files → Session continuity
 
 Reconstruct and write STATE.md, then proceed normally.

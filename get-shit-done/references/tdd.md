@@ -1,40 +1,40 @@
 <overview>
-TDD is about design quality, not coverage metrics. The red-green-refactor cycle forces you to think about behavior before implementation, producing cleaner interfaces and more testable code.
+TDD 关乎设计质量，而非覆盖率指标。红-绿-重构循环迫使你在实现前思考行为，产生更清晰的接口和更可测试的代码。
 
-**Principle:** If you can describe the behavior as `expect(fn(input)).toBe(output)` before writing `fn`, TDD improves the result.
+**原则：** 如果你在写 `fn` 之前能将行为描述为 `expect(fn(input)).toBe(output)`，TDD 就能改善结果。
 
-**Key insight:** TDD work is fundamentally heavier than standard tasks—it requires 2-3 execution cycles (RED → GREEN → REFACTOR), each with file reads, test runs, and potential debugging. TDD features get dedicated plans to ensure full context is available throughout the cycle.
+**关键洞察：** TDD 工作本质上比标准 task 更繁重 — 它需要 2-3 个执行周期（RED → GREEN → REFACTOR），每个周期都涉及文件读取、测试运行和可能的调试。TDD 功能需要专属 plan 以确保整个周期都有完整上下文。
 </overview>
 
 <when_to_use_tdd>
-## When TDD Improves Quality
+## TDD 何时能提升质量
 
-**TDD candidates (create a TDD plan):**
-- Business logic with defined inputs/outputs
-- API endpoints with request/response contracts
-- Data transformations, parsing, formatting
-- Validation rules and constraints
-- Algorithms with testable behavior
-- State machines and workflows
-- Utility functions with clear specifications
+**TDD 候选者（创建 TDD plan）：**
+- 有明确输入/输出的业务逻辑
+- 有请求/响应契约的 API endpoints
+- 数据转换、解析、格式化
+- 验证规则和约束
+- 有可测试行为的算法
+- 状态机和 workflow
+- 有清晰规格的工具函数
 
-**Skip TDD (use standard plan with `type="auto"` tasks):**
-- UI layout, styling, visual components
-- Configuration changes
-- Glue code connecting existing components
-- One-off scripts and migrations
-- Simple CRUD with no business logic
-- Exploratory prototyping
+**跳过 TDD（使用带 `type="auto"` tasks 的标准 plan）：**
+- UI 布局、样式、视觉组件
+- 配置变更
+- 连接现有组件的粘合代码
+- 一次性脚本和迁移
+- 没有业务逻辑的简单 CRUD
+- 探索性原型
 
-**Heuristic:** Can you write `expect(fn(input)).toBe(output)` before writing `fn`?
-→ Yes: Create a TDD plan
-→ No: Use standard plan, add tests after if needed
+**启发式方法：** 你能在写 `fn` 之前写出 `expect(fn(input)).toBe(output)` 吗？
+→ 能：创建 TDD plan
+→ 不能：使用标准 plan，需要时再添加测试
 </when_to_use_tdd>
 
 <tdd_plan_structure>
-## TDD Plan Structure
+## TDD Plan 结构
 
-Each TDD plan implements **one feature** through the full RED-GREEN-REFACTOR cycle.
+每个 TDD plan 通过完整的 RED-GREEN-REFACTOR 周期实现**一个功能**。
 
 ```markdown
 ---
@@ -44,9 +44,9 @@ type: tdd
 ---
 
 <objective>
-[What feature and why]
-Purpose: [Design benefit of TDD for this feature]
-Output: [Working, tested feature]
+[什么功能和为什么]
+目的：[TDD 对此功能的设计优势]
+输出：[可运行、已测试的功能]
 </objective>
 
 <context>
@@ -56,89 +56,89 @@ Output: [Working, tested feature]
 </context>
 
 <feature>
-  <name>[Feature name]</name>
-  <files>[source file, test file]</files>
+  <name>[功能名称]</name>
+  <files>[源文件, 测试文件]</files>
   <behavior>
-    [Expected behavior in testable terms]
-    Cases: input → expected output
+    [以可测试术语描述的预期行为]
+    案例：输入 → 预期输出
   </behavior>
-  <implementation>[How to implement once tests pass]</implementation>
+  <implementation>[测试通过后如何实现]</implementation>
 </feature>
 
 <verification>
-[Test command that proves feature works]
+[证明功能可用的测试 command]
 </verification>
 
 <success_criteria>
-- Failing test written and committed
-- Implementation passes test
-- Refactor complete (if needed)
-- All 2-3 commits present
+- 已编写并提交失败的测试
+- 实现通过了测试
+- 重构完成（如需要）
+- 所有 2-3 次提交都存在
 </success_criteria>
 
 <output>
-After completion, create SUMMARY.md with:
-- RED: What test was written, why it failed
-- GREEN: What implementation made it pass
-- REFACTOR: What cleanup was done (if any)
-- Commits: List of commits produced
+完成后，创建 SUMMARY.md，包含：
+- RED：编写了什么测试，为什么失败
+- GREEN：什么实现使其通过
+- REFACTOR：做了什么清理（如有）
+- Commits：产生的提交列表
 </output>
 ```
 
-**One feature per TDD plan.** If features are trivial enough to batch, they're trivial enough to skip TDD—use a standard plan and add tests after.
+**每个 TDD plan 一个功能。** 如果功能简单到可以批量处理，那它们也简单到可以跳过 TDD — 使用标准 plan 并在之后添加测试。
 </tdd_plan_structure>
 
 <execution_flow>
-## Red-Green-Refactor Cycle
+## 红-绿-重构周期
 
-**RED - Write failing test:**
-1. Create test file following project conventions
-2. Write test describing expected behavior (from `<behavior>` element)
-3. Run test - it MUST fail
-4. If test passes: feature exists or test is wrong. Investigate.
-5. Commit: `test({phase}-{plan}): add failing test for [feature]`
+**RED - 编写失败的测试：**
+1. 按照项目惯例创建测试文件
+2. 编写描述预期行为的测试（来自 `<behavior>` 元素）
+3. 运行测试 — 它必须失败
+4. 如果测试通过：功能已存在或测试有误。需要调查。
+5. 提交：`test({phase}-{plan}): add failing test for [feature]`
 
-**GREEN - Implement to pass:**
-1. Write minimal code to make test pass
-2. No cleverness, no optimization - just make it work
-3. Run test - it MUST pass
-4. Commit: `feat({phase}-{plan}): implement [feature]`
+**GREEN - 实现使其通过：**
+1. 编写最少的代码使测试通过
+2. 不炫技、不优化 — 只是让它工作
+3. 运行测试 — 它必须通过
+4. 提交：`feat({phase}-{plan}): implement [feature]`
 
-**REFACTOR (if needed):**
-1. Clean up implementation if obvious improvements exist
-2. Run tests - MUST still pass
-3. Only commit if changes made: `refactor({phase}-{plan}): clean up [feature]`
+**REFACTOR（如需要）：**
+1. 如果存在明显的改进，清理实现
+2. 运行测试 — 必须仍然通过
+3. 仅在有变更时提交：`refactor({phase}-{plan}): clean up [feature]`
 
-**Result:** Each TDD plan produces 2-3 atomic commits.
+**结果：** 每个 TDD plan 产生 2-3 个原子提交。
 </execution_flow>
 
 <test_quality>
-## Good Tests vs Bad Tests
+## 好测试 vs 坏测试
 
-**Test behavior, not implementation:**
-- Good: "returns formatted date string"
-- Bad: "calls formatDate helper with correct params"
-- Tests should survive refactors
+**测试行为，不测试实现：**
+- 好："返回格式化的日期字符串"
+- 坏："调用 formatDate 辅助函数并传入正确参数"
+- 测试应在重构后仍能存活
 
-**One concept per test:**
-- Good: Separate tests for valid input, empty input, malformed input
-- Bad: Single test checking all edge cases with multiple assertions
+**一个测试一个概念：**
+- 好：对有效输入、空输入、格式错误输入分别测试
+- 坏：单个测试用多个断言检查所有边界情况
 
-**Descriptive names:**
-- Good: "should reject empty email", "returns null for invalid ID"
-- Bad: "test1", "handles error", "works correctly"
+**描述性名称：**
+- 好："应拒绝空邮箱"、"无效 ID 返回 null"
+- 坏："test1"、"处理错误"、"正常工作"
 
-**No implementation details:**
-- Good: Test public API, observable behavior
-- Bad: Mock internals, test private methods, assert on internal state
+**不包含实现细节：**
+- 好：测试公共 API、可观察行为
+- 坏：Mock 内部实现、测试私有方法、断言内部状态
 </test_quality>
 
 <framework_setup>
-## Test Framework Setup (If None Exists)
+## 测试框架设置（如果没有）
 
-When executing a TDD plan but no test framework is configured, set it up as part of the RED phase:
+当执行 TDD plan 但没有配置测试框架时，将其作为 RED phase 的一部分进行设置：
 
-**1. Detect project type:**
+**1. 检测项目类型：**
 ```bash
 # JavaScript/TypeScript
 if [ -f package.json ]; then echo "node"; fi
@@ -153,66 +153,66 @@ if [ -f go.mod ]; then echo "go"; fi
 if [ -f Cargo.toml ]; then echo "rust"; fi
 ```
 
-**2. Install minimal framework:**
-| Project | Framework | Install |
-|---------|-----------|---------|
+**2. 安装最小框架：**
+| 项目 | 框架 | 安装 |
+|------|------|------|
 | Node.js | Jest | `npm install -D jest @types/jest ts-jest` |
 | Node.js (Vite) | Vitest | `npm install -D vitest` |
 | Python | pytest | `pip install pytest` |
-| Go | testing | Built-in |
-| Rust | cargo test | Built-in |
+| Go | testing | 内置 |
+| Rust | cargo test | 内置 |
 
-**3. Create config if needed:**
-- Jest: `jest.config.js` with ts-jest preset
-- Vitest: `vitest.config.ts` with test globals
-- pytest: `pytest.ini` or `pyproject.toml` section
+**3. 如需要则创建配置：**
+- Jest：`jest.config.js`，使用 ts-jest preset
+- Vitest：`vitest.config.ts`，启用 test globals
+- pytest：`pytest.ini` 或 `pyproject.toml` 中的 section
 
-**4. Verify setup:**
+**4. 验证设置：**
 ```bash
-# Run empty test suite - should pass with 0 tests
+# 运行空测试套件 — 应通过且 0 个测试
 npm test  # Node
 pytest    # Python
 go test ./...  # Go
 cargo test    # Rust
 ```
 
-**5. Create first test file:**
-Follow project conventions for test location:
-- `*.test.ts` / `*.spec.ts` next to source
-- `__tests__/` directory
-- `tests/` directory at root
+**5. 创建第一个测试文件：**
+按照项目惯例确定测试位置：
+- `*.test.ts` / `*.spec.ts` 在源文件旁边
+- `__tests__/` 目录
+- `tests/` 目录在根目录
 
-Framework setup is a one-time cost included in the first TDD plan's RED phase.
+框架设置是一次性成本，包含在第一个 TDD plan 的 RED phase 中。
 </framework_setup>
 
 <error_handling>
-## Error Handling
+## 错误处理
 
-**Test doesn't fail in RED phase:**
-- Feature may already exist - investigate
-- Test may be wrong (not testing what you think)
-- Fix before proceeding
+**RED phase 测试没有失败：**
+- 功能可能已存在 — 需要调查
+- 测试可能有误（没有测试你认为的内容）
+- 在继续前修复
 
-**Test doesn't pass in GREEN phase:**
-- Debug implementation
-- Don't skip to refactor
-- Keep iterating until green
+**GREEN phase 测试没有通过：**
+- 调试实现
+- 不要跳到 refactor
+- 持续迭代直到通过
 
-**Tests fail in REFACTOR phase:**
-- Undo refactor
-- Commit was premature
-- Refactor in smaller steps
+**REFACTOR phase 测试失败：**
+- 撤销重构
+- 提交过早
+- 以更小的步骤重构
 
-**Unrelated tests break:**
-- Stop and investigate
-- May indicate coupling issue
-- Fix before proceeding
+**不相关的测试失败：**
+- 停止并调查
+- 可能表示耦合问题
+- 在继续前修复
 </error_handling>
 
 <commit_pattern>
-## Commit Pattern for TDD Plans
+## TDD Plan 的提交模式
 
-TDD plans produce 2-3 atomic commits (one per phase):
+TDD plan 产生 2-3 个原子提交（每个 phase 一个）：
 
 ```
 test(08-02): add failing test for email validation
@@ -234,30 +234,30 @@ refactor(08-02): extract regex to constant (optional)
 - Tests still pass
 ```
 
-**Comparison with standard plans:**
-- Standard plans: 1 commit per task, 2-4 commits per plan
-- TDD plans: 2-3 commits for single feature
+**与标准 plan 的对比：**
+- 标准 plan：每个 task 1 次提交，每个 plan 2-4 次提交
+- TDD plan：单个功能 2-3 次提交
 
-Both follow same format: `{type}({phase}-{plan}): {description}`
+两者遵循相同格式：`{type}({phase}-{plan}): {description}`
 
-**Benefits:**
-- Each commit independently revertable
-- Git bisect works at commit level
-- Clear history showing TDD discipline
-- Consistent with overall commit strategy
+**优势：**
+- 每次提交可独立回退
+- Git bisect 在提交级别工作
+- 清晰的历史显示 TDD 纪律
+- 与整体提交策略一致
 </commit_pattern>
 
 <context_budget>
-## Context Budget
+## 上下文预算
 
-TDD plans target **~40% context usage** (lower than standard plans' ~50%).
+TDD plan 目标为 **约 40% 上下文使用率**（低于标准 plan 的约 50%）。
 
-Why lower:
-- RED phase: write test, run test, potentially debug why it didn't fail
-- GREEN phase: implement, run test, potentially iterate on failures
-- REFACTOR phase: modify code, run tests, verify no regressions
+原因：
+- RED phase：编写测试、运行测试、可能调试为什么没有失败
+- GREEN phase：实现、运行测试、可能迭代失败
+- REFACTOR phase：修改代码、运行测试、验证无回归
 
-Each phase involves reading files, running commands, analyzing output. The back-and-forth is inherently heavier than linear task execution.
+每个阶段都涉及读取文件、运行命令、分析输出。来来回回本质上比线性 task 执行更重。
 
-Single feature focus ensures full quality throughout the cycle.
+单一功能聚焦确保整个周期的完整质量。
 </context_budget>

@@ -1,64 +1,52 @@
-# GSD User Guide
+# GSD 用户指南
 
-A detailed reference for workflows, troubleshooting, and configuration. For quick-start setup, see the [README](../README.md).
-
----
-
-## Table of Contents
-
-- [Workflow Diagrams](#workflow-diagrams)
-- [UI Design Contract](#ui-design-contract)
-- [Backlog & Threads](#backlog--threads)
-- [Workstreams](#workstreams)
-- [Security](#security)
-- [Command Reference](#command-reference)
-- [Configuration Reference](#configuration-reference)
-- [Usage Examples](#usage-examples)
-- [Troubleshooting](#troubleshooting)
-- [Recovery Quick Reference](#recovery-quick-reference)
+工作流、故障排除和配置的详细参考。快速入门设置请参阅 [README](README.md)。
 
 ---
 
-## Workflow Diagrams
+## 目录
 
-### Full Project Lifecycle
+- [工作流图解](#工作流图解)
+- [命令参考](#命令参考)
+- [配置参考](#配置参考)
+- [使用示例](#使用示例)
+- [故障排除](#故障排除)
+- [恢复快速参考](#恢复快速参考)
+
+---
+
+## 工作流图解
+
+### 完整项目生命周期
 
 ```
   ┌──────────────────────────────────────────────────┐
-  │                   NEW PROJECT                    │
+  │                   新建项目                        │
   │  /gsd:new-project                                │
-  │  Questions -> Research -> Requirements -> Roadmap│
+  │  提问 -> 研究 -> 需求 -> 路线图                    │
   └─────────────────────────┬────────────────────────┘
                             │
              ┌──────────────▼─────────────┐
-             │      FOR EACH PHASE:       │
+             │      每个阶段:              │
              │                            │
              │  ┌────────────────────┐    │
-             │  │ /gsd:discuss-phase │    │  <- Lock in preferences
+             │  │ /gsd:discuss-phase │    │  <- 锁定偏好
              │  └──────────┬─────────┘    │
              │             │              │
              │  ┌──────────▼─────────┐    │
-             │  │ /gsd:ui-phase      │    │  <- Design contract (frontend)
+             │  │ /gsd:plan-phase    │    │  <- 研究 + 规划 + 验证
              │  └──────────┬─────────┘    │
              │             │              │
              │  ┌──────────▼─────────┐    │
-             │  │ /gsd:plan-phase    │    │  <- Research + Plan + Verify
+             │  │ /gsd:execute-phase │    │  <- 并行执行
              │  └──────────┬─────────┘    │
              │             │              │
              │  ┌──────────▼─────────┐    │
-             │  │ /gsd:execute-phase │    │  <- Parallel execution
+             │  │ /gsd:verify-work   │    │  <- 手动 UAT
              │  └──────────┬─────────┘    │
              │             │              │
-             │  ┌──────────▼─────────┐    │
-             │  │ /gsd:verify-work   │    │  <- Manual UAT
-             │  └──────────┬─────────┘    │
-             │             │              │
-             │  ┌──────────▼─────────┐    │
-             │  │ /gsd:ship          │    │  <- Create PR (optional)
-             │  └──────────┬─────────┘    │
-             │             │              │
-             │     Next Phase?────────────┘
-             │             │ No
+             │     下一阶段?────────────┘
+             │             │ 否
              └─────────────┼──────────────┘
                             │
             ┌───────────────▼──────────────┐
@@ -66,408 +54,184 @@ A detailed reference for workflows, troubleshooting, and configuration. For quic
             │  /gsd:complete-milestone     │
             └───────────────┬──────────────┘
                             │
-                   Another milestone?
+                   另一个里程碑?
                        │          │
-                      Yes         No -> Done!
+                      是         否 -> 完成!
                        │
                ┌───────▼──────────────┐
                │  /gsd:new-milestone  │
                └──────────────────────┘
 ```
 
-### Planning Agent Coordination
+### 规划代理协调
 
 ```
   /gsd:plan-phase N
          │
-         ├── Phase Researcher (x4 parallel)
-         │     ├── Stack researcher
-         │     ├── Features researcher
-         │     ├── Architecture researcher
-         │     └── Pitfalls researcher
+         ├── 阶段研究员 (x4 并行)
+         │     ├── 技术栈研究员
+         │     ├── 功能研究员
+         │     ├── 架构研究员
+         │     └── 陷阱研究员
          │           │
          │     ┌──────▼──────┐
          │     │ RESEARCH.md │
          │     └──────┬──────┘
          │            │
          │     ┌──────▼──────┐
-         │     │   Planner   │  <- Reads PROJECT.md, REQUIREMENTS.md,
+         │     │   规划者    │  <- 读取 PROJECT.md, REQUIREMENTS.md,
          │     │             │     CONTEXT.md, RESEARCH.md
          │     └──────┬──────┘
          │            │
          │     ┌──────▼───────────┐     ┌────────┐
-         │     │   Plan Checker   │────>│ PASS?  │
+         │     │   计划检查器     │────>│ 通过?  │
          │     └──────────────────┘     └───┬────┘
          │                                  │
-         │                             Yes  │  No
+         │                             是   │  否
          │                              │   │   │
-         │                              │   └───┘  (loop, up to 3x)
+         │                              │   └───┘  (循环，最多 3 次)
          │                              │
          │                        ┌─────▼──────┐
-         │                        │ PLAN files │
+         │                        │ PLAN 文件  │
          │                        └────────────┘
-         └── Done
+         └── 完成
 ```
 
-### Validation Architecture (Nyquist Layer)
+### 验证架构 (Nyquist 层)
 
-During plan-phase research, GSD now maps automated test coverage to each phase
-requirement before any code is written. This ensures that when Claude's executor
-commits a task, a feedback mechanism already exists to verify it within seconds.
+在 plan-phase 研究期间，GSD 现在在任何代码编写之前将自动化测试覆盖率映射到每个阶段需求。这确保当 Claude 的执行者提交任务时，反馈机制已经存在可以在几秒钟内验证它。
 
-The researcher detects your existing test infrastructure, maps each requirement to
-a specific test command, and identifies any test scaffolding that must be created
-before implementation begins (Wave 0 tasks).
+研究员检测你现有的测试基础设施，将每个需求映射到特定的测试命令，并识别在实现开始之前必须创建的任何测试脚手架（波次 0 任务）。
 
-The plan-checker enforces this as an 8th verification dimension: plans where tasks
-lack automated verify commands will not be approved.
+计划检查器将其强制作为第 8 个验证维度：缺少自动化验证命令的计划将不会被批准。
 
-**Output:** `{phase}-VALIDATION.md` -- the feedback contract for the phase.
+**输出：** `{阶段}-VALIDATION.md` —— 阶段的反馈契约。
 
-**Disable:** Set `workflow.nyquist_validation: false` in `/gsd:settings` for
-rapid prototyping phases where test infrastructure isn't the focus.
+**禁用：** 在 `/gsd:settings` 中设置 `workflow.nyquist_validation: false`，用于测试基础设施不是重点的快速原型阶段。
 
-### Retroactive Validation (`/gsd:validate-phase`)
+### 追溯验证 (`/gsd:validate-phase`)
 
-For phases executed before Nyquist validation existed, or for existing codebases
-with only traditional test suites, retroactively audit and fill coverage gaps:
+对于在 Nyquist 验证存在之前执行的阶段，或只有传统测试套件的现有代码库，追溯审计并填补覆盖缺口：
 
 ```
   /gsd:validate-phase N
          |
-         +-- Detect state (VALIDATION.md exists? SUMMARY.md exists?)
+         +-- 检测状态 (VALIDATION.md 存在? SUMMARY.md 存在?)
          |
-         +-- Discover: scan implementation, map requirements to tests
+         +-- 发现: 扫描实现，将需求映射到测试
          |
-         +-- Analyze gaps: which requirements lack automated verification?
+         +-- 分析缺口: 哪些需求缺少自动化验证?
          |
-         +-- Present gap plan for approval
+         +-- 呈现缺口计划供审批
          |
-         +-- Spawn auditor: generate tests, run, debug (max 3 attempts)
+         +-- 生成审计器: 生成测试，运行，调试（最多 3 次尝试）
          |
-         +-- Update VALIDATION.md
+         +-- 更新 VALIDATION.md
                |
-               +-- COMPLIANT -> all requirements have automated checks
-               +-- PARTIAL -> some gaps escalated to manual-only
+               +-- COMPLIANT -> 所有需求都有自动化检查
+               +-- PARTIAL -> 部分缺口升级为仅手动
 ```
 
-The auditor never modifies implementation code — only test files and
-VALIDATION.md. If a test reveals an implementation bug, it's flagged as an
-escalation for you to address.
+审计器从不修改实现代码 —— 只修改测试文件和 VALIDATION.md。如果测试发现实现 bug，它会标记为升级让你处理。
 
-**When to use:** After executing phases that were planned before Nyquist was
-enabled, or after `/gsd:audit-milestone` surfaces Nyquist compliance gaps.
+**何时使用：** 在启用了 Nyquist 之前规划的阶段执行后，或在 `/gsd:audit-milestone` 发现 Nyquist 合规缺口后。
 
-### Assumptions Discussion Mode
-
-By default, `/gsd:discuss-phase` asks open-ended questions about your implementation preferences. Assumptions mode inverts this: GSD reads your codebase first, surfaces structured assumptions about how it would build the phase, and asks only for corrections.
-
-**Enable:** Set `workflow.discuss_mode` to `'assumptions'` via `/gsd:settings`.
-
-**How it works:**
-1. Reads PROJECT.md, codebase mapping, and existing conventions
-2. Generates a structured list of assumptions (tech choices, patterns, file locations)
-3. Presents assumptions for you to confirm, correct, or expand
-4. Writes CONTEXT.md from confirmed assumptions
-
-**When to use:**
-- Experienced developers who already know their codebase well
-- Rapid iteration where open-ended questions slow you down
-- Projects where patterns are well-established and predictable
-
-See [docs/workflow-discuss-mode.md](workflow-discuss-mode.md) for the full discuss-mode reference.
-
----
-
-## UI Design Contract
-
-### Why
-
-AI-generated frontends are visually inconsistent not because Claude Code is bad at UI but because no design contract existed before execution. Five components built without a shared spacing scale, color contract, or copywriting standard produce five slightly different visual decisions.
-
-`/gsd:ui-phase` locks the design contract before planning. `/gsd:ui-review` audits the result after execution.
-
-### Commands
-
-| Command | Description |
-|---------|-------------|
-| `/gsd:ui-phase [N]` | Generate UI-SPEC.md design contract for a frontend phase |
-| `/gsd:ui-review [N]` | Retroactive 6-pillar visual audit of implemented UI |
-
-### Workflow: `/gsd:ui-phase`
-
-**When to run:** After `/gsd:discuss-phase`, before `/gsd:plan-phase` — for phases with frontend/UI work.
-
-**Flow:**
-1. Reads CONTEXT.md, RESEARCH.md, REQUIREMENTS.md for existing decisions
-2. Detects design system state (shadcn components.json, Tailwind config, existing tokens)
-3. shadcn initialization gate — offers to initialize if React/Next.js/Vite project has none
-4. Asks only unanswered design contract questions (spacing, typography, color, copywriting, registry safety)
-5. Writes `{phase}-UI-SPEC.md` to phase directory
-6. Validates against 6 dimensions (Copywriting, Visuals, Color, Typography, Spacing, Registry Safety)
-7. Revision loop if BLOCKED (max 2 iterations)
-
-**Output:** `{padded_phase}-UI-SPEC.md` in `.planning/phases/{phase-dir}/`
-
-### Workflow: `/gsd:ui-review`
-
-**When to run:** After `/gsd:execute-phase` or `/gsd:verify-work` — for any project with frontend code.
-
-**Standalone:** Works on any project, not just GSD-managed ones. If no UI-SPEC.md exists, audits against abstract 6-pillar standards.
-
-**6 Pillars (scored 1-4 each):**
-1. Copywriting — CTA labels, empty states, error states
-2. Visuals — focal points, visual hierarchy, icon accessibility
-3. Color — accent usage discipline, 60/30/10 compliance
-4. Typography — font size/weight constraint adherence
-5. Spacing — grid alignment, token consistency
-6. Experience Design — loading/error/empty state coverage
-
-**Output:** `{padded_phase}-UI-REVIEW.md` in phase directory with scores and top 3 priority fixes.
-
-### Configuration
-
-| Setting | Default | Description |
-|---------|---------|-------------|
-| `workflow.ui_phase` | `true` | Generate UI design contracts for frontend phases |
-| `workflow.ui_safety_gate` | `true` | plan-phase prompts to run /gsd:ui-phase for frontend phases |
-
-Both follow the absent=enabled pattern. Disable via `/gsd:settings`.
-
-### shadcn Initialization
-
-For React/Next.js/Vite projects, the UI researcher offers to initialize shadcn if no `components.json` is found. The flow:
-
-1. Visit `ui.shadcn.com/create` and configure your preset
-2. Copy the preset string
-3. Run `npx shadcn init --preset {paste}`
-4. Preset encodes the entire design system — colors, border radius, fonts
-
-The preset string becomes a first-class GSD planning artifact, reproducible across phases and milestones.
-
-### Registry Safety Gate
-
-Third-party shadcn registries can inject arbitrary code. The safety gate requires:
-- `npx shadcn view {component}` — inspect before installing
-- `npx shadcn diff {component}` — compare against official
-
-Controlled by `workflow.ui_safety_gate` config toggle.
-
-### Screenshot Storage
-
-`/gsd:ui-review` captures screenshots via Playwright CLI to `.planning/ui-reviews/`. A `.gitignore` is created automatically to prevent binary files from reaching git. Screenshots are cleaned up during `/gsd:complete-milestone`.
-
----
-
-## Backlog & Threads
-
-### Backlog Parking Lot
-
-Ideas that aren't ready for active planning go into the backlog using 999.x numbering, keeping them outside the active phase sequence.
-
-```
-/gsd:add-backlog "GraphQL API layer"     # Creates 999.1-graphql-api-layer/
-/gsd:add-backlog "Mobile responsive"     # Creates 999.2-mobile-responsive/
-```
-
-Backlog items get full phase directories, so you can use `/gsd:discuss-phase 999.1` to explore an idea further or `/gsd:plan-phase 999.1` when it's ready.
-
-**Review and promote** with `/gsd:review-backlog` — it shows all backlog items and lets you promote (move to active sequence), keep (leave in backlog), or remove (delete).
-
-### Seeds
-
-Seeds are forward-looking ideas with trigger conditions. Unlike backlog items, seeds surface automatically when the right milestone arrives.
-
-```
-/gsd:plant-seed "Add real-time collab when WebSocket infra is in place"
-```
-
-Seeds preserve the full WHY and WHEN to surface. `/gsd:new-milestone` scans all seeds and presents matches.
-
-**Storage:** `.planning/seeds/SEED-NNN-slug.md`
-
-### Persistent Context Threads
-
-Threads are lightweight cross-session knowledge stores for work that spans multiple sessions but doesn't belong to any specific phase.
-
-```
-/gsd:thread                              # List all threads
-/gsd:thread fix-deploy-key-auth          # Resume existing thread
-/gsd:thread "Investigate TCP timeout"    # Create new thread
-```
-
-Threads are lighter weight than `/gsd:pause-work` — no phase state, no plan context. Each thread file includes Goal, Context, References, and Next Steps sections.
-
-Threads can be promoted to phases (`/gsd:add-phase`) or backlog items (`/gsd:add-backlog`) when they mature.
-
-**Storage:** `.planning/threads/{slug}.md`
-
----
-
-## Workstreams
-
-Workstreams let you work on multiple milestone areas concurrently without state collisions. Each workstream gets its own isolated `.planning/` state, so switching between them doesn't clobber progress.
-
-**When to use:** You're working on milestone features that span different concern areas (e.g., backend API and frontend dashboard) and want to plan, execute, or discuss them independently without context bleed.
-
-### Commands
-
-| Command | Purpose |
-|---------|---------|
-| `/gsd:workstreams create <name>` | Create a new workstream with isolated planning state |
-| `/gsd:workstreams switch <name>` | Switch active context to a different workstream |
-| `/gsd:workstreams list` | Show all workstreams and which is active |
-| `/gsd:workstreams complete <name>` | Mark a workstream as done and archive its state |
-
-### How It Works
-
-Each workstream maintains its own `.planning/` directory subtree. When you switch workstreams, GSD swaps the active planning context so that `/gsd:progress`, `/gsd:discuss-phase`, `/gsd:plan-phase`, and other commands operate on that workstream's state.
-
-This is lighter weight than `/gsd:new-workspace` (which creates separate repo worktrees). Workstreams share the same codebase and git history but isolate planning artifacts.
-
----
-
-## Security
-
-### Defense-in-Depth (v1.27)
-
-GSD generates markdown files that become LLM system prompts. This means any user-controlled text flowing into planning artifacts is a potential indirect prompt injection vector. v1.27 introduced centralized security hardening:
-
-**Path Traversal Prevention:**
-All user-supplied file paths (`--text-file`, `--prd`) are validated to resolve within the project directory. macOS `/var` → `/private/var` symlink resolution is handled.
-
-**Prompt Injection Detection:**
-The `security.cjs` module scans for known injection patterns (role overrides, instruction bypasses, system tag injections) in user-supplied text before it enters planning artifacts.
-
-**Runtime Hooks:**
-- `gsd-prompt-guard.js` — Scans Write/Edit calls to `.planning/` for injection patterns (always active, advisory-only)
-- `gsd-workflow-guard.js` — Warns on file edits outside GSD workflow context (opt-in via `hooks.workflow_guard`)
-
-**CI Scanner:**
-`prompt-injection-scan.test.cjs` scans all agent, workflow, and command files for embedded injection vectors. Run as part of the test suite.
-
----
-
-### Execution Wave Coordination
+### 执行波次协调
 
 ```
   /gsd:execute-phase N
          │
-         ├── Analyze plan dependencies
+         ├── 分析计划依赖
          │
-         ├── Wave 1 (independent plans):
-         │     ├── Executor A (fresh 200K context) -> commit
-         │     └── Executor B (fresh 200K context) -> commit
+         ├── 波次 1 (独立计划):
+         │     ├── 执行者 A (全新 200K 上下文) -> 提交
+         │     └── 执行者 B (全新 200K 上下文) -> 提交
          │
-         ├── Wave 2 (depends on Wave 1):
-         │     └── Executor C (fresh 200K context) -> commit
+         ├── 波次 2 (依赖波次 1):
+         │     └── 执行者 C (全新 200K 上下文) -> 提交
          │
-         └── Verifier
-               └── Check codebase against phase goals
+         └── 验证器
+               └── 根据阶段目标检查代码库
                      │
-                     ├── PASS -> VERIFICATION.md (success)
-                     └── FAIL -> Issues logged for /gsd:verify-work
+                     ├── 通过 -> VERIFICATION.md (成功)
+                     └── 失败 -> 问题记录到 /gsd:verify-work
 ```
 
-### Brownfield Workflow (Existing Codebase)
+### 现有代码库工作流
 
 ```
   /gsd:map-codebase
          │
-         ├── Stack Mapper     -> codebase/STACK.md
-         ├── Arch Mapper      -> codebase/ARCHITECTURE.md
-         ├── Convention Mapper -> codebase/CONVENTIONS.md
-         └── Concern Mapper   -> codebase/CONCERNS.md
+         ├── 技术栈映射器     -> codebase/STACK.md
+         ├── 架构映射器      -> codebase/ARCHITECTURE.md
+         ├── 约定映射器 -> codebase/CONVENTIONS.md
+         └── 关注点映射器   -> codebase/CONCERNS.md
                 │
         ┌───────▼──────────┐
-        │ /gsd:new-project │  <- Questions focus on what you're ADDING
+        │ /gsd:new-project │  <- 问题聚焦于你正在添加的内容
         └──────────────────┘
 ```
 
 ---
 
-## Command Reference
+## 命令参考
 
-### Core Workflow
+### 核心工作流
 
-| Command | Purpose | When to Use |
+| 命令 | 用途 | 何时使用 |
 |---------|---------|-------------|
-| `/gsd:new-project` | Full project init: questions, research, requirements, roadmap | Start of a new project |
-| `/gsd:new-project --auto @idea.md` | Automated init from document | Have a PRD or idea doc ready |
-| `/gsd:discuss-phase [N]` | Capture implementation decisions | Before planning, to shape how it gets built |
-| `/gsd:ui-phase [N]` | Generate UI design contract | After discuss-phase, before plan-phase (frontend phases) |
-| `/gsd:plan-phase [N]` | Research + plan + verify | Before executing a phase |
-| `/gsd:execute-phase <N>` | Execute all plans in parallel waves | After planning is complete |
-| `/gsd:verify-work [N]` | Manual UAT with auto-diagnosis | After execution completes |
-| `/gsd:ship [N]` | Create PR from verified work | After verification passes |
-| `/gsd:fast <text>` | Inline trivial tasks — skips planning entirely | Typo fixes, config changes, small refactors |
-| `/gsd:next` | Auto-detect state and run next step | Anytime — "what should I do next?" |
-| `/gsd:ui-review [N]` | Retroactive 6-pillar visual audit | After execution or verify-work (frontend projects) |
-| `/gsd:audit-milestone` | Verify milestone met its definition of done | Before completing milestone |
-| `/gsd:complete-milestone` | Archive milestone, tag release | All phases verified |
-| `/gsd:new-milestone [name]` | Start next version cycle | After completing a milestone |
+| `/gsd:new-project` | 完整项目初始化：提问、研究、需求、路线图 | 新项目开始时 |
+| `/gsd:new-project --auto @idea.md` | 从文档自动初始化 | 有现成的 PRD 或想法文档 |
+| `/gsd:discuss-phase [N]` | 捕获实现决策 | 规划前，塑造构建方式 |
+| `/gsd:plan-phase [N]` | 研究 + 规划 + 验证 | 执行阶段前 |
+| `/gsd:execute-phase <N>` | 在并行波次中执行所有计划 | 规划完成后 |
+| `/gsd:verify-work [N]` | 带自动诊断的手动 UAT | 执行完成后 |
+| `/gsd:audit-milestone` | 验证里程碑达到其完成定义 | 完成里程碑前 |
+| `/gsd:complete-milestone` | 归档里程碑，标记发布 | 所有阶段已验证 |
+| `/gsd:new-milestone [name]` | 开始下一个版本周期 | 完成里程碑后 |
 
-### Navigation
+### 导航
 
-| Command | Purpose | When to Use |
+| 命令 | 用途 | 何时使用 |
 |---------|---------|-------------|
-| `/gsd:progress` | Show status and next steps | Anytime -- "where am I?" |
-| `/gsd:resume-work` | Restore full context from last session | Starting a new session |
-| `/gsd:pause-work` | Save structured handoff (HANDOFF.json + continue-here.md) | Stopping mid-phase |
-| `/gsd:session-report` | Generate session summary with work and outcomes | End of session, stakeholder sharing |
-| `/gsd:help` | Show all commands | Quick reference |
-| `/gsd:update` | Update GSD with changelog preview | Check for new versions |
-| `/gsd:join-discord` | Open Discord community invite | Questions or community |
+| `/gsd:progress` | 显示状态和下一步 | 任何时候 -- "我在哪?" |
+| `/gsd:resume-work` | 从上次会话恢复完整上下文 | 开始新会话 |
+| `/gsd:pause-work` | 保存上下文交接 | 阶段中途停止 |
+| `/gsd:help` | 显示所有命令 | 快速参考 |
+| `/gsd:update` | 更新 GSD 并预览变更日志 | 检查新版本 |
+| `/gsd:join-discord` | 打开 Discord 社区邀请 | 问题或社区 |
 
-### Phase Management
+### 阶段管理
 
-| Command | Purpose | When to Use |
+| 命令 | 用途 | 何时使用 |
 |---------|---------|-------------|
-| `/gsd:add-phase` | Append new phase to roadmap | Scope grows after initial planning |
-| `/gsd:insert-phase [N]` | Insert urgent work (decimal numbering) | Urgent fix mid-milestone |
-| `/gsd:remove-phase [N]` | Remove future phase and renumber | Descoping a feature |
-| `/gsd:list-phase-assumptions [N]` | Preview Claude's intended approach | Before planning, to validate direction |
-| `/gsd:plan-milestone-gaps` | Create phases for audit gaps | After audit finds missing items |
-| `/gsd:research-phase [N]` | Deep ecosystem research only | Complex or unfamiliar domain |
+| `/gsd:add-phase` | 向路线图追加新阶段 | 初始规划后范围增长 |
+| `/gsd:insert-phase [N]` | 插入紧急工作（小数编号） | 里程碑中途紧急修复 |
+| `/gsd:remove-phase [N]` | 删除未来阶段并重新编号 | 移除某个功能 |
+| `/gsd:list-phase-assumptions [N]` | 预览 Claude 的预期方法 | 规划前，验证方向 |
+| `/gsd:plan-milestone-gaps` | 为审计缺口创建阶段 | 审计发现缺失项后 |
+| `/gsd:research-phase [N]` | 仅深度生态研究 | 复杂或不熟悉的领域 |
 
-### Brownfield & Utilities
+### 现有代码库和工具
 
-| Command | Purpose | When to Use |
+| 命令 | 用途 | 何时使用 |
 |---------|---------|-------------|
-| `/gsd:map-codebase` | Analyze existing codebase | Before `/gsd:new-project` on existing code |
-| `/gsd:quick` | Ad-hoc task with GSD guarantees | Bug fixes, small features, config changes |
-| `/gsd:debug [desc]` | Systematic debugging with persistent state | When something breaks |
-| `/gsd:forensics` | Diagnostic report for workflow failures | When state, artifacts, or git history seem corrupted |
-| `/gsd:add-todo [desc]` | Capture an idea for later | Think of something during a session |
-| `/gsd:check-todos` | List pending todos | Review captured ideas |
-| `/gsd:settings` | Configure workflow toggles and model profile | Change model, toggle agents |
-| `/gsd:set-profile <profile>` | Quick profile switch | Change cost/quality tradeoff |
-| `/gsd:reapply-patches` | Restore local modifications after update | After `/gsd:update` if you had local edits |
-
-### Code Quality & Review
-
-| Command | Purpose | When to Use |
-|---------|---------|-------------|
-| `/gsd:review --phase N` | Cross-AI peer review from external CLIs | Before executing, to validate plans |
-| `/gsd:pr-branch` | Clean PR branch filtering `.planning/` commits | Before creating PR with planning-free diff |
-| `/gsd:audit-uat` | Audit verification debt across all phases | Before milestone completion |
-
-### Backlog & Threads
-
-| Command | Purpose | When to Use |
-|---------|---------|-------------|
-| `/gsd:add-backlog <desc>` | Add idea to backlog parking lot (999.x) | Ideas not ready for active planning |
-| `/gsd:review-backlog` | Promote/keep/remove backlog items | Before new milestone, to prioritize |
-| `/gsd:plant-seed <idea>` | Forward-looking idea with trigger conditions | Ideas that should surface at a future milestone |
-| `/gsd:thread [name]` | Persistent context threads | Cross-session work outside the phase structure |
+| `/gsd:map-codebase` | 分析现有代码库 | 在现有代码上运行 `/gsd:new-project` 之前 |
+| `/gsd:quick` | 带 GSD 保证的临时任务 | Bug 修复、小功能、配置更改 |
+| `/gsd:debug [desc]` | 带持久状态的系统化调试 | 出问题时 |
+| `/gsd:add-todo [desc]` | 捕获想法留待后用 | 会话期间想到什么 |
+| `/gsd:check-todos` | 列出待处理事项 | 查看捕获的想法 |
+| `/gsd:settings` | 配置工作流开关和模型配置 | 更改模型、切换代理 |
+| `/gsd:set-profile <profile>` | 快速切换配置 | 更改成本/质量权衡 |
+| `/gsd:reapply-patches` | 更新后恢复本地修改 | 如果你有本地编辑，在 `/gsd:update` 后 |
 
 ---
 
-## Configuration Reference
+## 配置参考
 
-GSD stores project settings in `.planning/config.json`. Configure during `/gsd:new-project` or update later with `/gsd:settings`.
+GSD 在 `.planning/config.json` 中存储项目设置。在 `/gsd:new-project` 期间配置或稍后用 `/gsd:settings` 更新。
 
-### Full config.json Schema
+### 完整 config.json 模式
 
 ```json
 {
@@ -482,371 +246,247 @@ GSD stores project settings in `.planning/config.json`. Configure during `/gsd:n
     "research": true,
     "plan_check": true,
     "verifier": true,
-    "nyquist_validation": true,
-    "ui_phase": true,
-    "ui_safety_gate": true,
-    "research_before_questions": false,
-    "discuss_mode": "standard",
-    "skip_discuss": false
-  },
-  "resolve_model_ids": "anthropic",
-  "hooks": {
-    "context_warnings": true,
-    "workflow_guard": false
+    "nyquist_validation": true
   },
   "git": {
     "branching_strategy": "none",
     "phase_branch_template": "gsd/phase-{phase}-{slug}",
-    "milestone_branch_template": "gsd/{milestone}-{slug}",
-    "quick_branch_template": null
+    "milestone_branch_template": "gsd/{milestone}-{slug}"
   }
 }
 ```
 
-### Core Settings
+### 核心设置
 
-| Setting | Options | Default | What it Controls |
+| 设置 | 选项 | 默认值 | 控制内容 |
 |---------|---------|---------|------------------|
-| `mode` | `interactive`, `yolo` | `interactive` | `yolo` auto-approves decisions; `interactive` confirms at each step |
-| `granularity` | `coarse`, `standard`, `fine` | `standard` | Phase granularity: how finely scope is sliced (3-5, 5-8, or 8-12 phases) |
-| `model_profile` | `quality`, `balanced`, `budget`, `inherit` | `balanced` | Model tier for each agent (see table below) |
+| `mode` | `interactive`, `yolo` | `interactive` | `yolo` 自动批准决策；`interactive` 每步确认 |
+| `granularity` | `coarse`, `standard`, `fine` | `standard` | 阶段粒度：范围切分多细（3-5、5-8 或 8-12 个阶段） |
+| `model_profile` | `quality`, `balanced`, `budget` | `balanced` | 每个代理的模型层级（见下表） |
 
-### Planning Settings
+### 规划设置
 
-| Setting | Options | Default | What it Controls |
+| 设置 | 选项 | 默认值 | 控制内容 |
 |---------|---------|---------|------------------|
-| `planning.commit_docs` | `true`, `false` | `true` | Whether `.planning/` files are committed to git |
-| `planning.search_gitignored` | `true`, `false` | `false` | Add `--no-ignore` to broad searches to include `.planning/` |
+| `planning.commit_docs` | `true`, `false` | `true` | `.planning/` 文件是否提交到 git |
+| `planning.search_gitignored` | `true`, `false` | `false` | 在广泛搜索中添加 `--no-ignore` 以包含 `.planning/` |
 
-> **Note:** If `.planning/` is in `.gitignore`, `commit_docs` is automatically `false` regardless of the config value.
+> **注意：** 如果 `.planning/` 在 `.gitignore` 中，无论配置值如何，`commit_docs` 自动为 `false`。
 
-### Workflow Toggles
+### 工作流开关
 
-| Setting | Options | Default | What it Controls |
+| 设置 | 选项 | 默认值 | 控制内容 |
 |---------|---------|---------|------------------|
-| `workflow.research` | `true`, `false` | `true` | Domain investigation before planning |
-| `workflow.plan_check` | `true`, `false` | `true` | Plan verification loop (up to 3 iterations) |
-| `workflow.verifier` | `true`, `false` | `true` | Post-execution verification against phase goals |
-| `workflow.nyquist_validation` | `true`, `false` | `true` | Validation architecture research during plan-phase; 8th plan-check dimension |
-| `workflow.ui_phase` | `true`, `false` | `true` | Generate UI design contracts for frontend phases |
-| `workflow.ui_safety_gate` | `true`, `false` | `true` | plan-phase prompts to run /gsd:ui-phase for frontend phases |
-| `workflow.research_before_questions` | `true`, `false` | `false` | Run research before discussion questions instead of after |
-| `workflow.discuss_mode` | `standard`, `assumptions` | `standard` | Discussion style: open-ended questions vs. codebase-driven assumptions |
-| `workflow.skip_discuss` | `true`, `false` | `false` | Skip discuss-phase entirely in autonomous mode; writes minimal CONTEXT.md from ROADMAP phase goal |
+| `workflow.research` | `true`, `false` | `true` | 规划前的领域调查 |
+| `workflow.plan_check` | `true`, `false` | `true` | 计划验证循环（最多 3 次迭代） |
+| `workflow.verifier` | `true`, `false` | `true` | 根据阶段目标的执行后验证 |
+| `workflow.nyquist_validation` | `true`, `false` | `true` | plan-phase 期间的验证架构研究；第 8 个计划检查维度 |
 
-### Hook Settings
+在熟悉的领域或需要节省 token 时禁用这些以加速阶段。
 
-| Setting | Options | Default | What it Controls |
+### Git 分支
+
+| 设置 | 选项 | 默认值 | 控制内容 |
 |---------|---------|---------|------------------|
-| `hooks.context_warnings` | `true`, `false` | `true` | Context window usage warnings |
-| `hooks.workflow_guard` | `true`, `false` | `false` | Warn on file edits outside GSD workflow context |
+| `git.branching_strategy` | `none`, `phase`, `milestone` | `none` | 何时以及如何创建分支 |
+| `git.phase_branch_template` | 模板字符串 | `gsd/phase-{phase}-{slug}` | 阶段策略的分支名 |
+| `git.milestone_branch_template` | 模板字符串 | `gsd/{milestone}-{slug}` | 里程碑策略的分支名 |
 
-Disable workflow toggles to speed up phases in familiar domains or when conserving tokens.
+**分支策略说明：**
 
-### Git Branching
-
-| Setting | Options | Default | What it Controls |
-|---------|---------|---------|------------------|
-| `git.branching_strategy` | `none`, `phase`, `milestone` | `none` | When and how branches are created |
-| `git.phase_branch_template` | Template string | `gsd/phase-{phase}-{slug}` | Branch name for phase strategy |
-| `git.milestone_branch_template` | Template string | `gsd/{milestone}-{slug}` | Branch name for milestone strategy |
-| `git.quick_branch_template` | Template string or `null` | `null` | Optional branch name for `/gsd:quick` tasks |
-
-**Branching strategies explained:**
-
-| Strategy | Creates Branch | Scope | Best For |
+| 策略 | 创建分支 | 范围 | 适用于 |
 |----------|---------------|-------|----------|
-| `none` | Never | N/A | Solo development, simple projects |
-| `phase` | At each `execute-phase` | One phase per branch | Code review per phase, granular rollback |
-| `milestone` | At first `execute-phase` | All phases share one branch | Release branches, PR per version |
+| `none` | 从不 | N/A | 独立开发、简单项目 |
+| `phase` | 每次 `execute-phase` | 每个阶段一个分支 | 每阶段代码审查、细粒度回滚 |
+| `milestone` | 第一次 `execute-phase` | 所有阶段共享一个分支 | 发布分支、每个版本一个 PR |
 
-**Template variables:** `{phase}` = zero-padded number (e.g., "03"), `{slug}` = lowercase hyphenated name, `{milestone}` = version (e.g., "v1.0"), `{num}` / `{quick}` = quick task ID (e.g., "260317-abc").
+**模板变量：** `{phase}` = 零填充数字（如 "03"），`{slug}` = 小写连字符名称，`{milestone}` = 版本（如 "v1.0"）。
 
-Example quick-task branching:
+### 模型配置（每个代理分解）
 
-```json
-"git": {
-  "quick_branch_template": "gsd/quick-{num}-{slug}"
-}
-```
+| 代理 | `quality` | `balanced` | `budget` |
+|-------|-----------|------------|----------|
+| gsd-planner | Opus | Opus | Sonnet |
+| gsd-roadmapper | Opus | Sonnet | Sonnet |
+| gsd-executor | Opus | Sonnet | Sonnet |
+| gsd-phase-researcher | Opus | Sonnet | Haiku |
+| gsd-project-researcher | Opus | Sonnet | Haiku |
+| gsd-research-synthesizer | Sonnet | Sonnet | Haiku |
+| gsd-debugger | Opus | Sonnet | Sonnet |
+| gsd-codebase-mapper | Sonnet | Haiku | Haiku |
+| gsd-verifier | Sonnet | Sonnet | Haiku |
+| gsd-plan-checker | Sonnet | Sonnet | Haiku |
+| gsd-integration-checker | Sonnet | Sonnet | Haiku |
 
-### Model Profiles (Per-Agent Breakdown)
-
-| Agent | `quality` | `balanced` | `budget` | `inherit` |
-|-------|-----------|------------|----------|-----------|
-| gsd-planner | Opus | Opus | Sonnet | Inherit |
-| gsd-roadmapper | Opus | Sonnet | Sonnet | Inherit |
-| gsd-executor | Opus | Sonnet | Sonnet | Inherit |
-| gsd-phase-researcher | Opus | Sonnet | Haiku | Inherit |
-| gsd-project-researcher | Opus | Sonnet | Haiku | Inherit |
-| gsd-research-synthesizer | Sonnet | Sonnet | Haiku | Inherit |
-| gsd-debugger | Opus | Sonnet | Sonnet | Inherit |
-| gsd-codebase-mapper | Sonnet | Haiku | Haiku | Inherit |
-| gsd-verifier | Sonnet | Sonnet | Haiku | Inherit |
-| gsd-plan-checker | Sonnet | Sonnet | Haiku | Inherit |
-| gsd-integration-checker | Sonnet | Sonnet | Haiku | Inherit |
-
-**Profile philosophy:**
-- **quality** -- Opus for all decision-making agents, Sonnet for read-only verification. Use when quota is available and the work is critical.
-- **balanced** -- Opus only for planning (where architecture decisions happen), Sonnet for everything else. The default for good reason.
-- **budget** -- Sonnet for anything that writes code, Haiku for research and verification. Use for high-volume work or less critical phases.
-- **inherit** -- All agents use the current session model. Best when switching models dynamically (e.g. OpenCode `/model`), or when using Claude Code with non-Anthropic providers (OpenRouter, local models) to avoid unexpected API costs. For non-Claude runtimes (Codex, OpenCode, Gemini CLI), the installer sets `resolve_model_ids: "omit"` automatically -- see [Non-Claude Runtimes](#using-non-claude-runtimes-codex-opencode-gemini-cli).
+**配置理念：**
+- **quality** —— 所有决策代理使用 Opus，只读验证使用 Sonnet。有配额可用且工作关键时使用。
+- **balanced** —— 仅规划（架构决策发生的地方）使用 Opus，其他全部使用 Sonnet。这是默认，有充分理由。
+- **budget** —— 编写代码的使用 Sonnet，研究和验证使用 Haiku。大量工作或不太关键的阶段使用。
 
 ---
 
-## Usage Examples
+## 使用示例
 
-### New Project (Full Cycle)
+### 新项目（完整周期）
 
 ```bash
 claude --dangerously-skip-permissions
-/gsd:new-project            # Answer questions, configure, approve roadmap
+/gsd:new-project            # 回答问题，配置，批准路线图
 /clear
-/gsd:discuss-phase 1        # Lock in your preferences
-/gsd:ui-phase 1             # Design contract (frontend phases)
-/gsd:plan-phase 1           # Research + plan + verify
-/gsd:execute-phase 1        # Parallel execution
-/gsd:verify-work 1          # Manual UAT
-/gsd:ship 1                 # Create PR from verified work
-/gsd:ui-review 1            # Visual audit (frontend phases)
+/gsd:discuss-phase 1        # 锁定你的偏好
+/gsd:plan-phase 1           # 研究 + 规划 + 验证
+/gsd:execute-phase 1        # 并行执行
+/gsd:verify-work 1          # 手动 UAT
 /clear
-/gsd:next                   # Auto-detect and run next step
+/gsd:discuss-phase 2        # 对每个阶段重复
 ...
-/gsd:audit-milestone        # Check everything shipped
-/gsd:complete-milestone     # Archive, tag, done
-/gsd:session-report         # Generate session summary
+/gsd:audit-milestone        # 检查所有内容已发布
+/gsd:complete-milestone     # 归档，标记，完成
 ```
 
-### New Project from Existing Document
+### 从现有文档创建新项目
 
 ```bash
-/gsd:new-project --auto @prd.md   # Auto-runs research/requirements/roadmap from your doc
+/gsd:new-project --auto @prd.md   # 从你的文档自动运行研究/需求/路线图
 /clear
-/gsd:discuss-phase 1               # Normal flow from here
+/gsd:discuss-phase 1               # 从这里开始正常流程
 ```
 
-### Existing Codebase
+### 现有代码库
 
 ```bash
-/gsd:map-codebase           # Analyze what exists (parallel agents)
-/gsd:new-project            # Questions focus on what you're ADDING
-# (normal phase workflow from here)
+/gsd:map-codebase           # 分析现有内容（并行代理）
+/gsd:new-project            # 问题聚焦于你正在添加的内容
+# （从这里开始正常阶段工作流）
 ```
 
-### Quick Bug Fix
+### 快速 Bug 修复
 
 ```bash
 /gsd:quick
-> "Fix the login button not responding on mobile Safari"
+> "修复移动端 Safari 上登录按钮无响应的问题"
 ```
 
-### Resuming After a Break
+### 中断后恢复
 
 ```bash
-/gsd:progress               # See where you left off and what's next
-# or
-/gsd:resume-work            # Full context restoration from last session
+/gsd:progress               # 查看你停在哪和接下来做什么
+# 或
+/gsd:resume-work            # 从上次会话完整恢复上下文
 ```
 
-### Preparing for Release
+### 准备发布
 
 ```bash
-/gsd:audit-milestone        # Check requirements coverage, detect stubs
-/gsd:plan-milestone-gaps    # If audit found gaps, create phases to close them
-/gsd:complete-milestone     # Archive, tag, done
+/gsd:audit-milestone        # 检查需求覆盖率，检测存根
+/gsd:plan-milestone-gaps    # 如果审计发现缺口，创建阶段来填补
+/gsd:complete-milestone     # 归档，标记，完成
 ```
 
-### Speed vs Quality Presets
+### 速度与质量预设
 
-| Scenario | Mode | Granularity | Profile | Research | Plan Check | Verifier |
+| 场景 | 模式 | 粒度 | 配置 | 研究 | 计划检查 | 验证器 |
 |----------|------|-------|---------|----------|------------|----------|
-| Prototyping | `yolo` | `coarse` | `budget` | off | off | off |
-| Normal dev | `interactive` | `standard` | `balanced` | on | on | on |
-| Production | `interactive` | `fine` | `quality` | on | on | on |
+| 原型开发 | `yolo` | `coarse` | `budget` | 关 | 关 | 关 |
+| 正常开发 | `interactive` | `standard` | `balanced` | 开 | 开 | 开 |
+| 生产环境 | `interactive` | `fine` | `quality` | 开 | 开 | 开 |
 
-**Skipping discuss-phase in autonomous mode:** When running in `yolo` mode with well-established preferences already captured in PROJECT.md, set `workflow.skip_discuss: true` via `/gsd:settings`. This bypasses the discuss-phase entirely and writes a minimal CONTEXT.md derived from the ROADMAP phase goal. Useful when your PROJECT.md and conventions are comprehensive enough that discussion adds no new information.
-
-### Mid-Milestone Scope Changes
+### 里程碑中途范围变更
 
 ```bash
-/gsd:add-phase              # Append a new phase to the roadmap
-# or
-/gsd:insert-phase 3         # Insert urgent work between phases 3 and 4
-# or
-/gsd:remove-phase 7         # Descope phase 7 and renumber
+/gsd:add-phase              # 向路线图追加新阶段
+# 或
+/gsd:insert-phase 3         # 在阶段 3 和 4 之间插入紧急工作
+# 或
+/gsd:remove-phase 7         # 移除阶段 7 并重新编号
 ```
-
-### Multi-Project Workspaces
-
-Work on multiple repos or features in parallel with isolated GSD state.
-
-```bash
-# Create a workspace with repos from your monorepo
-/gsd:new-workspace --name feature-b --repos hr-ui,ZeymoAPI
-
-# Feature branch isolation — worktree of current repo with its own .planning/
-/gsd:new-workspace --name feature-b --repos .
-
-# Then cd into the workspace and initialize GSD
-cd ~/gsd-workspaces/feature-b
-/gsd:new-project
-
-# List and manage workspaces
-/gsd:list-workspaces
-/gsd:remove-workspace feature-b
-```
-
-Each workspace gets:
-- Its own `.planning/` directory (fully independent from source repos)
-- Git worktrees (default) or clones of specified repos
-- A `WORKSPACE.md` manifest tracking member repos
 
 ---
 
-## Troubleshooting
+## 故障排除
 
-### "Project already initialized"
+### "项目已初始化"
 
-You ran `/gsd:new-project` but `.planning/PROJECT.md` already exists. This is a safety check. If you want to start over, delete the `.planning/` directory first.
+你运行了 `/gsd:new-project` 但 `.planning/PROJECT.md` 已存在。这是安全检查。如果你想重新开始，先删除 `.planning/` 目录。
 
-### Context Degradation During Long Sessions
+### 长会话期间上下文退化
 
-Clear your context window between major commands: `/clear` in Claude Code. GSD is designed around fresh contexts -- every subagent gets a clean 200K window. If quality is dropping in the main session, clear and use `/gsd:resume-work` or `/gsd:progress` to restore state.
+在主要命令之间清除上下文窗口：Claude Code 中的 `/clear`。GSD 设计围绕全新上下文 —— 每个子代理获得干净的 200K 窗口。如果主会话质量下降，清除并使用 `/gsd:resume-work` 或 `/gsd:progress` 恢复状态。
 
-### Plans Seem Wrong or Misaligned
+### 计划看起来错误或不一致
 
-Run `/gsd:discuss-phase [N]` before planning. Most plan quality issues come from Claude making assumptions that `CONTEXT.md` would have prevented. You can also run `/gsd:list-phase-assumptions [N]` to see what Claude intends to do before committing to a plan.
+在规划前运行 `/gsd:discuss-phase [N]`。大多数计划质量问题来自 Claude 做出了 `CONTEXT.md` 本可以防止的假设。你也可以运行 `/gsd:list-phase-assumptions [N]` 在提交计划前查看 Claude 打算做什么。
 
-### Execution Fails or Produces Stubs
+### 执行失败或产生存根
 
-Check that the plan was not too ambitious. Plans should have 2-3 tasks maximum. If tasks are too large, they exceed what a single context window can produce reliably. Re-plan with smaller scope.
+检查计划是否太雄心勃勃。计划最多应有 2-3 个任务。如果任务太大，它们超出了单个上下文窗口可以可靠产生的内容。用更小的范围重新规划。
 
-### Lost Track of Where You Are
+### 忘记你在哪里
 
-Run `/gsd:progress`. It reads all state files and tells you exactly where you are and what to do next.
+运行 `/gsd:progress`。它读取所有状态文件，准确告诉你位置和下一步。
 
-### Need to Change Something After Execution
+### 执行后需要更改某些内容
 
-Do not re-run `/gsd:execute-phase`. Use `/gsd:quick` for targeted fixes, or `/gsd:verify-work` to systematically identify and fix issues through UAT.
+不要重新运行 `/gsd:execute-phase`。使用 `/gsd:quick` 进行针对性修复，或用 `/gsd:verify-work` 通过 UAT 系统识别和修复问题。
 
-### Model Costs Too High
+### 模型成本太高
 
-Switch to budget profile: `/gsd:set-profile budget`. Disable research and plan-check agents via `/gsd:settings` if the domain is familiar to you (or to Claude).
+切换到 budget 配置：`/gsd:set-profile budget`。如果领域对你（或 Claude）熟悉，通过 `/gsd:settings` 禁用研究和计划检查代理。
 
-### Using Non-Claude Runtimes (Codex, OpenCode, Gemini CLI)
+### 处理敏感/私有项目
 
-If you installed GSD for a non-Claude runtime, the installer already configured model resolution so all agents use the runtime's default model. No manual setup is needed. Specifically, the installer sets `resolve_model_ids: "omit"` in your config, which tells GSD to skip Anthropic model ID resolution and let the runtime choose its own default model.
+在 `/gsd:new-project` 期间或通过 `/gsd:settings` 设置 `commit_docs: false`。将 `.planning/` 添加到 `.gitignore`。规划工件保留在本地，从不接触 git。
 
-To assign different models to different agents on a non-Claude runtime, add `model_overrides` to `.planning/config.json` with fully-qualified model IDs that your runtime recognizes:
+### GSD 更新覆盖了我的本地更改
 
-```json
-{
-  "resolve_model_ids": "omit",
-  "model_overrides": {
-    "gsd-planner": "o3",
-    "gsd-executor": "o4-mini",
-    "gsd-debugger": "o3"
-  }
-}
-```
+从 v1.17 开始，安装程序将本地修改的文件备份到 `gsd-local-patches/`。运行 `/gsd:reapply-patches` 将你的更改合并回来。
 
-The installer auto-configures `resolve_model_ids: "omit"` for Gemini CLI, OpenCode, and Codex. If you're manually setting up a non-Claude runtime, add it to `.planning/config.json` yourself.
+### 子代理似乎失败但工作已完成
 
-See the [Configuration Reference](CONFIGURATION.md#non-claude-runtimes-codex-opencode-gemini-cli) for the full explanation.
-
-### Using Claude Code with Non-Anthropic Providers (OpenRouter, Local)
-
-If GSD subagents call Anthropic models and you're paying through OpenRouter or a local provider, switch to the `inherit` profile: `/gsd:set-profile inherit`. This makes all agents use your current session model instead of specific Anthropic models. See also `/gsd:settings` → Model Profile → Inherit.
-
-### Working on a Sensitive/Private Project
-
-Set `commit_docs: false` during `/gsd:new-project` or via `/gsd:settings`. Add `.planning/` to your `.gitignore`. Planning artifacts stay local and never touch git.
-
-### GSD Update Overwrote My Local Changes
-
-Since v1.17, the installer backs up locally modified files to `gsd-local-patches/`. Run `/gsd:reapply-patches` to merge your changes back.
-
-### Workflow Diagnostics (`/gsd:forensics`)
-
-When a workflow fails in a way that isn't obvious -- plans reference nonexistent files, execution produces unexpected results, or state seems corrupted -- run `/gsd:forensics` to generate a diagnostic report.
-
-**What it checks:**
-- Git history anomalies (orphaned commits, unexpected branch state, rebase artifacts)
-- Artifact integrity (missing or malformed planning files, broken cross-references)
-- State inconsistencies (ROADMAP status vs. actual file presence, config drift)
-
-**Output:** A diagnostic report written to `.planning/forensics/` with findings and suggested remediation steps.
-
-### Subagent Appears to Fail but Work Was Done
-
-A known workaround exists for a Claude Code classification bug. GSD's orchestrators (execute-phase, quick) spot-check actual output before reporting failure. If you see a failure message but commits were made, check `git log` -- the work may have succeeded.
-
-### Parallel Execution Causes Build Lock Errors
-
-If you see pre-commit hook failures, cargo lock contention, or 30+ minute execution times during parallel wave execution, this is caused by multiple agents triggering build tools simultaneously. GSD handles this automatically since v1.26 — parallel agents use `--no-verify` on commits and the orchestrator runs hooks once after each wave. If you're on an older version, add this to your project's `CLAUDE.md`:
-
-```markdown
-## Git Commit Rules for Agents
-All subagent/executor commits MUST use `--no-verify`.
-```
-
-To disable parallel execution entirely: `/gsd:settings` → set `parallelization.enabled` to `false`.
-
-### Windows: Installation Crashes on Protected Directories
-
-If the installer crashes with `EPERM: operation not permitted, scandir` on Windows, this is caused by OS-protected directories (e.g., Chromium browser profiles). Fixed since v1.24 — update to the latest version. As a workaround, temporarily rename the problematic directory before running the installer.
+存在 Claude Code 分类 bug 的已知解决方法。GSD 的编排器（execute-phase、quick）在报告失败前抽查实际输出。如果你看到失败消息但提交已创建，检查 `git log` —— 工作可能已成功。
 
 ---
 
-## Recovery Quick Reference
+## 恢复快速参考
 
-| Problem | Solution |
+| 问题 | 解决方案 |
 |---------|----------|
-| Lost context / new session | `/gsd:resume-work` or `/gsd:progress` |
-| Phase went wrong | `git revert` the phase commits, then re-plan |
-| Need to change scope | `/gsd:add-phase`, `/gsd:insert-phase`, or `/gsd:remove-phase` |
-| Milestone audit found gaps | `/gsd:plan-milestone-gaps` |
-| Something broke | `/gsd:debug "description"` |
-| Workflow state seems corrupted | `/gsd:forensics` |
-| Quick targeted fix | `/gsd:quick` |
-| Plan doesn't match your vision | `/gsd:discuss-phase [N]` then re-plan |
-| Costs running high | `/gsd:set-profile budget` and `/gsd:settings` to toggle agents off |
-| Update broke local changes | `/gsd:reapply-patches` |
-| Want session summary for stakeholder | `/gsd:session-report` |
-| Don't know what step is next | `/gsd:next` |
-| Parallel execution build errors | Update GSD or set `parallelization.enabled: false` |
+| 丢失上下文 / 新会话 | `/gsd:resume-work` 或 `/gsd:progress` |
+| 阶段出错 | `git revert` 阶段提交，然后重新规划 |
+| 需要更改范围 | `/gsd:add-phase`、`/gsd:insert-phase` 或 `/gsd:remove-phase` |
+| 里程碑审计发现缺口 | `/gsd:plan-milestone-gaps` |
+| 出问题了 | `/gsd:debug "描述"` |
+| 快速针对性修复 | `/gsd:quick` |
+| 计划与你的愿景不符 | `/gsd:discuss-phase [N]` 然后重新规划 |
+| 成本过高 | `/gsd:set-profile budget` 和 `/gsd:settings` 关闭代理 |
+| 更新破坏了本地更改 | `/gsd:reapply-patches` |
 
 ---
 
-## Project File Structure
+## 项目文件结构
 
-For reference, here is what GSD creates in your project:
+供参考，这是 GSD 在你的项目中创建的内容：
 
 ```
 .planning/
-  PROJECT.md              # Project vision and context (always loaded)
-  REQUIREMENTS.md         # Scoped v1/v2 requirements with IDs
-  ROADMAP.md              # Phase breakdown with status tracking
-  STATE.md                # Decisions, blockers, session memory
-  config.json             # Workflow configuration
-  MILESTONES.md           # Completed milestone archive
-  HANDOFF.json            # Structured session handoff (from /gsd:pause-work)
-  research/               # Domain research from /gsd:new-project
-  reports/                # Session reports (from /gsd:session-report)
+  PROJECT.md              # 项目愿景和上下文（始终加载）
+  REQUIREMENTS.md         # 界定 v1/v2 需求及 ID
+  ROADMAP.md              # 带状态跟踪的阶段分解
+  STATE.md                # 决策、阻塞项、会话记忆
+  config.json             # 工作流配置
+  MILESTONES.md           # 已完成里程碑归档
+  research/               # 来自 /gsd:new-project 的领域研究
   todos/
-    pending/              # Captured ideas awaiting work
-    done/                 # Completed todos
-  debug/                  # Active debug sessions
-    resolved/             # Archived debug sessions
-  codebase/               # Brownfield codebase mapping (from /gsd:map-codebase)
+    pending/              # 等待处理的捕获想法
+    done/                 # 已完成的待办事项
+  debug/                  # 活跃调试会话
+    resolved/             # 已归档的调试会话
+  codebase/               # 现有代码库映射（来自 /gsd:map-codebase）
   phases/
     XX-phase-name/
-      XX-YY-PLAN.md       # Atomic execution plans
-      XX-YY-SUMMARY.md    # Execution outcomes and decisions
-      CONTEXT.md          # Your implementation preferences
-      RESEARCH.md         # Ecosystem research findings
-      VERIFICATION.md     # Post-execution verification results
-      XX-UI-SPEC.md       # UI design contract (from /gsd:ui-phase)
-      XX-UI-REVIEW.md     # Visual audit scores (from /gsd:ui-review)
-  ui-reviews/             # Screenshots from /gsd:ui-review (gitignored)
+      XX-YY-PLAN.md       # 原子执行计划
+      XX-YY-SUMMARY.md    # 执行结果和决策
+      CONTEXT.md          # 你的实现偏好
+      RESEARCH.md         # 生态研究发现
+      VERIFICATION.md     # 执行后验证结果
 ```

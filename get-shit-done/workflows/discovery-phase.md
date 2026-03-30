@@ -36,7 +36,7 @@ See ~/.claude/get-shit-done/templates/discovery.md `<discovery_protocol>` for fu
 <step name="determine_depth">
 Check the depth parameter passed from plan-phase.md:
 - `depth=verify` → Level 1 (Quick Verification)
-- `depth=standard` → Level 2 (Standard Discovery)
+- `depth=standard` → Level 2 (Standard 发现)
 - `depth=deep` → Level 3 (Deep Dive)
 
 Route to appropriate level workflow below.
@@ -77,7 +77,7 @@ For: Single known library, confirming syntax/version still correct.
 </step>
 
 <step name="level_2_standard">
-**Level 2: Standard Discovery (15-30 minutes)**
+**Level 2: Standard 发现 (15-30 minutes)**
 
 For: Choosing between options, new external integration.
 
@@ -175,7 +175,7 @@ For: Architectural decisions, novel problems, high-risk choices.
 <step name="identify_unknowns">
 **For Level 2-3:** Define what we need to learn.
 
-Ask: What do we need to learn before we can plan this phase?
+问： What do we need to learn before we can plan this phase?
 
 - Technology choices?
 - Best practices?
@@ -217,17 +217,17 @@ If confidence is LOW:
 Use AskUserQuestion:
 
 - header: "Low Conf."
-- question: "Discovery confidence is LOW: [reason]. How would you like to proceed?"
+- question: "发现 confidence is LOW: [reason]. How would you like to proceed?"
 - options:
   - "Dig deeper" - Do more research before planning
   - "Proceed anyway" - Accept uncertainty, plan with caveats
   - "Pause" - I need to think about this
 
 If confidence is MEDIUM:
-Inline: "Discovery complete (medium confidence). [brief reason]. Proceed to planning?"
+Inline: "发现 complete (medium confidence). [brief reason]. Proceed to planning?"
 
 If confidence is HIGH:
-Proceed directly, just note: "Discovery complete (high confidence)."
+Proceed directly, just note: "发现 complete (high confidence)."
 </step>
 
 <step name="open_questions_gate">
@@ -278,7 +278,7 @@ NOTE: DISCOVERY.md is NOT committed separately. It will be committed with phase 
 - Ready to inform PLAN.md creation
 
 **Level 3 (Deep Dive):**
-- Discovery scope defined
+- 发现 scope defined
 - Context7 exhaustively consulted
 - All WebSearch findings verified against authoritative sources
 - DISCOVERY.md created with comprehensive analysis

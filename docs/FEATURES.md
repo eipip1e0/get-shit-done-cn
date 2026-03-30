@@ -1,209 +1,209 @@
-# GSD Feature Reference
+# GSD 功能参考
 
-> Complete feature and function documentation with requirements. For architecture details, see [Architecture](ARCHITECTURE.md). For command syntax, see [Command Reference](COMMANDS.md).
+> 完整的功能和函数文档及需求。架构详情请参阅 [架构](ARCHITECTURE.md)。命令语法请参阅 [命令参考](COMMANDS.md)。
 
 ---
 
-## Table of Contents
+## 目录
 
-- [Core Features](#core-features)
-  - [Project Initialization](#1-project-initialization)
-  - [Phase Discussion](#2-phase-discussion)
-  - [UI Design Contract](#3-ui-design-contract)
-  - [Phase Planning](#4-phase-planning)
-  - [Phase Execution](#5-phase-execution)
-  - [Work Verification](#6-work-verification)
-  - [UI Review](#7-ui-review)
-  - [Milestone Management](#8-milestone-management)
-- [Planning Features](#planning-features)
-  - [Phase Management](#9-phase-management)
-  - [Quick Mode](#10-quick-mode)
-  - [Autonomous Mode](#11-autonomous-mode)
-  - [Freeform Routing](#12-freeform-routing)
-  - [Note Capture](#13-note-capture)
-  - [Auto-Advance (Next)](#14-auto-advance-next)
-- [Quality Assurance Features](#quality-assurance-features)
-  - [Nyquist Validation](#15-nyquist-validation)
-  - [Plan Checking](#16-plan-checking)
-  - [Post-Execution Verification](#17-post-execution-verification)
+- [核心功能](#核心功能)
+  - [项目初始化](#1-项目初始化)
+  - [Phase 讨论](#2-phase-讨论)
+  - [UI 设计合约](#3-ui-设计合约)
+  - [Phase 规划](#4-phase-规划)
+  - [Phase 执行](#5-phase-执行)
+  - [工作验证](#6-工作验证)
+  - [UI 审查](#7-ui-审查)
+  - [Milestone 管理](#8-milestone-管理)
+- [规划功能](#规划功能)
+  - [Phase 管理](#9-phase-管理)
+  - [快速模式](#10-快速模式)
+  - [自主模式](#11-自主模式)
+  - [自由格式路由](#12-自由格式路由)
+  - [笔记捕获](#13-笔记捕获)
+  - [自动推进（Next）](#14-自动推进next)
+- [质量保证功能](#质量保证功能)
+  - [Nyquist 验证](#15-nyquist-验证)
+  - [计划检查](#16-计划检查)
+  - [执行后验证](#17-执行后验证)
   - [Node Repair](#18-node-repair)
-  - [Health Validation](#19-health-validation)
-  - [Cross-Phase Regression Gate](#20-cross-phase-regression-gate)
-  - [Requirements Coverage Gate](#21-requirements-coverage-gate)
-- [Context Engineering Features](#context-engineering-features)
-  - [Context Window Monitoring](#22-context-window-monitoring)
-  - [Session Management](#23-session-management)
-  - [Session Reporting](#24-session-reporting)
-  - [Multi-Agent Orchestration](#25-multi-agent-orchestration)
-  - [Model Profiles](#26-model-profiles)
-- [Brownfield Features](#brownfield-features)
-  - [Codebase Mapping](#27-codebase-mapping)
-- [Utility Features](#utility-features)
-  - [Debug System](#28-debug-system)
-  - [Todo Management](#29-todo-management)
-  - [Statistics Dashboard](#30-statistics-dashboard)
-  - [Update System](#31-update-system)
-  - [Settings Management](#32-settings-management)
-  - [Test Generation](#33-test-generation)
-- [Infrastructure Features](#infrastructure-features)
-  - [Git Integration](#34-git-integration)
-  - [CLI Tools](#35-cli-tools)
-  - [Multi-Runtime Support](#36-multi-runtime-support)
-  - [Hook System](#37-hook-system)
-  - [Developer Profiling](#38-developer-profiling)
-  - [Execution Hardening](#39-execution-hardening)
-  - [Verification Debt Tracking](#40-verification-debt-tracking)
-- [v1.27 Features](#v127-features)
-  - [Fast Mode](#41-fast-mode)
-  - [Cross-AI Peer Review](#42-cross-ai-peer-review)
-  - [Backlog Parking Lot](#43-backlog-parking-lot)
-  - [Persistent Context Threads](#44-persistent-context-threads)
-  - [PR Branch Filtering](#45-pr-branch-filtering)
-  - [Security Hardening](#46-security-hardening)
-  - [Multi-Repo Workspace Support](#47-multi-repo-workspace-support)
-  - [Discussion Audit Trail](#48-discussion-audit-trail)
-- [v1.28 Features](#v128-features)
+  - [健康验证](#19-健康验证)
+  - [跨 Phase 回归门](#20-跨-phase-回归门)
+  - [需求覆盖门](#21-需求覆盖门)
+- [Context Engineering 功能](#context-engineering-功能)
+  - [Context Window 监控](#22-context-window-监控)
+  - [会话管理](#23-会话管理)
+  - [会话报告](#24-会话报告)
+  - [多 Agent 编排](#25-多-agent-编排)
+  - [模型 Profile](#26-模型-profile)
+- [Brownfield 功能](#brownfield-功能)
+  - [代码库映射](#27-代码库映射)
+- [实用功能](#实用功能)
+  - [Debug 系统](#28-debug-系统)
+  - [Todo 管理](#29-todo-管理)
+  - [统计仪表板](#30-统计仪表板)
+  - [更新系统](#31-更新系统)
+  - [设置管理](#32-设置管理)
+  - [测试生成](#33-测试生成)
+- [基础设施功能](#基础设施功能)
+  - [Git 集成](#34-git-集成)
+  - [CLI 工具](#35-cli-工具)
+  - [多运行时支持](#36-多运行时支持)
+  - [Hook 系统](#37-hook-系统)
+  - [开发者画像](#38-开发者画像)
+  - [执行加固](#39-执行加固)
+  - [验证债务跟踪](#40-验证债务跟踪)
+- [v1.27 功能](#v127-功能)
+  - [快速模式](#41-快速模式)
+  - [跨 AI 同行审查](#42-跨-ai-同行审查)
+  - [Backlog 停车场](#43-backlog-停车场)
+  - [持久化 Context Thread](#44-持久化-context-thread)
+  - [PR 分支过滤](#45-pr-分支过滤)
+  - [安全加固](#46-安全加固)
+  - [多仓库 Workspace 支持](#47-多仓库-workspace-支持)
+  - [讨论审计线索](#48-讨论审计线索)
+- [v1.28 功能](#v128-功能)
   - [Forensics](#49-forensics)
-  - [Milestone Summary](#50-milestone-summary)
-  - [Workstream Namespacing](#51-workstream-namespacing)
-  - [Manager Dashboard](#52-manager-dashboard)
-  - [Assumptions Discussion Mode](#53-assumptions-discussion-mode)
-  - [UI Phase Auto-Detection](#54-ui-phase-auto-detection)
-  - [Multi-Runtime Installer Selection](#55-multi-runtime-installer-selection)
+  - [Milestone 摘要](#50-milestone-摘要)
+  - [Workstream 命名空间](#51-workstream-命名空间)
+  - [Manager 仪表板](#52-manager-仪表板)
+  - [Assumptions 讨论模式](#53-assumptions-讨论模式)
+  - [UI Phase 自动检测](#54-ui-phase-自动检测)
+  - [多运行时安装器选择](#55-多运行时安装器选择)
 
 ---
 
-## Core Features
+## 核心功能
 
-### 1. Project Initialization
+### 1. 项目初始化
 
-**Command:** `/gsd:new-project [--auto @file.md]`
+**命令：** `/gsd:new-project [--auto @file.md]`
 
-**Purpose:** Transform a user's idea into a fully structured project with research, scoped requirements, and a phased roadmap.
+**目的：** 将用户的想法转化为完全结构化的项目，包含研究、范围化需求和分阶段 roadmap。
 
-**Requirements:**
-- REQ-INIT-01: System MUST conduct adaptive questioning until project scope is fully understood
-- REQ-INIT-02: System MUST spawn parallel research agents to investigate the domain ecosystem
-- REQ-INIT-03: System MUST extract requirements into v1 (must-have), v2 (future), and out-of-scope categories
-- REQ-INIT-04: System MUST generate a phased roadmap with requirement traceability
-- REQ-INIT-05: System MUST require user approval of the roadmap before proceeding
-- REQ-INIT-06: System MUST prevent re-initialization when `.planning/PROJECT.md` already exists
-- REQ-INIT-07: System MUST support `--auto @file.md` flag to skip interactive questions and extract from a document
+**需求：**
+- REQ-INIT-01：系统必须进行自适应提问，直到项目范围完全理解
+- REQ-INIT-02：系统必须生成并行研究 agent 调查领域生态
+- REQ-INIT-03：系统必须将需求提取为 v1（必须有）、v2（未来）和超出范围的类别
+- REQ-INIT-04：系统必须生成带有需求可追溯性的分阶段 roadmap
+- REQ-INIT-05：系统必须在继续之前要求用户批准 roadmap
+- REQ-INIT-06：当 `.planning/PROJECT.md` 已存在时，系统必须防止重新初始化
+- REQ-INIT-07：系统必须支持 `--auto @file.md` flag 以跳过交互式提问并从文档提取
 
-**Produces:**
-| Artifact | Description |
-|----------|-------------|
-| `PROJECT.md` | Project vision, constraints, technical decisions, evolution rules |
-| `REQUIREMENTS.md` | Scoped requirements with unique IDs (REQ-XX) |
-| `ROADMAP.md` | Phase breakdown with status tracking and requirement mapping |
-| `STATE.md` | Initial project state with position, decisions, metrics |
-| `config.json` | Workflow configuration |
-| `research/SUMMARY.md` | Synthesized domain research |
-| `research/STACK.md` | Technology stack investigation |
-| `research/FEATURES.md` | Feature implementation patterns |
-| `research/ARCHITECTURE.md` | Architecture patterns and trade-offs |
-| `research/PITFALLS.md` | Common failure modes and mitigations |
+**产出：**
+| 工件 | 描述 |
+|------|------|
+| `PROJECT.md` | 项目愿景、约束、技术决策、演化规则 |
+| `REQUIREMENTS.md` | 带有唯一 ID（REQ-XX）的范围化需求 |
+| `ROADMAP.md` | 含状态跟踪和需求映射的 phase 分解 |
+| `STATE.md` | 初始项目状态，含位置、决策、指标 |
+| `config.json` | Workflow 配置 |
+| `research/SUMMARY.md` | 综合的领域研究 |
+| `research/STACK.md` | 技术栈调查 |
+| `research/FEATURES.md` | 功能实现模式 |
+| `research/ARCHITECTURE.md` | 架构模式和权衡 |
+| `research/PITFALLS.md` | 常见故障模式和缓解措施 |
 
-**Process:**
-1. **Questions** — Adaptive questioning guided by the "dream extraction" philosophy (not requirements gathering)
-2. **Research** — 4 parallel researcher agents investigate stack, features, architecture, and pitfalls
-3. **Synthesis** — Research synthesizer combines findings into SUMMARY.md
-4. **Requirements** — Extracted from user responses + research, categorized by scope
-5. **Roadmap** — Phase breakdown mapped to requirements, with granularity setting controlling phase count
+**流程：**
+1. **提问** —— 由 "dream extraction" 哲学引导的自适应提问（而非需求收集）
+2. **研究** —— 4 个并行 researcher agent 调查 stack、功能、架构和 pitfalls
+3. **综合** —— Research synthesizer 将发现合并为 SUMMARY.md
+4. **需求** —— 从用户回答 + 研究中提取，按范围分类
+5. **Roadmap** —— 映射到需求的 phase 分解，粒度设置控制 phase 数量
 
-**Functional Requirements:**
-- Questions adapt based on detected project type (web app, CLI, mobile, API, etc.)
-- Research agents have web search capability for current ecosystem information
-- Granularity setting controls phase count: `coarse` (3-5), `standard` (5-8), `fine` (8-12)
-- `--auto` mode extracts all information from the provided document without interactive questioning
-- Existing codebase context (from `/gsd:map-codebase`) is loaded if present
-
----
-
-### 2. Phase Discussion
-
-**Command:** `/gsd:discuss-phase [N] [--auto] [--batch]`
-
-**Purpose:** Capture user's implementation preferences and decisions before research and planning begin. Eliminates the gray areas that cause AI to guess.
-
-**Requirements:**
-- REQ-DISC-01: System MUST analyze the phase scope and identify decision areas (gray areas)
-- REQ-DISC-02: System MUST categorize gray areas by type (visual, API, content, organization, etc.)
-- REQ-DISC-03: System MUST ask only questions not already answered in prior CONTEXT.md files
-- REQ-DISC-04: System MUST persist decisions in `{phase}-CONTEXT.md` with canonical references
-- REQ-DISC-05: System MUST support `--auto` flag to auto-select recommended defaults
-- REQ-DISC-06: System MUST support `--batch` flag for grouped question intake
-- REQ-DISC-07: System MUST scout relevant source files before identifying gray areas (code-aware discussion)
-
-**Produces:** `{padded_phase}-CONTEXT.md` — User preferences that feed into research and planning
-
-**Gray Area Categories:**
-| Category | Example Decisions |
-|----------|-------------------|
-| Visual features | Layout, density, interactions, empty states |
-| APIs/CLIs | Response format, flags, error handling, verbosity |
-| Content systems | Structure, tone, depth, flow |
-| Organization | Grouping criteria, naming, duplicates, exceptions |
+**功能需求：**
+- 提问根据检测到的项目类型（web app、CLI、移动端、API 等）自适应
+- Research agent 具有 Web 搜索能力以获取当前生态信息
+- 粒度设置控制 phase 数量：`coarse`（3-5）、`standard`（5-8）、`fine`（8-12）
+- `--auto` 模式从提供的文档中提取所有信息，无需交互式提问
+- 如果存在，加载现有代码库上下文（来自 `/gsd:map-codebase`）
 
 ---
 
-### 3. UI Design Contract
+### 2. Phase 讨论
 
-**Command:** `/gsd:ui-phase [N]`
+**命令：** `/gsd:discuss-phase [N] [--auto] [--batch]`
 
-**Purpose:** Lock design decisions before planning so that all components in a phase share consistent visual standards.
+**目的：** 在研究和规划开始之前捕获用户的实现偏好和决策。消除导致 AI 猜测的灰色地带。
 
-**Requirements:**
-- REQ-UI-01: System MUST detect existing design system state (shadcn components.json, Tailwind config, tokens)
-- REQ-UI-02: System MUST ask only unanswered design contract questions
-- REQ-UI-03: System MUST validate against 6 dimensions (Copywriting, Visuals, Color, Typography, Spacing, Registry Safety)
-- REQ-UI-04: System MUST enter revision loop if validation returns BLOCKED (max 2 iterations)
-- REQ-UI-05: System MUST offer shadcn initialization for React/Next.js/Vite projects without `components.json`
-- REQ-UI-06: System MUST enforce registry safety gate for third-party shadcn registries
+**需求：**
+- REQ-DISC-01：系统必须分析 phase 范围并识别决策区域（灰色地带）
+- REQ-DISC-02：系统必须按类型分类灰色地带（视觉、API、内容、组织等）
+- REQ-DISC-03：系统必须仅询问先前 CONTEXT.md 文件中未回答的问题
+- REQ-DISC-04：系统必须将决策持久化到 `{phase}-CONTEXT.md` 并附规范引用
+- REQ-DISC-05：系统必须支持 `--auto` flag 自动选择推荐默认值
+- REQ-DISC-06：系统必须支持 `--batch` flag 进行分组问题采集
+- REQ-DISC-07：系统必须在识别灰色地带之前侦察相关源文件（代码感知的讨论）
 
-**Produces:** `{padded_phase}-UI-SPEC.md` — Design contract consumed by executors
+**产出：** `{padded_phase}-CONTEXT.md` —— 输入到研究和规划的用户偏好
 
-**6 Validation Dimensions:**
-1. **Copywriting** — CTA labels, empty states, error messages
-2. **Visuals** — Focal points, visual hierarchy, icon accessibility
-3. **Color** — Accent usage discipline, 60/30/10 compliance
-4. **Typography** — Font size/weight constraint adherence
-5. **Spacing** — Grid alignment, token consistency
-6. **Registry Safety** — Third-party component inspection requirements
-
-**shadcn Integration:**
-- Detects missing `components.json` in React/Next.js/Vite projects
-- Guides user through `ui.shadcn.com/create` preset configuration
-- Preset string becomes a planning artifact reproducible across phases
-- Safety gate requires `npx shadcn view` and `npx shadcn diff` before third-party components
+**灰色地带类别：**
+| 类别 | 示例决策 |
+|------|---------|
+| 视觉功能 | 布局、密度、交互、空状态 |
+| API/CLI | 响应格式、flags、错误处理、详细程度 |
+| 内容系统 | 结构、语气、深度、流程 |
+| 组织 | 分组标准、命名、重复项、例外 |
 
 ---
 
-### 4. Phase Planning
+### 3. UI 设计合约
 
-**Command:** `/gsd:plan-phase [N] [--auto] [--skip-research] [--skip-verify]`
+**命令：** `/gsd:ui-phase [N]`
 
-**Purpose:** Research the implementation domain and produce verified, atomic execution plans.
+**目的：** 在规划前锁定设计决策，使 phase 中的所有组件共享一致的视觉标准。
 
-**Requirements:**
-- REQ-PLAN-01: System MUST spawn a phase researcher to investigate implementation approaches
-- REQ-PLAN-02: System MUST produce plans with 2-3 tasks each, sized for a single context window
-- REQ-PLAN-03: System MUST structure plans as XML with `<task>` elements containing `name`, `files`, `action`, `verify`, and `done` fields
-- REQ-PLAN-04: System MUST include `read_first` and `acceptance_criteria` sections in every plan
-- REQ-PLAN-05: System MUST run plan checker verification loop (up to 3 iterations) unless `--skip-verify` is set
-- REQ-PLAN-06: System MUST support `--skip-research` flag to bypass research phase
-- REQ-PLAN-07: System MUST prompt user to run `/gsd:ui-phase` if frontend phase detected and no UI-SPEC.md exists (UI safety gate)
-- REQ-PLAN-08: System MUST include Nyquist validation mapping when `workflow.nyquist_validation` is enabled
-- REQ-PLAN-09: System MUST verify all phase requirements are covered by at least one plan before planning completes (requirements coverage gate)
+**需求：**
+- REQ-UI-01：系统必须检测现有设计系统状态（shadcn components.json、Tailwind 配置、tokens）
+- REQ-UI-02：系统必须仅询问未回答的设计合约问题
+- REQ-UI-03：系统必须根据 6 个维度验证（文案、视觉、颜色、排版、间距、Registry 安全）
+- REQ-UI-04：如果验证返回 BLOCKED，系统必须进入修订循环（最多 2 次迭代）
+- REQ-UI-05：系统必须为没有 `components.json` 的 React/Next.js/Vite 项目提供 shadcn 初始化
+- REQ-UI-06：系统必须对第三方 shadcn registry 强制执行安全门
 
-**Produces:**
-| Artifact | Description |
-|----------|-------------|
-| `{phase}-RESEARCH.md` | Ecosystem research findings |
-| `{phase}-{N}-PLAN.md` | Atomic execution plans (2-3 tasks each) |
-| `{phase}-VALIDATION.md` | Test coverage mapping (Nyquist layer) |
+**产出：** `{padded_phase}-UI-SPEC.md` —— 由 executor 消费的设计合约
 
-**Plan Structure (XML):**
+**6 个验证维度：**
+1. **文案** —— CTA 标签、空状态、错误消息
+2. **视觉** —— 焦点、视觉层次、图标可访问性
+3. **颜色** —— 强调色使用纪律、60/30/10 合规
+4. **排版** —— 字体大小/粗细约束遵守
+5. **间距** —— 网格对齐、token 一致性
+6. **Registry 安全** —— 第三方组件检查要求
+
+**shadcn 集成：**
+- 检测 React/Next.js/Vite 项目中缺失的 `components.json`
+- 引导用户完成 `ui.shadcn.com/create` 预设配置
+- 预设字符串成为可在各 phase 间复现的规划工件
+- 安全门要求在使用第三方组件前运行 `npx shadcn view` 和 `npx shadcn diff`
+
+---
+
+### 4. Phase 规划
+
+**命令：** `/gsd:plan-phase [N] [--auto] [--skip-research] [--skip-verify]`
+
+**目的：** 研究实现领域并产出经过验证的原子执行计划。
+
+**需求：**
+- REQ-PLAN-01：系统必须生成 phase researcher 调查实现方法
+- REQ-PLAN-02：系统必须产出每个含 2-3 个任务的计划，大小适配单个 context window
+- REQ-PLAN-03：系统必须将计划构建为含 `<task>` 元素的 XML，包含 `name`、`files`、`action`、`verify` 和 `done` 字段
+- REQ-PLAN-04：每个计划必须包含 `read_first` 和 `acceptance_criteria` 部分
+- REQ-PLAN-05：除非设置 `--skip-verify`，系统必须运行 plan checker 验证循环（最多 3 次迭代）
+- REQ-PLAN-06：系统必须支持 `--skip-research` flag 跳过研究阶段
+- REQ-PLAN-07：如果检测到前端 phase 且不存在 UI-SPEC.md，系统必须提示运行 `/gsd:ui-phase`（UI 安全门）
+- REQ-PLAN-08：当 `workflow.nyquist_validation` 启用时，系统必须包含 Nyquist 验证映射
+- REQ-PLAN-09：规划完成前，系统必须验证所有 phase 需求都至少被一个计划覆盖（需求覆盖门）
+
+**产出：**
+| 工件 | 描述 |
+|------|------|
+| `{phase}-RESEARCH.md` | 生态研究发现 |
+| `{phase}-{N}-PLAN.md` | 原子执行计划（每个含 2-3 个任务） |
+| `{phase}-VALIDATION.md` | 测试覆盖映射（Nyquist 层） |
+
+**计划结构（XML）：**
 ```xml
 <task type="auto">
   <name>Create login endpoint</name>
@@ -217,450 +217,450 @@
 </task>
 ```
 
-**Plan Checker Verification (8 Dimensions):**
-1. Requirement coverage — Plans address all phase requirements
-2. Task atomicity — Each task is independently committable
-3. Dependency ordering — Tasks sequence correctly
-4. File scope — No excessive file overlap between plans
-5. Verification commands — Each task has testable done criteria
-6. Context fit — Tasks fit within a single context window
-7. Gap detection — No missing implementation steps
-8. Nyquist compliance — Tasks have automated verify commands (when enabled)
+**Plan Checker 验证（8 个维度）：**
+1. 需求覆盖 —— 计划处理所有 phase 需求
+2. 任务原子性 —— 每个任务可独立提交
+3. 依赖排序 —— 任务顺序正确
+4. 文件范围 —— 计划之间无过多文件重叠
+5. 验证命令 —— 每个任务有可测试的完成标准
+6. 上下文适配 —— 任务适配单个 context window
+7. 缺口检测 —— 无缺失的实现步骤
+8. Nyquist 合规 —— 任务有自动化的验证命令（启用时）
 
 ---
 
-### 5. Phase Execution
+### 5. Phase 执行
 
-**Command:** `/gsd:execute-phase <N>`
+**命令：** `/gsd:execute-phase <N>`
 
-**Purpose:** Execute all plans in a phase using wave-based parallelization with fresh context windows per executor.
+**目的：** 使用基于 wave 的并行化执行 phase 中的所有计划，每个 executor 使用全新的 context window。
 
-**Requirements:**
-- REQ-EXEC-01: System MUST analyze plan dependencies and group into execution waves
-- REQ-EXEC-02: System MUST spawn independent plans in parallel within each wave
-- REQ-EXEC-03: System MUST give each executor a fresh context window (200K tokens)
-- REQ-EXEC-04: System MUST produce atomic git commits per task
-- REQ-EXEC-05: System MUST produce a SUMMARY.md for each completed plan
-- REQ-EXEC-06: System MUST run post-execution verifier to check phase goals were met
-- REQ-EXEC-07: System MUST support git branching strategies (`none`, `phase`, `milestone`)
-- REQ-EXEC-08: System MUST invoke node repair operator on task verification failure (when enabled)
-- REQ-EXEC-09: System MUST run prior phases' test suites before verification to catch cross-phase regressions
+**需求：**
+- REQ-EXEC-01：系统必须分析计划依赖关系并分组为执行 wave
+- REQ-EXEC-02：系统必须在每个 wave 内并行生成独立计划
+- REQ-EXEC-03：系统必须为每个 executor 提供全新的 context window（200K tokens）
+- REQ-EXEC-04：系统必须为每个任务产生原子 git commit
+- REQ-EXEC-05：系统必须为每个完成的计划产出 SUMMARY.md
+- REQ-EXEC-06：系统必须运行执行后验证器检查 phase 目标是否达成
+- REQ-EXEC-07：系统必须支持 git 分支策略（`none`、`phase`、`milestone`）
+- REQ-EXEC-08：任务验证失败时，系统必须调用 node repair 操作符（启用时）
+- REQ-EXEC-09：验证前，系统必须运行先前 phase 的测试套件以捕获跨 phase 回归
 
-**Produces:**
-| Artifact | Description |
-|----------|-------------|
-| `{phase}-{N}-SUMMARY.md` | Execution outcomes per plan |
-| `{phase}-VERIFICATION.md` | Post-execution verification report |
-| Git commits | Atomic commits per task |
+**产出：**
+| 工件 | 描述 |
+|------|------|
+| `{phase}-{N}-SUMMARY.md` | 每个计划的执行结果 |
+| `{phase}-VERIFICATION.md` | 执行后验证报告 |
+| Git commit | 每个任务的原子 commit |
 
-**Wave Execution:**
-- Plans with no dependencies → Wave 1 (parallel)
-- Plans depending on Wave 1 → Wave 2 (parallel, waits for Wave 1)
-- Continues until all plans complete
-- File conflicts force sequential execution within same wave
+**Wave 执行：**
+- 无依赖的计划 → Wave 1（并行）
+- 依赖 Wave 1 的计划 → Wave 2（并行，等待 Wave 1）
+- 持续到所有计划完成
+- 文件冲突在同一 wave 内强制顺序执行
 
-**Executor Capabilities:**
-- Reads PLAN.md with full task instructions
-- Has access to PROJECT.md, STATE.md, CONTEXT.md, RESEARCH.md
-- Commits each task atomically with structured commit messages
-- Uses `--no-verify` on commits during parallel execution to avoid build lock contention
-- Handles checkpoint types: `auto`, `checkpoint:human-verify`, `checkpoint:decision`, `checkpoint:human-action`
-- Reports deviations from plan in SUMMARY.md
+**Executor 能力：**
+- 读取含完整任务指令的 PLAN.md
+- 可访问 PROJECT.md、STATE.md、CONTEXT.md、RESEARCH.md
+- 以结构化 commit message 为每个任务进行原子 commit
+- 在并行执行期间对 commit 使用 `--no-verify` 以避免构建锁竞争
+- 处理 checkpoint 类型：`auto`、`checkpoint:human-verify`、`checkpoint:decision`、`checkpoint:human-action`
+- 在 SUMMARY.md 中报告与计划的偏差
 
-**Parallel Safety:**
-- **Pre-commit hooks**: Skipped by parallel agents (`--no-verify`), run once by orchestrator after each wave
-- **STATE.md locking**: File-level lockfile prevents concurrent write corruption across agents
+**并行安全：**
+- **Pre-commit hooks**：并行 agent 跳过（`--no-verify`），orchestrator 在每个 wave 后运行一次
+- **STATE.md 锁**：文件级 lockfile 防止跨 agent 的并发写入损坏
 
 ---
 
-### 6. Work Verification
+### 6. 工作验证
 
-**Command:** `/gsd:verify-work [N]`
+**命令：** `/gsd:verify-work [N]`
 
-**Purpose:** User acceptance testing — walk the user through testing each deliverable and auto-diagnose failures.
+**目的：** 用户验收测试 —— 引导用户逐个测试每个交付物并自动诊断失败。
 
-**Requirements:**
-- REQ-VERIFY-01: System MUST extract testable deliverables from the phase
-- REQ-VERIFY-02: System MUST present deliverables one at a time for user confirmation
-- REQ-VERIFY-03: System MUST spawn debug agents to diagnose failures automatically
-- REQ-VERIFY-04: System MUST create fix plans for identified issues
-- REQ-VERIFY-05: System MUST inject cold-start smoke test for phases modifying server/database/seed/startup files
-- REQ-VERIFY-06: System MUST produce UAT.md with pass/fail results
+**需求：**
+- REQ-VERIFY-01：系统必须从 phase 中提取可测试的交付物
+- REQ-VERIFY-02：系统必须逐个呈现交付物供用户确认
+- REQ-VERIFY-03：系统必须生成 debug agent 自动诊断失败
+- REQ-VERIFY-04：系统必须为已识别的问题创建修复计划
+- REQ-VERIFY-05：对于修改服务器/数据库/seed/启动文件的 phase，系统必须注入冷启动冒烟测试
+- REQ-VERIFY-06：系统必须产出含通过/失败结果的 UAT.md
 
-**Produces:** `{phase}-UAT.md` — User acceptance test results, plus fix plans if issues found
+**产出：** `{phase}-UAT.md` —— 用户验收测试结果，以及发现问题时的修复计划
 
 ---
 
 ### 6.5. Ship
 
-**Command:** `/gsd:ship [N] [--draft]`
+**命令：** `/gsd:ship [N] [--draft]`
 
-**Purpose:** Bridge local completion → merged PR. After verification passes, push branch, create PR with auto-generated body from planning artifacts, optionally trigger review, and track in STATE.md.
+**目的：** 桥接本地完成 → 合并 PR。验证通过后，推送分支，从规划工件创建带自动生成 body 的 PR，可选触发审查，并在 STATE.md 中跟踪。
 
-**Requirements:**
-- REQ-SHIP-01: System MUST verify phase has passed verification before shipping
-- REQ-SHIP-02: System MUST push branch and create PR via `gh` CLI
-- REQ-SHIP-03: System MUST auto-generate PR body from SUMMARY.md, VERIFICATION.md, and REQUIREMENTS.md
-- REQ-SHIP-04: System MUST update STATE.md with shipping status and PR number
-- REQ-SHIP-05: System MUST support `--draft` flag for draft PRs
+**需求：**
+- REQ-SHIP-01：系统必须在发布前验证 phase 已通过验证
+- REQ-SHIP-02：系统必须通过 `gh` CLI 推送分支并创建 PR
+- REQ-SHIP-03：系统必须从 SUMMARY.md、VERIFICATION.md 和 REQUIREMENTS.md 自动生成 PR body
+- REQ-SHIP-04：系统必须用发布状态和 PR 编号更新 STATE.md
+- REQ-SHIP-05：系统必须支持 `--flag` flag 创建草稿 PR
 
-**Prerequisites:** Phase verified, `gh` CLI installed and authenticated, work on feature branch
+**前置条件：** Phase 已验证，`gh` CLI 已安装并认证，工作在功能分支上
 
-**Produces:** GitHub PR with rich body, STATE.md updated
-
----
-
-### 7. UI Review
-
-**Command:** `/gsd:ui-review [N]`
-
-**Purpose:** Retroactive 6-pillar visual audit of implemented frontend code. Works standalone on any project.
-
-**Requirements:**
-- REQ-UIREVIEW-01: System MUST score each of the 6 pillars on a 1-4 scale
-- REQ-UIREVIEW-02: System MUST capture screenshots via Playwright CLI to `.planning/ui-reviews/`
-- REQ-UIREVIEW-03: System MUST create `.gitignore` for screenshot directory
-- REQ-UIREVIEW-04: System MUST identify top 3 priority fixes
-- REQ-UIREVIEW-05: System MUST work standalone (without UI-SPEC.md) using abstract quality standards
-
-**6 Audit Pillars (scored 1-4):**
-1. **Copywriting** — CTA labels, empty states, error states
-2. **Visuals** — Focal points, visual hierarchy, icon accessibility
-3. **Color** — Accent usage discipline, 60/30/10 compliance
-4. **Typography** — Font size/weight constraint adherence
-5. **Spacing** — Grid alignment, token consistency
-6. **Experience Design** — Loading/error/empty state coverage
-
-**Produces:** `{padded_phase}-UI-REVIEW.md` — Scores and prioritized fixes
+**产出：** 带有丰富 body 的 GitHub PR，STATE.md 已更新
 
 ---
 
-### 8. Milestone Management
+### 7. UI 审查
 
-**Commands:** `/gsd:audit-milestone`, `/gsd:complete-milestone`, `/gsd:new-milestone [name]`
+**命令：** `/gsd:ui-review [N]`
 
-**Purpose:** Verify milestone completion, archive, tag release, and start the next development cycle.
+**目的：** 对已实现的前端代码进行回顾性 6 柱视觉审计。可独立用于任何项目。
 
-**Requirements:**
-- REQ-MILE-01: Audit MUST verify all milestone requirements are met
-- REQ-MILE-02: Audit MUST detect stubs, placeholder implementations, and untested code
-- REQ-MILE-03: Audit MUST check Nyquist validation compliance across phases
-- REQ-MILE-04: Complete MUST archive milestone data to MILESTONES.md
-- REQ-MILE-05: Complete MUST offer git tag creation for the release
-- REQ-MILE-06: Complete MUST offer squash merge or merge with history for branching strategies
-- REQ-MILE-07: Complete MUST clean up UI review screenshots
-- REQ-MILE-08: New milestone MUST follow same flow as new-project (questions → research → requirements → roadmap)
-- REQ-MILE-09: New milestone MUST NOT reset existing workflow configuration
+**需求：**
+- REQ-UIREVIEW-01：系统必须对 6 个柱各打 1-4 分
+- REQ-UIREVIEW-02：系统必须通过 Playwright CLI 截图到 `.planning/ui-reviews/`
+- REQ-UIREVIEW-03：系统必须为截图目录创建 `.gitignore`
+- REQ-UIREVIEW-04：系统必须识别前 3 个优先修复项
+- REQ-UIREVIEW-05：系统必须可独立使用（无需 UI-SPEC.md），使用抽象质量标准
 
-**Gap Closure:** `/gsd:plan-milestone-gaps` creates phases to close gaps identified by audit.
+**6 个审计柱（1-4 分）：**
+1. **文案** —— CTA 标签、空状态、错误状态
+2. **视觉** —— 焦点、视觉层次、图标可访问性
+3. **颜色** —— 强调色使用纪律、60/30/10 合规
+4. **排版** —— 字体大小/粗细约束遵守
+5. **间距** —— 网格对齐、token 一致性
+6. **体验设计** —— 加载/错误/空状态覆盖
 
----
-
-## Planning Features
-
-### 9. Phase Management
-
-**Commands:** `/gsd:add-phase`, `/gsd:insert-phase [N]`, `/gsd:remove-phase [N]`
-
-**Purpose:** Dynamic roadmap modification during development.
-
-**Requirements:**
-- REQ-PHASE-01: Add MUST append a new phase to the end of the current roadmap
-- REQ-PHASE-02: Insert MUST use decimal numbering (e.g., 3.1) between existing phases
-- REQ-PHASE-03: Remove MUST renumber all subsequent phases
-- REQ-PHASE-04: Remove MUST prevent removing phases that have been executed
-- REQ-PHASE-05: All operations MUST update ROADMAP.md and create/remove phase directories
+**产出：** `{padded_phase}-UI-REVIEW.md` —— 评分和优先修复项
 
 ---
 
-### 10. Quick Mode
+### 8. Milestone 管理
 
-**Command:** `/gsd:quick [--full] [--discuss] [--research]`
+**命令：** `/gsd:audit-milestone`、`/gsd:complete-milestone`、`/gsd:new-milestone [name]`
 
-**Purpose:** Ad-hoc task execution with GSD guarantees but a faster path.
+**目的：** 验证 milestone 完成、归档、打 tag 发布，并开始下一个开发周期。
 
-**Requirements:**
-- REQ-QUICK-01: System MUST accept freeform task description
-- REQ-QUICK-02: System MUST use same planner + executor agents as full workflow
-- REQ-QUICK-03: System MUST skip research, plan checker, and verifier by default
-- REQ-QUICK-04: `--full` flag MUST enable plan checking (max 2 iterations) and post-execution verification
-- REQ-QUICK-05: `--discuss` flag MUST run lightweight pre-planning discussion
-- REQ-QUICK-06: `--research` flag MUST spawn focused research agent before planning
-- REQ-QUICK-07: Flags MUST be composable (`--discuss --research --full`)
-- REQ-QUICK-08: System MUST track quick tasks in `.planning/quick/YYMMDD-xxx-slug/`
-- REQ-QUICK-09: System MUST produce atomic commits for quick task execution
+**需求：**
+- REQ-MILE-01：审计必须验证所有 milestone 需求已满足
+- REQ-MILE-02：审计必须检测 stub、占位实现和未测试代码
+- REQ-MILE-03：审计必须检查跨 phase 的 Nyquist 验证合规
+- REQ-MILE-04：完成必须将 milestone 数据归档到 MILESTONES.md
+- REQ-MILE-05：完成必须提供 git tag 创建
+- REQ-MILE-06：完成必须为分支策略提供 squash merge 或带历史合并
+- REQ-MILE-07：完成必须清理 UI 审查截图
+- REQ-MILE-08：新 milestone 必须遵循与 new-project 相同的流程（提问 → 研究 → 需求 → roadmap）
+- REQ-MILE-09：新 milestone 不得重置现有 workflow 配置
 
----
-
-### 11. Autonomous Mode
-
-**Command:** `/gsd:autonomous [--from N]`
-
-**Purpose:** Run all remaining phases autonomously — discuss → plan → execute per phase.
-
-**Requirements:**
-- REQ-AUTO-01: System MUST iterate through all incomplete phases in roadmap order
-- REQ-AUTO-02: System MUST run discuss → plan → execute for each phase
-- REQ-AUTO-03: System MUST pause for explicit user decisions (gray area acceptance, blockers, validation)
-- REQ-AUTO-04: System MUST re-read ROADMAP.md after each phase to catch dynamically inserted phases
-- REQ-AUTO-05: `--from N` flag MUST start from a specific phase number
+**缺口关闭：** `/gsd:plan-milestone-gaps` 创建 phase 以关闭审计发现的缺口。
 
 ---
 
-### 12. Freeform Routing
+## 规划功能
 
-**Command:** `/gsd:do`
+### 9. Phase 管理
 
-**Purpose:** Analyze freeform text and route to the appropriate GSD command.
+**命令：** `/gsd:add-phase`、`/gsd:insert-phase [N]`、`/gsd:remove-phase [N]`
 
-**Requirements:**
-- REQ-DO-01: System MUST parse user intent from natural language input
-- REQ-DO-02: System MUST map intent to the best matching GSD command
-- REQ-DO-03: System MUST confirm the routing with the user before executing
-- REQ-DO-04: System MUST handle project-exists vs no-project contexts differently
+**目的：** 开发过程中的动态 roadmap 修改。
 
----
-
-### 13. Note Capture
-
-**Command:** `/gsd:note`
-
-**Purpose:** Zero-friction idea capture without interrupting workflow. Append timestamped notes, list all notes, or promote notes to structured todos.
-
-**Requirements:**
-- REQ-NOTE-01: System MUST save timestamped note files with a single Write call
-- REQ-NOTE-02: System MUST support `list` subcommand to show all notes from project and global scopes
-- REQ-NOTE-03: System MUST support `promote N` subcommand to convert a note into a structured todo
-- REQ-NOTE-04: System MUST support `--global` flag for global scope operations
-- REQ-NOTE-05: System MUST NOT use Task, AskUserQuestion, or Bash — runs inline only
+**需求：**
+- REQ-PHASE-01：Add 必须在当前 roadmap 末尾追加新 phase
+- REQ-PHASE-02：Insert 必须使用十进制编号（如 3.1）在现有 phase 之间
+- REQ-PHASE-03：Remove 必须重新编号所有后续 phase
+- REQ-PHASE-04：Remove 必须防止移除已执行的 phase
+- REQ-PHASE-05：所有操作必须更新 ROADMAP.md 并创建/移除 phase 目录
 
 ---
 
-### 14. Auto-Advance (Next)
+### 10. 快速模式
 
-**Command:** `/gsd:next`
+**命令：** `/gsd:quick [--full] [--discuss] [--research]`
 
-**Purpose:** Automatically detect current project state and advance to the next logical workflow step, eliminating the need to remember which phase/step you're on.
+**目的：** 临时任务执行，享有 GSD 保证但路径更快。
 
-**Requirements:**
-- REQ-NEXT-01: System MUST read STATE.md, ROADMAP.md, and phase directories to determine current position
-- REQ-NEXT-02: System MUST detect whether discuss, plan, execute, or verify is needed
-- REQ-NEXT-03: System MUST invoke the correct command automatically
-- REQ-NEXT-04: System MUST suggest `/gsd:new-project` if no project exists
-- REQ-NEXT-05: System MUST suggest `/gsd:complete-milestone` when all phases are complete
-
-**State Detection Logic:**
-| State | Action |
-|-------|--------|
-| No `.planning/` directory | Suggest `/gsd:new-project` |
-| Phase has no CONTEXT.md | Run `/gsd:discuss-phase` |
-| Phase has no PLAN.md files | Run `/gsd:plan-phase` |
-| Phase has plans but no SUMMARY.md | Run `/gsd:execute-phase` |
-| Phase executed but no VERIFICATION.md | Run `/gsd:verify-work` |
-| All phases complete | Suggest `/gsd:complete-milestone` |
+**需求：**
+- REQ-QUICK-01：系统必须接受自由格式的任务描述
+- REQ-QUICK-02：系统必须使用与完整 workflow 相同的 planner + executor agent
+- REQ-QUICK-03：系统默认跳过研究、plan checker 和 verifier
+- REQ-QUICK-04：`--full` flag 必须启用计划检查（最多 2 次迭代）和执行后验证
+- REQ-QUICK-05：`--discuss` flag 必须运行轻量级规划前讨论
+- REQ-QUICK-06：`--research` flag 必须在规划前生成聚焦的研究 agent
+- REQ-QUICK-07：Flags 必须可组合（`--discuss --research --full`）
+- REQ-QUICK-08：系统必须在 `.planning/quick/YYMMDD-xxx-slug/` 中跟踪快速任务
+- REQ-QUICK-09：系统必须为快速任务执行产出原子 commit
 
 ---
 
-## Quality Assurance Features
+### 11. 自主模式
 
-### 15. Nyquist Validation
+**命令：** `/gsd:autonomous [--from N]`
 
-**Purpose:** Map automated test coverage to phase requirements before any code is written. Named after the Nyquist sampling theorem — ensures a feedback signal exists for every requirement.
+**目的：** 自主运行所有剩余 phase —— 每个 phase 执行 discuss → plan → execute。
 
-**Requirements:**
-- REQ-NYQ-01: System MUST detect existing test infrastructure during plan-phase research
-- REQ-NYQ-02: System MUST map each requirement to a specific test command
-- REQ-NYQ-03: System MUST identify Wave 0 tasks (test scaffolding needed before implementation)
-- REQ-NYQ-04: Plan checker MUST enforce Nyquist compliance as 8th verification dimension
-- REQ-NYQ-05: System MUST support retroactive validation via `/gsd:validate-phase`
-- REQ-NYQ-06: System MUST be disableable via `workflow.nyquist_validation: false`
-
-**Produces:** `{phase}-VALIDATION.md` — Test coverage contract
-
-**Retroactive Validation (`/gsd:validate-phase [N]`):**
-- Scans implementation and maps requirements to tests
-- Identifies gaps where requirements lack automated verification
-- Spawns auditor to generate tests (max 3 attempts)
-- Never modifies implementation code — only test files and VALIDATION.md
-- Flags implementation bugs as escalations for user to address
+**需求：**
+- REQ-AUTO-01：系统必须按 roadmap 顺序迭代所有未完成的 phase
+- REQ-AUTO-02：系统必须对每个 phase 运行 discuss → plan → execute
+- REQ-AUTO-03：系统必须在明确的用户决策处暂停（灰色地带接受、阻塞项、验证）
+- REQ-AUTO-04：系统在每个 phase 后必须重新读取 ROADMAP.md 以捕获动态插入的 phase
+- REQ-AUTO-05：`--from N` flag 必须从特定 phase 编号开始
 
 ---
 
-### 16. Plan Checking
+### 12. 自由格式路由
 
-**Purpose:** Goal-backward verification that plans will achieve phase objectives before execution.
+**命令：** `/gsd:do`
 
-**Requirements:**
-- REQ-PLANCK-01: System MUST verify plans against 8 quality dimensions
-- REQ-PLANCK-02: System MUST loop up to 3 iterations until plans pass
-- REQ-PLANCK-03: System MUST produce specific, actionable feedback on failures
-- REQ-PLANCK-04: System MUST be disableable via `workflow.plan_check: false`
+**目的：** 分析自由格式文本并路由到适当的 GSD 命令。
+
+**需求：**
+- REQ-DO-01：系统必须从自然语言输入解析用户意图
+- REQ-DO-02：系统必须将意图映射到最佳匹配的 GSD 命令
+- REQ-DO-03：系统必须在执行前与用户确认路由
+- REQ-DO-04：系统必须对有项目和无项目上下文进行不同处理
 
 ---
 
-### 17. Post-Execution Verification
+### 13. 笔记捕获
 
-**Purpose:** Automated check that the codebase delivers what the phase promised.
+**命令：** `/gsd:note`
 
-**Requirements:**
-- REQ-POSTVER-01: System MUST check against phase goals, not just task completion
-- REQ-POSTVER-02: System MUST produce VERIFICATION.md with pass/fail analysis
-- REQ-POSTVER-03: System MUST log issues for `/gsd:verify-work` to address
-- REQ-POSTVER-04: System MUST be disableable via `workflow.verifier: false`
+**目的：** 零摩擦想法捕获，不中断 workflow。追加带时间戳的 note、列出所有 note，或将 note 提升为结构化 todo。
+
+**需求：**
+- REQ-NOTE-01：系统必须用单次 Write 调用保存带时间戳的 note 文件
+- REQ-NOTE-02：系统必须支持 `list` 子命令显示项目和全局范围的所有 notes
+- REQ-NOTE-03：系统必须支持 `promote N` 子命令将 note 转换为结构化 todo
+- REQ-NOTE-04：系统必须支持 `--global` flag 进行全局范围操作
+- REQ-NOTE-05：系统不得使用 Task、AskUserQuestion 或 Bash —— 仅内联运行
+
+---
+
+### 14. 自动推进（Next）
+
+**命令：** `/gsd:next`
+
+**目的：** 自动检测当前项目状态并推进到下一个逻辑 workflow 步骤，无需记住你在哪个 phase/步骤。
+
+**需求：**
+- REQ-NEXT-01：系统必须读取 STATE.md、ROADMAP.md 和 phase 目录以确定当前位置
+- REQ-NEXT-02：系统必须检测需要 discuss、plan、execute 还是 verify
+- REQ-NEXT-03：系统必须自动调用正确的命令
+- REQ-NEXT-04：如果没有项目，系统必须建议 `/gsd:new-project`
+- REQ-NEXT-05：所有 phase 完成后，系统必须建议 `/gsd:complete-milestone`
+
+**状态检测逻辑：**
+| 状态 | 操作 |
+|------|------|
+| 无 `.planning/` 目录 | 建议 `/gsd:new-project` |
+| Phase 无 CONTEXT.md | 运行 `/gsd:discuss-phase` |
+| Phase 无 PLAN.md 文件 | 运行 `/gsd:plan-phase` |
+| Phase 有计划但无 SUMMARY.md | 运行 `/gsd:execute-phase` |
+| Phase 已执行但无 VERIFICATION.md | 运行 `/gsd:verify-work` |
+| 所有 phase 完成 | 建议 `/gsd:complete-milestone` |
+
+---
+
+## 质量保证功能
+
+### 15. Nyquist 验证
+
+**目的：** 在任何代码编写之前，将自动化测试覆盖映射到 phase 需求。以 Nyquist 采样定理命名 —— 确保每个需求都存在反馈信号。
+
+**需求：**
+- REQ-NYQ-01：系统必须在 plan-phase 研究期间检测现有测试基础设施
+- REQ-NYQ-02：系统必须将每个需求映射到特定的测试命令
+- REQ-NYQ-03：系统必须识别 Wave 0 任务（实现前需要的测试脚手架）
+- REQ-NYQ-04：Plan checker 必须将 Nyquist 合规作为第 8 个验证维度
+- REQ-NYQ-05：系统必须支持通过 `/gsd:validate-phase` 进行回顾性验证
+- REQ-NYQ-06：系统可通过 `workflow.nyquist_validation: false` 禁用
+
+**产出：** `{phase}-VALIDATION.md` —— 测试覆盖合约
+
+**回顾性验证（`/gsd:validate-phase [N]`）：**
+- 扫描实现并将需求映射到测试
+- 识别需求缺乏自动验证的缺口
+- 生成 auditor 创建测试（最多 3 次尝试）
+- 永不修改实现代码 —— 仅修改测试文件和 VALIDATION.md
+- 将实现 bug 标记为需用户处理的升级事项
+
+---
+
+### 16. 计划检查
+
+**目的：** 在执行前进行目标逆向验证，确保计划能达成 phase 目标。
+
+**需求：**
+- REQ-PLANCK-01：系统必须根据 8 个质量维度验证计划
+- REQ-PLANCK-02：系统必须循环最多 3 次迭代直到计划通过
+- REQ-PLANCK-03：系统必须对失败产出具体、可操作的反馈
+- REQ-PLANCK-04：系统可通过 `workflow.plan_check: false` 禁用
+
+---
+
+### 17. 执行后验证
+
+**目的：** 自动化检查代码库是否交付了 phase 所承诺的内容。
+
+**需求：**
+- REQ-POSTVER-01：系统必须根据 phase 目标检查，而非仅检查任务完成度
+- REQ-POSTVER-02：系统必须产出含通过/失败分析的 VERIFICATION.md
+- REQ-POSTVER-03：系统必须记录问题供 `/gsd:verify-work` 处理
+- REQ-POSTVER-04：系统可通过 `workflow.verifier: false` 禁用
 
 ---
 
 ### 18. Node Repair
 
-**Purpose:** Autonomous recovery when task verification fails during execution.
+**目的：** 执行期间任务验证失败时的自主恢复。
 
-**Requirements:**
-- REQ-REPAIR-01: System MUST analyze failure and choose one strategy: RETRY, DECOMPOSE, or PRUNE
-- REQ-REPAIR-02: RETRY MUST attempt with a concrete adjustment
-- REQ-REPAIR-03: DECOMPOSE MUST break task into smaller verifiable sub-steps
-- REQ-REPAIR-04: PRUNE MUST remove unachievable tasks and escalate to user
-- REQ-REPAIR-05: System MUST respect repair budget (default: 2 attempts per task)
-- REQ-REPAIR-06: System MUST be configurable via `workflow.node_repair_budget` and `workflow.node_repair`
-
----
-
-### 19. Health Validation
-
-**Command:** `/gsd:health [--repair]`
-
-**Purpose:** Validate `.planning/` directory integrity and auto-repair issues.
-
-**Requirements:**
-- REQ-HEALTH-01: System MUST check for missing required files
-- REQ-HEALTH-02: System MUST validate configuration consistency
-- REQ-HEALTH-03: System MUST detect orphaned plans without summaries
-- REQ-HEALTH-04: System MUST check phase numbering and roadmap sync
-- REQ-HEALTH-05: `--repair` flag MUST auto-fix recoverable issues
+**需求：**
+- REQ-REPAIR-01：系统必须分析失败并选择一种策略：RETRY、DECOMPOSE 或 PRUNE
+- REQ-REPAIR-02：RETRY 必须用具体调整进行尝试
+- REQ-REPAIR-03：DECOMPOSE 必须将任务分解为更小的可验证子步骤
+- REQ-REPAIR-04：PRUNE 必须移除不可实现的任务并升级给用户
+- REQ-REPAIR-05：系统必须尊重修复预算（默认：每个任务 2 次尝试）
+- REQ-REPAIR-06：系统可通过 `workflow.node_repair_budget` 和 `workflow.node_repair` 配置
 
 ---
 
-### 20. Cross-Phase Regression Gate
+### 19. 健康验证
 
-**Purpose:** Prevent regressions from compounding across phases by running prior phases' test suites after execution.
+**命令：** `/gsd:health [--repair]`
 
-**Requirements:**
-- REQ-REGR-01: System MUST run test suites from all completed prior phases after phase execution
-- REQ-REGR-02: System MUST report any test failures as cross-phase regressions
-- REQ-REGR-03: Regressions MUST be surfaced before post-execution verification
-- REQ-REGR-04: System MUST identify which prior phase's tests were broken
+**目的：** 验证 `.planning/` 目录完整性并自动修复问题。
 
-**When:** Runs automatically during `/gsd:execute-phase` before the verifier step.
-
----
-
-### 21. Requirements Coverage Gate
-
-**Purpose:** Ensure all phase requirements are covered by at least one plan before planning completes.
-
-**Requirements:**
-- REQ-COVGATE-01: System MUST extract all requirement IDs assigned to the phase from ROADMAP.md
-- REQ-COVGATE-02: System MUST verify each requirement appears in at least one PLAN.md
-- REQ-COVGATE-03: Uncovered requirements MUST block planning completion
-- REQ-COVGATE-04: System MUST report which specific requirements lack plan coverage
-
-**When:** Runs automatically at the end of `/gsd:plan-phase` after the plan checker loop.
+**需求：**
+- REQ-HEALTH-01：系统必须检查缺失的必需文件
+- REQ-HEALTH-02：系统必须验证配置一致性
+- REQ-HEALTH-03：系统必须检测无摘要的孤立计划
+- REQ-HEALTH-04：系统必须检查 phase 编号和 roadmap 同步
+- REQ-HEALTH-05：`--repair` flag 必须自动修复可恢复的问题
 
 ---
 
-## Context Engineering Features
+### 20. 跨 Phase 回归门
 
-### 22. Context Window Monitoring
+**目的：** 通过执行后运行先前 phase 的测试套件，防止回归在 phase 间累积。
 
-**Purpose:** Prevent context rot by alerting both user and agent when context is running low.
+**需求：**
+- REQ-REGR-01：phase 执行后，系统必须运行所有已完成的先前 phase 的测试套件
+- REQ-REGR-02：系统必须将任何测试失败报告为跨 phase 回归
+- REQ-REGR-03：回归必须在执行后验证之前浮现
+- REQ-REGR-04：系统必须识别哪个先前 phase 的测试被破坏
 
-**Requirements:**
-- REQ-CTX-01: Statusline MUST display context usage percentage to user
-- REQ-CTX-02: Context monitor MUST inject agent-facing warnings at ≤35% remaining (WARNING)
-- REQ-CTX-03: Context monitor MUST inject agent-facing warnings at ≤25% remaining (CRITICAL)
-- REQ-CTX-04: Warnings MUST debounce (5 tool uses between repeated warnings)
-- REQ-CTX-05: Severity escalation (WARNING→CRITICAL) MUST bypass debounce
-- REQ-CTX-06: Context monitor MUST differentiate GSD-active vs non-GSD-active projects
-- REQ-CTX-07: Warnings MUST be advisory, never imperative commands that override user preferences
-- REQ-CTX-08: All hooks MUST fail silently and never block tool execution
-
-**Architecture:** Two-part bridge system:
-1. Statusline writes metrics to `/tmp/claude-ctx-{session}.json`
-2. Context monitor reads metrics and injects `additionalContext` warnings
+**时机：** 在 `/gsd:execute-phase` 期间 verifier 步骤之前自动运行。
 
 ---
 
-### 23. Session Management
+### 21. 需求覆盖门
 
-**Commands:** `/gsd:pause-work`, `/gsd:resume-work`, `/gsd:progress`
+**目的：** 在规划完成前确保所有 phase 需求都被至少一个计划覆盖。
 
-**Purpose:** Maintain project continuity across context resets and sessions.
+**需求：**
+- REQ-COVGATE-01：系统必须从 ROADMAP.md 提取分配给该 phase 的所有需求 ID
+- REQ-COVGATE-02：系统必须验证每个需求出现在至少一个 PLAN.md 中
+- REQ-COVGATE-03：未覆盖的需求必须阻止规划完成
+- REQ-COVGATE-04：系统必须报告哪些特定需求缺少计划覆盖
 
-**Requirements:**
-- REQ-SESSION-01: Pause MUST save current position and next steps to `continue-here.md` and structured `HANDOFF.json`
-- REQ-SESSION-02: Resume MUST restore full project context from HANDOFF.json (preferred) or state files (fallback)
-- REQ-SESSION-03: Progress MUST show current position, next action, and overall completion
-- REQ-SESSION-04: Progress MUST read all state files (STATE.md, ROADMAP.md, phase directories)
-- REQ-SESSION-05: All session operations MUST work after `/clear` (context reset)
-- REQ-SESSION-06: HANDOFF.json MUST include blockers, human actions pending, and in-progress task state
-- REQ-SESSION-07: Resume MUST surface human actions and blockers immediately on session start
+**时机：** 在 `/gsd:plan-phase` 的 plan checker 循环结束时自动运行。
 
 ---
 
-### 24. Session Reporting
+## Context Engineering 功能
 
-**Command:** `/gsd:session-report`
+### 22. Context Window 监控
 
-**Purpose:** Generate a structured post-session summary document capturing work performed, outcomes achieved, and estimated resource usage.
+**目的：** 通过在 context 不足时提醒用户和 agent，防止 context rot。
 
-**Requirements:**
-- REQ-REPORT-01: System MUST gather data from STATE.md, git log, and plan/summary files
-- REQ-REPORT-02: System MUST include commits made, plans executed, and phases progressed
-- REQ-REPORT-03: System MUST estimate token usage and cost based on session activity
-- REQ-REPORT-04: System MUST include active blockers and decisions made
-- REQ-REPORT-05: System MUST recommend next steps
+**需求：**
+- REQ-CTX-01：Statusline 必须向用户显示 context 使用百分比
+- REQ-CTX-02：Context monitor 必须在剩余 ≤35% 时注入面向 agent 的警告（WARNING）
+- REQ-CTX-03：Context monitor 必须在剩余 ≤25% 时注入面向 agent 的警告（CRITICAL）
+- REQ-CTX-04：警告必须防抖（重复警告之间需 5 次工具使用）
+- REQ-CTX-05：严重程度升级（WARNING→CRITICAL）必须绕过防抖
+- REQ-CTX-06：Context monitor 必须区分 GSD 活跃和非 GSD 活跃项目
+- REQ-CTX-07：警告必须是建议性的，从不发出覆盖用户偏好的强制命令
+- REQ-CTX-08：所有 hooks 必须静默失败，从不阻止工具执行
 
-**Produces:** `.planning/reports/SESSION_REPORT.md`
-
-**Report Sections:**
-- Session overview (duration, milestone, phase)
-- Work performed (commits, plans, phases)
-- Outcomes and deliverables
-- Blockers and decisions
-- Resource estimates (tokens, cost)
-- Next steps recommendation
+**架构：** 两部分桥接系统：
+1. Statusline 将指标写入 `/tmp/claude-ctx-{session}.json`
+2. Context monitor 读取指标并注入 `additionalContext` 警告
 
 ---
 
-### 25. Multi-Agent Orchestration
+### 23. 会话管理
 
-**Purpose:** Coordinate specialized agents with fresh context windows for each task.
+**命令：** `/gsd:pause-work`、`/gsd:resume-work`、`/gsd:progress`
 
-**Requirements:**
-- REQ-ORCH-01: Each agent MUST receive a fresh context window
-- REQ-ORCH-02: Orchestrators MUST be thin — spawn agents, collect results, route next
-- REQ-ORCH-03: Context payload MUST include all relevant project artifacts
-- REQ-ORCH-04: Parallel agents MUST be truly independent (no shared mutable state)
-- REQ-ORCH-05: Agent results MUST be written to disk before orchestrator processes them
-- REQ-ORCH-06: Failed agents MUST be detected (spot-check actual output vs reported failure)
+**目的：** 在 context 重置和会话之间维护项目连续性。
+
+**需求：**
+- REQ-SESSION-01：Pause 必须将当前位置和下一步保存到 `continue-here.md` 和结构化的 `HANDOFF.json`
+- REQ-SESSION-02：Resume 必须从 HANDOFF.json（首选）或状态文件（回退）恢复完整项目上下文
+- REQ-SESSION-03：Progress 必须显示当前位置、下一步和整体完成度
+- REQ-SESSION-04：Progress 必须读取所有状态文件（STATE.md、ROADMAP.md、phase 目录）
+- REQ-SESSION-05：所有会话操作必须在 `/clear`（context 重置）后正常工作
+- REQ-SESSION-06：HANDOFF.json 必须包含阻塞项、待处理的人工操作和进行中的任务状态
+- REQ-SESSION-07：Resume 必须在会话开始时立即浮现人工操作和阻塞项
 
 ---
 
-### 26. Model Profiles
+### 24. 会话报告
 
-**Command:** `/gsd:set-profile <quality|balanced|budget|inherit>`
+**命令：** `/gsd:session-report`
 
-**Purpose:** Control which AI model each agent uses, balancing quality vs cost.
+**目的：** 生成结构化的会话后摘要文档，捕获执行的工作、取得的成果和预估的资源使用。
 
-**Requirements:**
-- REQ-MODEL-01: System MUST support 4 profiles: `quality`, `balanced`, `budget`, `inherit`
-- REQ-MODEL-02: Each profile MUST define model tier per agent (see profile table)
-- REQ-MODEL-03: Per-agent overrides MUST take precedence over profile
-- REQ-MODEL-04: `inherit` profile MUST defer to runtime's current model selection
-- REQ-MODEL-04a: `inherit` profile MUST be used when running non-Anthropic providers (OpenRouter, local models) to avoid unexpected API costs
-- REQ-MODEL-05: Profile switch MUST be programmatic (script, not LLM-driven)
-- REQ-MODEL-06: Model resolution MUST happen once per orchestration, not per spawn
+**需求：**
+- REQ-REPORT-01：系统必须从 STATE.md、git log 和计划/摘要文件收集数据
+- REQ-REPORT-02：系统必须包含完成的 commit、执行的计划和推进的 phase
+- REQ-REPORT-03：系统必须根据会话活动估算 token 使用和成本
+- REQ-REPORT-04：系统必须包含活跃的阻塞项和已做的决策
+- REQ-REPORT-05：系统必须推荐后续步骤
 
-**Profile Assignments:**
+**产出：** `.planning/reports/SESSION_REPORT.md`
+
+**报告部分：**
+- 会话概览（持续时间、milestone、phase）
+- 执行的工作（commits、计划、phase）
+- 成果和交付物
+- 阻塞项和决策
+- 资源估算（tokens、成本）
+- 后续步骤建议
+
+---
+
+### 25. 多 Agent 编排
+
+**目的：** 协调专业 agent，为每个任务提供全新的 context window。
+
+**需求：**
+- REQ-ORCH-01：每个 agent 必须获得全新的 context window
+- REQ-ORCH-02：Orchestrator 必须是轻量级的 —— 生成 agent、收集结果、路由下一步
+- REQ-ORCH-03：上下文负载必须包含所有相关的项目工件
+- REQ-ORCH-04：并行 agent 必须真正独立（无共享可变状态）
+- REQ-ORCH-05：agent 结果必须在 orchestrator 处理之前写入磁盘
+- REQ-ORCH-06：失败的 agent 必须被检测（抽查实际输出 vs 报告的失败）
+
+---
+
+### 26. 模型 Profile
+
+**命令：** `/gsd:set-profile <quality|balanced|budget|inherit>`
+
+**目的：** 控制每个 agent 使用的 AI 模型，平衡质量和成本。
+
+**需求：**
+- REQ-MODEL-01：系统必须支持 4 种 profile：`quality`、`balanced`、`budget`、`inherit`
+- REQ-MODEL-02：每个 profile 必须为每个 agent 定义模型 tier（参见 profile 表）
+- REQ-MODEL-03：每个 agent 的覆盖必须优先于 profile
+- REQ-MODEL-04：`inherit` profile 必须延用运行时的当前模型选择
+- REQ-MODEL-04a：运行非 Anthropic provider（OpenRouter、本地模型）时必须使用 `inherit` profile，以避免意外的 API 费用
+- REQ-MODEL-05：Profile 切换必须是编程式的（脚本而非 LLM 驱动）
+- REQ-MODEL-06：模型解析必须每次编排进行一次，而非每次生成
+
+**Profile 分配：**
 
 | Agent | `quality` | `balanced` | `budget` | `inherit` |
 |-------|-----------|------------|----------|-----------|
@@ -679,164 +679,164 @@
 
 ---
 
-## Brownfield Features
+## Brownfield 功能
 
-### 27. Codebase Mapping
+### 27. 代码库映射
 
-**Command:** `/gsd:map-codebase [area]`
+**命令：** `/gsd:map-codebase [area]`
 
-**Purpose:** Analyze an existing codebase before starting a new project, so GSD understands what exists.
+**目的：** 在开始新项目之前分析现有代码库，让 GSD 了解已有内容。
 
-**Requirements:**
-- REQ-MAP-01: System MUST spawn parallel mapper agents for each analysis area
-- REQ-MAP-02: System MUST produce structured documents in `.planning/codebase/`
-- REQ-MAP-03: System MUST detect: tech stack, architecture patterns, coding conventions, concerns
-- REQ-MAP-04: Subsequent `/gsd:new-project` MUST load codebase mapping and focus questions on what's being added
-- REQ-MAP-05: Optional `[area]` argument MUST scope mapping to a specific area
+**需求：**
+- REQ-MAP-01：系统必须为每个分析区域生成并行 mapper agent
+- REQ-MAP-02：系统必须在 `.planning/codebase/` 中产出结构化文档
+- REQ-MAP-03：系统必须检测：技术栈、架构模式、编码规范、关注点
+- REQ-MAP-04：后续的 `/gsd:new-project` 必须加载代码库映射并将问题聚焦于新增内容
+- REQ-MAP-05：可选的 `[area]` 参数必须将映射范围限定到特定区域
 
-**Produces:**
-| Document | Content |
-|----------|---------|
-| `STACK.md` | Languages, frameworks, databases, infrastructure |
-| `ARCHITECTURE.md` | Patterns, layers, data flow, boundaries |
-| `CONVENTIONS.md` | Naming, file organization, code style, testing patterns |
-| `CONCERNS.md` | Technical debt, security issues, performance bottlenecks |
-| `STRUCTURE.md` | Directory layout and file organization |
-| `TESTING.md` | Test infrastructure, coverage, patterns |
-| `INTEGRATIONS.md` | External services, APIs, third-party dependencies |
-
----
-
-## Utility Features
-
-### 28. Debug System
-
-**Command:** `/gsd:debug [description]`
-
-**Purpose:** Systematic debugging with persistent state across context resets.
-
-**Requirements:**
-- REQ-DEBUG-01: System MUST create debug session file in `.planning/debug/`
-- REQ-DEBUG-02: System MUST track hypotheses, evidence, and eliminated theories
-- REQ-DEBUG-03: System MUST persist state so debugging survives context resets
-- REQ-DEBUG-04: System MUST require human verification before marking resolved
-- REQ-DEBUG-05: Resolved sessions MUST append to `.planning/debug/knowledge-base.md`
-- REQ-DEBUG-06: Knowledge base MUST be consulted on new debug sessions to prevent re-investigation
-
-**Debug Session States:** `gathering` → `investigating` → `fixing` → `verifying` → `awaiting_human_verify` → `resolved`
+**产出：**
+| 文档 | 内容 |
+|------|------|
+| `STACK.md` | 语言、框架、数据库、基础设施 |
+| `ARCHITECTURE.md` | 模式、分层、数据流、边界 |
+| `CONVENTIONS.md` | 命名、文件组织、代码风格、测试模式 |
+| `CONCERNS.md` | 技术债务、安全问题、性能瓶颈 |
+| `STRUCTURE.md` | 目录布局和文件组织 |
+| `TESTING.md` | 测试基础设施、覆盖率、模式 |
+| `INTEGRATIONS.md` | 外部服务、API、第三方依赖 |
 
 ---
 
-### 29. Todo Management
+## 实用功能
 
-**Commands:** `/gsd:add-todo [desc]`, `/gsd:check-todos`
+### 28. Debug 系统
 
-**Purpose:** Capture ideas and tasks during sessions for later work.
+**命令：** `/gsd:debug [description]`
 
-**Requirements:**
-- REQ-TODO-01: System MUST capture todo from current conversation context
-- REQ-TODO-02: Todos MUST be stored in `.planning/todos/pending/`
-- REQ-TODO-03: Completed todos MUST move to `.planning/todos/done/`
-- REQ-TODO-04: Check-todos MUST list all pending items with selection to work on one
+**目的：** 带持久化状态的系统化调试，跨 context 重置。
 
----
+**需求：**
+- REQ-DEBUG-01：系统必须在 `.planning/debug/` 中创建 debug 会话文件
+- REQ-DEBUG-02：系统必须跟踪假设、证据和已排除的理论
+- REQ-DEBUG-03：系统必须持久化状态，使调试在 context 重置后仍然存在
+- REQ-DEBUG-04：标记为已解决前必须要求人工验证
+- REQ-DEBUG-05：已解决的会话必须追加到 `.planning/debug/knowledge-base.md`
+- REQ-DEBUG-06：新 debug 会话时必须查阅 knowledge base 以防止重复调查
 
-### 30. Statistics Dashboard
-
-**Command:** `/gsd:stats`
-
-**Purpose:** Display project metrics — phases, plans, requirements, git history, and timeline.
-
-**Requirements:**
-- REQ-STATS-01: System MUST show phase/plan completion counts
-- REQ-STATS-02: System MUST show requirement coverage
-- REQ-STATS-03: System MUST show git commit metrics
-- REQ-STATS-04: System MUST support multiple output formats (json, table, bar)
+**Debug 会话状态：** `gathering` → `investigating` → `fixing` → `verifying` → `awaiting_human_verify` → `resolved`
 
 ---
 
-### 31. Update System
+### 29. Todo 管理
 
-**Command:** `/gsd:update`
+**命令：** `/gsd:add-todo [desc]`、`/gsd:check-todos`
 
-**Purpose:** Update GSD to the latest version with changelog preview.
+**目的：** 在会话中捕获想法和任务以备后用。
 
-**Requirements:**
-- REQ-UPDATE-01: System MUST check for new versions via npm
-- REQ-UPDATE-02: System MUST display changelog for new version before updating
-- REQ-UPDATE-03: System MUST be runtime-aware and target the correct directory
-- REQ-UPDATE-04: System MUST back up locally modified files to `gsd-local-patches/`
-- REQ-UPDATE-05: `/gsd:reapply-patches` MUST restore local modifications after update
-
----
-
-### 32. Settings Management
-
-**Command:** `/gsd:settings`
-
-**Purpose:** Interactive configuration of workflow toggles and model profile.
-
-**Requirements:**
-- REQ-SETTINGS-01: System MUST present current settings with toggle options
-- REQ-SETTINGS-02: System MUST update `.planning/config.json`
-- REQ-SETTINGS-03: System MUST support saving as global defaults (`~/.gsd/defaults.json`)
-
-**Configurable Settings:**
-| Setting | Type | Default | Description |
-|---------|------|---------|-------------|
-| `mode` | enum | `interactive` | `interactive` or `yolo` (auto-approve) |
-| `granularity` | enum | `standard` | `coarse`, `standard`, or `fine` |
-| `model_profile` | enum | `balanced` | `quality`, `balanced`, `budget`, or `inherit` |
-| `workflow.research` | boolean | `true` | Domain research before planning |
-| `workflow.plan_check` | boolean | `true` | Plan verification loop |
-| `workflow.verifier` | boolean | `true` | Post-execution verification |
-| `workflow.auto_advance` | boolean | `false` | Auto-chain discuss→plan→execute |
-| `workflow.nyquist_validation` | boolean | `true` | Nyquist test coverage mapping |
-| `workflow.ui_phase` | boolean | `true` | UI design contract generation |
-| `workflow.ui_safety_gate` | boolean | `true` | Prompt for ui-phase on frontend phases |
-| `workflow.node_repair` | boolean | `true` | Autonomous task repair |
-| `workflow.node_repair_budget` | number | `2` | Max repair attempts per task |
-| `planning.commit_docs` | boolean | `true` | Commit `.planning/` files to git |
-| `planning.search_gitignored` | boolean | `false` | Include gitignored files in searches |
-| `parallelization.enabled` | boolean | `true` | Run independent plans simultaneously |
-| `git.branching_strategy` | enum | `none` | `none`, `phase`, or `milestone` |
+**需求：**
+- REQ-TODO-01：系统必须从当前对话上下文中捕获 todo
+- REQ-TODO-02：Todos 必须存储在 `.planning/todos/pending/` 中
+- REQ-TODO-03：已完成的 todo 必须移到 `.planning/todos/done/` 中
+- REQ-TODO-04：Check-todos 必须列出所有待处理项目并可选择处理其中一个
 
 ---
 
-### 33. Test Generation
+### 30. 统计仪表板
 
-**Command:** `/gsd:add-tests [N]`
+**命令：** `/gsd:stats`
 
-**Purpose:** Generate tests for a completed phase based on UAT criteria and implementation.
+**目的：** 显示项目指标 —— phase、计划、需求、git 历史和时间线。
 
-**Requirements:**
-- REQ-TEST-01: System MUST analyze completed phase implementation
-- REQ-TEST-02: System MUST generate tests based on UAT criteria and acceptance criteria
-- REQ-TEST-03: System MUST use existing test infrastructure patterns
+**需求：**
+- REQ-STATS-01：系统必须显示 phase/plan 完成计数
+- REQ-STATS-02：系统必须显示需求覆盖
+- REQ-STATS-03：系统必须显示 git commit 指标
+- REQ-STATS-04：系统必须支持多种输出格式（json、table、bar）
 
 ---
 
-## Infrastructure Features
+### 31. 更新系统
 
-### 34. Git Integration
+**命令：** `/gsd:update`
 
-**Purpose:** Atomic commits, branching strategies, and clean history management.
+**目的：** 带 changelog 预览的 GSD 更新。
 
-**Requirements:**
-- REQ-GIT-01: Each task MUST get its own atomic commit
-- REQ-GIT-02: Commit messages MUST follow structured format: `type(scope): description`
-- REQ-GIT-03: System MUST support 3 branching strategies: `none`, `phase`, `milestone`
-- REQ-GIT-04: Phase strategy MUST create one branch per phase
-- REQ-GIT-05: Milestone strategy MUST create one branch per milestone
-- REQ-GIT-06: Complete-milestone MUST offer squash merge (recommended) or merge with history
-- REQ-GIT-07: System MUST respect `commit_docs` setting for `.planning/` files
-- REQ-GIT-08: System MUST auto-detect `.planning/` in `.gitignore` and skip commits
+**需求：**
+- REQ-UPDATE-01：系统必须通过 npm 检查新版本
+- REQ-UPDATE-02：系统必须在更新前显示新版本的 changelog
+- REQ-UPDATE-03：系统必须是运行时感知的，并定位正确的目录
+- REQ-UPDATE-04：系统必须将本地修改的文件备份到 `gsd-local-patches/`
+- REQ-UPDATE-05：`/gsd:reapply-patches` 必须在更新后恢复本地修改
 
-**Commit Format:**
+---
+
+### 32. 设置管理
+
+**命令：** `/gsd:settings`
+
+**目的：** 交互式配置 workflow 开关和 model profile。
+
+**需求：**
+- REQ-SETTINGS-01：系统必须呈现当前设置和切换选项
+- REQ-SETTINGS-02：系统必须更新 `.planning/config.json`
+- REQ-SETTINGS-03：系统必须支持保存为全局默认值（`~/.gsd/defaults.json`）
+
+**可配置设置：**
+| 设置 | 类型 | 默认值 | 描述 |
+|------|------|--------|------|
+| `mode` | enum | `interactive` | `interactive` 或 `yolo`（自动批准） |
+| `granularity` | enum | `standard` | `coarse`、`standard` 或 `fine` |
+| `model_profile` | enum | `balanced` | `quality`、`balanced`、`budget` 或 `inherit` |
+| `workflow.research` | boolean | `true` | 规划前的领域研究 |
+| `workflow.plan_check` | boolean | `true` | 计划验证循环 |
+| `workflow.verifier` | boolean | `true` | 执行后验证 |
+| `workflow.auto_advance` | boolean | `false` | 自动链式 discuss→plan→execute |
+| `workflow.nyquist_validation` | boolean | `true` | Nyquist 测试覆盖映射 |
+| `workflow.ui_phase` | boolean | `true` | UI 设计合约生成 |
+| `workflow.ui_safety_gate` | boolean | `true` | 为前端 phase 提示 ui-phase |
+| `workflow.node_repair` | boolean | `true` | 自主任务修复 |
+| `workflow.node_repair_budget` | number | `2` | 每个任务的最大修复尝试次数 |
+| `planning.commit_docs` | boolean | `true` | 将 `.planning/` 文件提交到 git |
+| `planning.search_gitignored` | boolean | `false` | 在搜索中包含 gitignored 文件 |
+| `parallelization.enabled` | boolean | `true` | 同时运行独立计划 |
+| `git.branching_strategy` | enum | `none` | `none`、`phase` 或 `milestone` |
+
+---
+
+### 33. 测试生成
+
+**命令：** `/gsd:add-tests [N]`
+
+**目的：** 根据 UAT 标准和实现为已完成的 phase 生成测试。
+
+**需求：**
+- REQ-TEST-01：系统必须分析已完成的 phase 实现
+- REQ-TEST-02：系统必须根据 UAT 标准和验收标准生成测试
+- REQ-TEST-03：系统必须使用现有测试基础设施模式
+
+---
+
+## 基础设施功能
+
+### 34. Git 集成
+
+**目的：** 原子 commit、分支策略和干净的历史管理。
+
+**需求：**
+- REQ-GIT-01：每个任务必须有自己独立的原子 commit
+- REQ-GIT-02：Commit message 必须遵循结构化格式：`type(scope): description`
+- REQ-GIT-03：系统必须支持 3 种分支策略：`none`、`phase`、`milestone`
+- REQ-GIT-04：Phase 策略必须为每个 phase 创建一个分支
+- REQ-GIT-05：Milestone 策略必须为每个 milestone 创建一个分支
+- REQ-GIT-06：Complete-milestone 必须提供 squash merge（推荐）或带历史合并
+- REQ-GIT-07：系统必须尊重 `.planning/` 文件的 `commit_docs` 设置
+- REQ-GIT-08：系统必须自动检测 `.planning/` 在 `.gitignore` 中并跳过 commit
+
+**Commit 格式：**
 ```
 type(phase-plan): description
 
-# Examples:
+# 示例：
 docs(08-02): complete user registration plan
 feat(08-02): add email confirmation flow
 fix(03-01): correct auth token expiry
@@ -844,447 +844,447 @@ fix(03-01): correct auth token expiry
 
 ---
 
-### 35. CLI Tools
+### 35. CLI 工具
 
-**Purpose:** Programmatic utilities for workflows and agents, replacing repetitive inline bash patterns.
+**目的：** 面向 workflow 和 agent 的编程工具，替代重复的内联 bash 模式。
 
-**Requirements:**
-- REQ-CLI-01: System MUST provide atomic commands for state, config, phase, roadmap operations
-- REQ-CLI-02: System MUST provide compound `init` commands that load all context for each workflow
-- REQ-CLI-03: System MUST support `--raw` flag for machine-readable output
-- REQ-CLI-04: System MUST support `--cwd` flag for sandboxed subagent operation
-- REQ-CLI-05: All operations MUST use forward-slash paths on Windows
+**需求：**
+- REQ-CLI-01：系统必须为 state、config、phase、roadmap 操作提供原子命令
+- REQ-CLI-02：系统必须提供复合 `init` 命令，为每个 workflow 加载全部上下文
+- REQ-CLI-03：系统必须支持 `--raw` flag 用于机器可读输出
+- REQ-CLI-04：系统必须支持 `--cwd` flag 用于沙箱化 subagent 操作
+- REQ-CLI-05：所有操作在 Windows 上必须使用正斜杠路径
 
-**Command Categories:** State (11 subcommands), Phase (5), Roadmap (3), Verify (8), Template (2), Frontmatter (4), Scaffold (4), Init (12), Validate (2), Progress, Stats, Todo
-
----
-
-### 36. Multi-Runtime Support
-
-**Purpose:** Run GSD across 6 different AI coding agent runtimes.
-
-**Requirements:**
-- REQ-RUNTIME-01: System MUST support Claude Code, OpenCode, Gemini CLI, Codex, Copilot, Antigravity
-- REQ-RUNTIME-02: Installer MUST transform content per runtime (tool names, paths, frontmatter)
-- REQ-RUNTIME-03: Installer MUST support interactive and non-interactive (`--claude --global`) modes
-- REQ-RUNTIME-04: Installer MUST support both global and local installation
-- REQ-RUNTIME-05: Uninstall MUST cleanly remove all GSD files without affecting other configurations
-- REQ-RUNTIME-06: Installer MUST handle platform differences (Windows, macOS, Linux, WSL, Docker)
-
-**Runtime Transformations:**
-
-| Aspect | Claude Code | OpenCode | Gemini | Codex | Copilot | Antigravity |
-|--------|------------|----------|--------|-------|---------|-------------|
-| Commands | Slash commands | Slash commands | Slash commands | Skills (TOML) | Slash commands | Skills |
-| Agent format | Claude native | `mode: subagent` | Claude native | Skills | Tool mapping | Skills |
-| Hook events | `PostToolUse` | N/A | `AfterTool` | N/A | N/A | N/A |
-| Config | `settings.json` | `opencode.json(c)` | `settings.json` | TOML | Instructions | Config |
+**命令分类：** State（11 个子命令）、Phase（5）、Roadmap（3）、Verify（8）、Template（2）、Frontmatter（4）、Scaffold（4）、Init（12）、Validate（2）、Progress、Stats、Todo
 
 ---
 
-### 37. Hook System
+### 36. 多运行时支持
 
-**Purpose:** Runtime event hooks for context monitoring, status display, and update checking.
+**目的：** 跨 6 种不同的 AI 编码 agent 运行时运行 GSD。
 
-**Requirements:**
-- REQ-HOOK-01: Statusline MUST display model, current task, directory, and context usage
-- REQ-HOOK-02: Context monitor MUST inject agent-facing warnings at threshold levels
-- REQ-HOOK-03: Update checker MUST run in background on session start
-- REQ-HOOK-04: All hooks MUST respect `CLAUDE_CONFIG_DIR` env var
-- REQ-HOOK-05: All hooks MUST include 3-second stdin timeout guard
-- REQ-HOOK-06: All hooks MUST fail silently on any error
-- REQ-HOOK-07: Context usage MUST normalize for autocompact buffer (16.5% reserved)
+**需求：**
+- REQ-RUNTIME-01：系统必须支持 Claude Code、OpenCode、Gemini CLI、Codex、Copilot、Antigravity
+- REQ-RUNTIME-02：安装器必须按运行时转换内容（工具名称、路径、frontmatter）
+- REQ-RUNTIME-03：安装器必须支持交互和非交互（`--claude --global`）模式
+- REQ-RUNTIME-04：安装器必须支持全局和本地安装
+- REQ-RUNTIME-05：卸载必须干净移除所有 GSD 文件，不影响其他配置
+- REQ-RUNTIME-06：安装器必须处理平台差异（Windows、macOS、Linux、WSL、Docker）
 
-**Statusline Display:**
+**运行时转换：**
+
+| 方面 | Claude Code | OpenCode | Gemini | Codex | Copilot | Antigravity |
+|------|------------|----------|--------|-------|---------|-------------|
+| 命令 | 斜杠命令 | 斜杠命令 | 斜杠命令 | Skills（TOML） | 斜杠命令 | Skills |
+| Agent 格式 | Claude 原生 | `mode: subagent` | Claude 原生 | Skills | 工具映射 | Skills |
+| Hook 事件 | `PostToolUse` | N/A | `AfterTool` | N/A | N/A | N/A |
+| 配置 | `settings.json` | `opencode.json(c)` | `settings.json` | TOML | Instructions | Config |
+
+---
+
+### 37. Hook 系统
+
+**目的：** 运行时事件 hook，用于上下文监控、状态显示和更新检查。
+
+**需求：**
+- REQ-HOOK-01：Statusline 必须显示模型、当前任务、目录和上下文使用
+- REQ-HOOK-02：Context monitor 必须在阈值级别注入面向 agent 的警告
+- REQ-HOOK-03：更新检查器必须在会话开始时在后台运行
+- REQ-HOOK-04：所有 hooks 必须尊重 `CLAUDE_CONFIG_DIR` 环境变量
+- REQ-HOOK-05：所有 hooks 必须包含 3 秒 stdin 超时保护
+- REQ-HOOK-06：所有 hooks 必须在任何错误时静默失败
+- REQ-HOOK-07：上下文使用必须为 autocompact buffer 规范化（16.5% 预留）
+
+**Statusline 显示：**
 ```
 [⬆ /gsd:update │] model │ [current task │] directory [█████░░░░░ 50%]
 ```
 
-Color coding: <50% green, <65% yellow, <80% orange, ≥80% red with skull emoji
+颜色编码：<50% 绿色，<65% 黄色，<80% 橙色，≥80% 红色加 skull emoji
 
-### 38. Developer Profiling
+### 38. 开发者画像
 
-**Command:** `/gsd:profile-user [--questionnaire] [--refresh]`
+**命令：** `/gsd:profile-user [--questionnaire] [--refresh]`
 
-**Purpose:** Analyze Claude Code session history to build behavioral profiles across 8 dimensions, generating artifacts that personalize Claude's responses to the developer's style.
+**目的：** 分析 Claude Code 会话历史，跨 8 个维度构建行为画像，生成个性化 Claude 响应的工件。
 
-**Dimensions:**
-1. Communication style (terse vs verbose, formal vs casual)
-2. Decision patterns (rapid vs deliberate, risk tolerance)
-3. Debugging approach (systematic vs intuitive, log preference)
-4. UX preferences (design sensibility, accessibility awareness)
-5. Vendor/technology choices (framework preferences, ecosystem familiarity)
-6. Frustration triggers (what causes friction in workflows)
-7. Learning style (documentation vs examples, depth preference)
-8. Explanation depth (high-level vs implementation detail)
+**维度：**
+1. 沟通风格（简洁 vs 详细、正式 vs 随意）
+2. 决策模式（快速 vs 深思、风险承受度）
+3. 调试方法（系统化 vs 直觉、日志偏好）
+4. UX 偏好（设计感、可访问性意识）
+5. 技术/供应商选择（框架偏好、生态熟悉度）
+6. 挫折触发点（workflow 中什么导致摩擦）
+7. 学习风格（文档 vs 示例、深度偏好）
+8. 解释深度（高层概述 vs 实现细节）
 
-**Generated Artifacts:**
-- `USER-PROFILE.md` — Full behavioral profile with evidence citations
-- `/gsd:dev-preferences` command — Load preferences in any session
-- `CLAUDE.md` profile section — Auto-discovered by Claude Code
+**生成的工件：**
+- `USER-PROFILE.md` —— 带证据引用的完整行为画像
+- `/gsd:dev-preferences` 命令 —— 在任何会话中加载偏好
+- `CLAUDE.md` 画像部分 —— 由 Claude Code 自动发现
 
-**Flags:**
-- `--questionnaire` — Interactive questionnaire fallback when session history is unavailable
-- `--refresh` — Re-analyze sessions and regenerate profile
+**Flags：**
+- `--questionnaire` —— 当会话历史不可用时使用交互式问卷回退
+- `--refresh` —— 重新分析会话并重新生成画像
 
-**Pipeline Modules:**
-- `profile-pipeline.cjs` — Session scanning, message extraction, sampling
-- `profile-output.cjs` — Profile rendering, questionnaire, artifact generation
-- `gsd-user-profiler` agent — Behavioral analysis from session data
+**Pipeline 模块：**
+- `profile-pipeline.cjs` —— 会话扫描、消息提取、采样
+- `profile-output.cjs` —— 画像渲染、问卷、工件生成
+- `gsd-user-profiler` agent —— 从会话数据进行行为分析
 
-**Requirements:**
-- REQ-PROF-01: Session analysis MUST cover at least 8 behavioral dimensions
-- REQ-PROF-02: Profile MUST cite evidence from actual session messages
-- REQ-PROF-03: Questionnaire MUST be available as fallback when no session history exists
-- REQ-PROF-04: Generated artifacts MUST be discoverable by Claude Code (CLAUDE.md integration)
+**需求：**
+- REQ-PROF-01：会话分析必须覆盖至少 8 个行为维度
+- REQ-PROF-02：画像必须引用实际会话消息的证据
+- REQ-PROF-03：当无会话历史时，问卷必须作为回退方案
+- REQ-PROF-04：生成的工件必须可被 Claude Code 发现（CLAUDE.md 集成）
 
-### 39. Execution Hardening
+### 39. 执行加固
 
-**Purpose:** Three additive quality improvements to the execution pipeline that catch cross-plan failures before they cascade.
+**目的：** 对执行管道的三个附加质量改进，在跨计划失败级联之前捕获它们。
 
-**Components:**
+**组件：**
 
-**1. Pre-Wave Dependency Check** (execute-phase)
-Before spawning wave N+1, verify key-links from prior wave artifacts exist and are wired correctly. Catches cross-plan dependency gaps before they cascade into downstream failures.
+**1. Pre-Wave 依赖检查**（execute-phase）
+在生成 wave N+1 之前，验证先前 wave 工件中的 key-links 存在且正确连接。在跨计划依赖缺口级联到下游失败之前捕获。
 
-**2. Cross-Plan Data Contracts — Dimension 9** (plan-checker)
-New analysis dimension that checks plans sharing data pipelines have compatible transformations. Flags when one plan strips data that another plan needs in its original form.
+**2. 跨计划数据合约 —— 维度 9**（plan-checker）
+新的分析维度，检查共享数据管道的计划是否有兼容的转换。当一个计划剥离另一个计划需要原始形式的数据时发出标记。
 
-**3. Export-Level Spot Check** (verify-phase)
-After Level 3 wiring verification passes, spot-check individual exports for actual usage. Catches dead stores that exist in wired files but are never called.
+**3. 导出级抽查**（verify-phase）
+在 Level 3 连接验证通过后，抽查单个导出的实际使用情况。捕获在已连接文件中存在但从不被调用的死存储。
 
-**Requirements:**
-- REQ-HARD-01: Pre-wave check MUST verify key-links from all prior wave artifacts before spawning next wave
-- REQ-HARD-02: Cross-plan contract check MUST detect incompatible data transformations between plans
-- REQ-HARD-03: Export spot-check MUST identify dead stores in wired files
-
----
-
-### 40. Verification Debt Tracking
-
-**Command:** `/gsd:audit-uat`
-
-**Purpose:** Prevent silent loss of UAT/verification items when projects advance past phases with outstanding tests. Surfaces verification debt across all prior phases so items are never forgotten.
-
-**Components:**
-
-**1. Cross-Phase Health Check** (progress.md Step 1.6)
-Every `/gsd:progress` call scans ALL phases in the current milestone for outstanding items (pending, skipped, blocked, human_needed). Displays a non-blocking warning section with actionable links.
-
-**2. `status: partial`** (verify-work.md, UAT.md)
-New UAT status that distinguishes between "session ended" and "all tests resolved". Prevents `status: complete` when tests are still pending, blocked, or skipped without reason.
-
-**3. `result: blocked` with `blocked_by` tag** (verify-work.md, UAT.md)
-New test result type for tests blocked by external dependencies (server, physical device, release build, third-party services). Categorized separately from skipped tests.
-
-**4. HUMAN-UAT.md Persistence** (execute-phase.md)
-When verification returns `human_needed`, items are persisted as a trackable HUMAN-UAT.md file with `status: partial`. Feeds into the cross-phase health check and audit systems.
-
-**5. Phase Completion Warnings** (phase.cjs, transition.md)
-`phase complete` CLI returns verification debt warnings in its JSON output. Transition workflow surfaces outstanding items before confirmation.
-
-**Requirements:**
-- REQ-DEBT-01: System MUST surface outstanding UAT/verification items from ALL prior phases in `/gsd:progress`
-- REQ-DEBT-02: System MUST distinguish incomplete testing (partial) from completed testing (complete)
-- REQ-DEBT-03: System MUST categorize blocked tests with `blocked_by` tags
-- REQ-DEBT-04: System MUST persist human_needed verification items as trackable UAT files
-- REQ-DEBT-05: System MUST warn (non-blocking) during phase completion and transition when verification debt exists
-- REQ-DEBT-06: `/gsd:audit-uat` MUST scan all phases, categorize items by testability, and produce a human test plan
+**需求：**
+- REQ-HARD-01：Pre-Wave 检查在生成下一个 wave 之前必须验证所有先前 wave 工件的 key-links
+- REQ-HARD-02：跨计划合约检查必须检测计划之间不兼容的数据转换
+- REQ-HARD-03：导出抽查必须识别已连接文件中的死存储
 
 ---
 
-## v1.27 Features
+### 40. 验证债务跟踪
 
-### 41. Fast Mode
+**命令：** `/gsd:audit-uat`
 
-**Command:** `/gsd:fast [task description]`
+**目的：** 防止当项目推进过带有未完成测试的 phase 时，UAT/验证项目被无声丢失。在所有先前 phase 中浮现验证债务，确保项目永不被遗忘。
 
-**Purpose:** Execute trivial tasks inline without spawning subagents or generating PLAN.md files. For tasks too small to justify planning overhead: typo fixes, config changes, small refactors, forgotten commits, simple additions.
+**组件：**
 
-**Requirements:**
-- REQ-FAST-01: System MUST execute the task directly in the current context without subagents
-- REQ-FAST-02: System MUST produce an atomic git commit for the change
-- REQ-FAST-03: System MUST track the task in `.planning/quick/` for state consistency
-- REQ-FAST-04: System MUST NOT be used for tasks requiring research, multi-step planning, or verification
+**1. 跨 Phase 健康检查**（progress.md Step 1.6）
+每次 `/gsd:progress` 调用扫描当前 milestone 中所有 phase 的未完成项目（pending、skipped、blocked、human_needed）。显示带可操作链接的非阻塞警告部分。
 
-**When to use vs `/gsd:quick`:**
-- `/gsd:fast` — One-sentence tasks executable in under 2 minutes (typo, config change, small addition)
-- `/gsd:quick` — Anything needing research, multi-step planning, or verification
+**2. `status: partial`**（verify-work.md、UAT.md）
+新的 UAT 状态，区分"会话结束"和"所有测试已解决"。当测试仍 pending、blocked 或无理由 skipped 时，防止 `status: complete`。
 
----
+**3. `result: blocked` 带 `blocked_by` 标签**（verify-work.md、UAT.md）
+新的测试结果类型，用于被外部依赖阻止的测试（服务器、物理设备、发布构建、第三方服务）。与 skipped 测试分开分类。
 
-### 42. Cross-AI Peer Review
+**4. HUMAN-UAT.md 持久化**（execute-phase.md）
+当验证返回 `human_needed` 时，项目作为可跟踪的 HUMAN-UAT.md 文件持久化，含 `status: partial`。输入到跨 phase 健康检查和审计系统。
 
-**Command:** `/gsd:review --phase N [--gemini] [--claude] [--codex] [--all]`
+**5. Phase 完成警告**（phase.cjs、transition.md）
+`phase complete` CLI 在其 JSON 输出中返回验证债务警告。Transition workflow 在确认前浮现未完成项目。
 
-**Purpose:** Invoke external AI CLIs (Gemini, Claude, Codex) to independently review phase plans. Produces structured REVIEWS.md with per-reviewer feedback.
-
-**Requirements:**
-- REQ-REVIEW-01: System MUST detect available AI CLIs on the system
-- REQ-REVIEW-02: System MUST build a structured review prompt from phase plans
-- REQ-REVIEW-03: System MUST invoke each selected CLI independently
-- REQ-REVIEW-04: System MUST collect responses and produce `REVIEWS.md`
-- REQ-REVIEW-05: Reviews MUST be consumable by `/gsd:plan-phase --reviews`
-
-**Produces:** `{phase}-REVIEWS.md` — Per-reviewer structured feedback
+**需求：**
+- REQ-DEBT-01：系统必须在 `/gsd:progress` 中浮现所有先前 phase 的未完成 UAT/验证项目
+- REQ-DEBT-02：系统必须区分未完成测试（partial）和已完成测试（complete）
+- REQ-DEBT-03：系统必须用 `blocked_by` 标签分类被阻止的测试
+- REQ-DEBT-04：系统必须将 human_needed 验证项目持久化为可跟踪的 UAT 文件
+- REQ-DEBT-05：在 phase 完成和转换时，当存在验证债务时，系统必须警告（非阻塞）
+- REQ-DEBT-06：`/gsd:audit-uat` 必须扫描所有 phase，按可测试性分类项目，并生成人工测试计划
 
 ---
 
-### 43. Backlog Parking Lot
+## v1.27 功能
 
-**Commands:** `/gsd:add-backlog <description>`, `/gsd:review-backlog`, `/gsd:plant-seed <idea>`
+### 41. 快速模式
 
-**Purpose:** Capture ideas that aren't ready for active planning. Backlog items use 999.x numbering to stay outside the active phase sequence. Seeds are forward-looking ideas with trigger conditions that surface automatically at the right milestone.
+**命令：** `/gsd:fast [task description]`
 
-**Requirements:**
-- REQ-BACKLOG-01: Backlog items MUST use 999.x numbering to stay outside active phase sequence
-- REQ-BACKLOG-02: Phase directories MUST be created immediately so `/gsd:discuss-phase` and `/gsd:plan-phase` work on them
-- REQ-BACKLOG-03: `/gsd:review-backlog` MUST support promote, keep, and remove actions per item
-- REQ-BACKLOG-04: Promoted items MUST be renumbered into the active milestone sequence
-- REQ-SEED-01: Seeds MUST capture the full WHY and WHEN to surface conditions
-- REQ-SEED-02: `/gsd:new-milestone` MUST scan seeds and present matches
+**目的：** 内联执行琐碎任务，无需生成 subagent 或 PLAN.md 文件。适用于小到不值得规划开销的任务：拼写修复、配置更改、小重构、遗忘的 commit、简单添加。
 
-**Produces:**
-| Artifact | Description |
-|----------|-------------|
-| `.planning/phases/999.x-slug/` | Backlog item directory |
-| `.planning/seeds/SEED-NNN-slug.md` | Seed with trigger conditions |
+**需求：**
+- REQ-FAST-01：系统必须在当前上下文中直接执行任务，无需 subagent
+- REQ-FAST-02：系统必须为变更产出原子 git commit
+- REQ-FAST-03：系统必须在 `.planning/quick/` 中跟踪任务以保持状态一致性
+- REQ-FAST-04：系统不得用于需要研究、多步规划或验证的任务
+
+**何时使用 vs `/gsd:quick`：**
+- `/gsd:fast` —— 可在 2 分钟内执行的单句任务（拼写、配置更改、小添加）
+- `/gsd:quick` —— 需要研究、多步规划或验证的任何任务
 
 ---
 
-### 44. Persistent Context Threads
+### 42. 跨 AI 同行审查
 
-**Command:** `/gsd:thread [name | description]`
+**命令：** `/gsd:review --phase N [--gemini] [--claude] [--codex] [--all]`
 
-**Purpose:** Lightweight cross-session knowledge stores for work that spans multiple sessions but doesn't belong to any specific phase. Lighter weight than `/gsd:pause-work` — no phase state, no plan context.
+**目的：** 调用外部 AI CLI（Gemini、Claude、Codex）独立审查 phase 计划。产出含每个审查者反馈的结构化 REVIEWS.md。
 
-**Requirements:**
-- REQ-THREAD-01: System MUST support create, list, and resume modes
-- REQ-THREAD-02: Threads MUST be stored in `.planning/threads/` as markdown files
-- REQ-THREAD-03: Thread files MUST include Goal, Context, References, and Next Steps sections
-- REQ-THREAD-04: Resuming a thread MUST load its full context into the current session
-- REQ-THREAD-05: Threads MUST be promotable to phases or backlog items
+**需求：**
+- REQ-REVIEW-01：系统必须检测系统上可用的 AI CLI
+- REQ-REVIEW-02：系统必须从 phase 计划构建结构化的审查 prompt
+- REQ-REVIEW-03：系统必须独立调用每个选定的 CLI
+- REQ-REVIEW-04：系统必须收集响应并产出 `REVIEWS.md`
+- REQ-REVIEW-05：审查必须可由 `/gsd:plan-phase --reviews` 消费
 
-**Produces:** `.planning/threads/{slug}.md` — Persistent context thread
-
----
-
-### 45. PR Branch Filtering
-
-**Command:** `/gsd:pr-branch [target branch]`
-
-**Purpose:** Create a clean branch suitable for pull requests by filtering out `.planning/` commits. Reviewers see only code changes, not GSD planning artifacts.
-
-**Requirements:**
-- REQ-PRBRANCH-01: System MUST identify commits that only modify `.planning/` files
-- REQ-PRBRANCH-02: System MUST create a new branch with planning commits filtered out
-- REQ-PRBRANCH-03: Code changes MUST be preserved exactly as committed
+**产出：** `{phase}-REVIEWS.md` —— 每个审查者的结构化反馈
 
 ---
 
-### 46. Security Hardening
+### 43. Backlog 停车场
 
-**Purpose:** Defense-in-depth security for GSD's planning artifacts. Because GSD generates markdown files that become LLM system prompts, user-controlled text flowing into these files is a potential indirect prompt injection vector.
+**命令：** `/gsd:add-backlog <description>`、`/gsd:review-backlog`、`/gsd:plant-seed <idea>`
 
-**Components:**
+**目的：** 捕获尚未准备好主动规划的想法。Backlog 项目使用 999.x 编号保持在活跃 phase 序列之外。Seed 是带触发条件的前瞻性想法，在正确的 milestone 时自动浮现。
 
-**1. Centralized Security Module** (`security.cjs`)
-- Path traversal prevention — validates file paths resolve within the project directory
-- Prompt injection detection — scans for known injection patterns in user-supplied text
-- Safe JSON parsing — catches malformed input before state corruption
-- Field name validation — prevents injection through config field names
-- Shell argument validation — sanitizes user text before shell interpolation
+**需求：**
+- REQ-BACKLOG-01：Backlog 项目必须使用 999.x 编号保持在活跃 phase 序列之外
+- REQ-BACKLOG-02：Phase 目录必须立即创建，以便 `/gsd:discuss-phase` 和 `/gsd:plan-phase` 可以处理它们
+- REQ-BACKLOG-03：`/gsd:review-backlog` 必须支持每个项目的提升、保留和移除操作
+- REQ-BACKLOG-04：提升的项目必须重新编号到活跃 milestone 序列中
+- REQ-SEED-01：Seeds 必须捕获完整的 WHY（原因）和 WHEN to surface（何时浮现）条件
+- REQ-SEED-02：`/gsd:new-milestone` 必须扫描 seeds 并呈现匹配项
 
-**2. Prompt Injection Guard Hook** (`gsd-prompt-guard.js`)
-PreToolUse hook that scans Write/Edit calls targeting `.planning/` for injection patterns. Advisory-only — logs detection for awareness without blocking legitimate operations.
-
-**3. Workflow Guard Hook** (`gsd-workflow-guard.js`)
-PreToolUse hook that detects when Claude attempts file edits outside a GSD workflow context. Advises using `/gsd:quick` or `/gsd:fast` instead of direct edits. Configurable via `hooks.workflow_guard` (default: false).
-
-**4. CI-Ready Injection Scanner** (`prompt-injection-scan.test.cjs`)
-Test suite that scans all agent, workflow, and command files for embedded injection vectors.
-
-**Requirements:**
-- REQ-SEC-01: All user-supplied file paths MUST be validated against the project directory
-- REQ-SEC-02: Prompt injection patterns MUST be detected before text enters planning artifacts
-- REQ-SEC-03: Security hooks MUST be advisory-only (never block legitimate operations)
-- REQ-SEC-04: JSON parsing of user input MUST catch malformed data gracefully
-- REQ-SEC-05: macOS `/var` → `/private/var` symlink resolution MUST be handled in path validation
+**产出：**
+| 工件 | 描述 |
+|------|------|
+| `.planning/phases/999.x-slug/` | Backlog 项目目录 |
+| `.planning/seeds/SEED-NNN-slug.md` | 带触发条件的 seed |
 
 ---
 
-### 47. Multi-Repo Workspace Support
+### 44. 持久化 Context Thread
 
-**Purpose:** Auto-detection and project root resolution for monorepos and multi-repo setups. Supports workspaces where `.planning/` may need to resolve across repository boundaries.
+**命令：** `/gsd:thread [name | description]`
 
-**Requirements:**
-- REQ-MULTIREPO-01: System MUST auto-detect multi-repo workspace configuration
-- REQ-MULTIREPO-02: System MUST resolve project root across repository boundaries
-- REQ-MULTIREPO-03: Executor MUST record per-repo commit hashes in multi-repo mode
+**目的：** 轻量级跨会话知识存储，适用于跨越多个会话但不属于任何特定 phase 的工作。比 `/gsd:pause-work` 更轻量 —— 无 phase 状态、无计划上下文。
 
----
+**需求：**
+- REQ-THREAD-01：系统必须支持创建、列出和恢复模式
+- REQ-THREAD-02：Threads 必须以 markdown 文件存储在 `.planning/threads/` 中
+- REQ-THREAD-03：Thread 文件必须包含 Goal、Context、References 和 Next Steps 部分
+- REQ-THREAD-04：恢复 thread 必须将其完整上下文加载到当前会话
+- REQ-THREAD-05：Threads 必须可提升为 phase 或 backlog 项目
 
-### 48. Discussion Audit Trail
-
-**Purpose:** Auto-generate `DISCUSSION-LOG.md` during `/gsd:discuss-phase` for full audit trail of decisions made during discussion.
-
-**Requirements:**
-- REQ-DISCLOG-01: System MUST auto-generate DISCUSSION-LOG.md during discuss-phase
-- REQ-DISCLOG-02: Log MUST capture questions asked, options presented, and decisions made
-- REQ-DISCLOG-03: Decision IDs MUST enable traceability from discuss-phase to plan-phase
+**产出：** `.planning/threads/{slug}.md` —— 持久化 context thread
 
 ---
 
-## v1.28 Features
+### 45. PR 分支过滤
+
+**命令：** `/gsd:pr-branch [target branch]`
+
+**目的：** 通过过滤掉 `.planning/` commit 创建适合 pull request 的干净分支。审查者只看到代码变更，而非 GSD 规划工件。
+
+**需求：**
+- REQ-PRBRANCH-01：系统必须识别仅修改 `.planning/` 文件的 commit
+- REQ-PRBRANCH-02：系统必须创建过滤掉规划 commit 的新分支
+- REQ-PRBRANCH-03：代码变更必须按提交原样保留
+
+---
+
+### 46. 安全加固
+
+**目的：** GSD 规划工件的纵深防御安全。因为 GSD 生成的 markdown 文件会成为 LLM system prompt，流入这些文件的用户控制文本是潜在的间接 prompt injection 载体。
+
+**组件：**
+
+**1. 集中安全模块**（`security.cjs`）
+- 路径遍历防护 —— 验证文件路径解析在项目目录内
+- Prompt injection 检测 —— 扫描用户提供的文本中的已知 injection 模式
+- 安全 JSON 解析 —— 在状态损坏前捕获格式错误的输入
+- 字段名验证 —— 防止通过配置字段名注入
+- Shell 参数验证 —— 在 shell 插值前清理用户文本
+
+**2. Prompt Injection Guard Hook**（`gsd-prompt-guard.js`）
+PreToolUse hook 扫描针对 `.planning/` 的 Write/Edit 操作中的 injection 模式。仅建议 —— 记录检测结果以提高意识，不阻止合法操作。
+
+**3. Workflow Guard Hook**（`gsd-workflow-guard.js`）
+PreToolUse hook 检测 Claude 在 GSD workflow 上下文之外尝试文件编辑时。建议使用 `/gsd:quick` 或 `/gsd:fast` 而非直接编辑。可通过 `hooks.workflow_guard` 配置（默认：false）。
+
+**4. CI-ready Injection 扫描器**（`prompt-injection-scan.test.cjs`）
+测试套件，扫描所有 agent、workflow 和 command 文件中的嵌入式 injection 载体。
+
+**需求：**
+- REQ-SEC-01：所有用户提供的文件路径必须针对项目目录进行验证
+- REQ-SEC-02：Prompt injection 模式必须在文本进入规划工件之前被检测
+- REQ-SEC-03：安全 hooks 必须仅建议（从不阻止合法操作）
+- REQ-SEC-04：用户输入的 JSON 解析必须优雅地捕获格式错误的数据
+- REQ-SEC-05：macOS `/var` → `/private/var` 符号链接解析必须在路径验证中处理
+
+---
+
+### 47. 多仓库 Workspace 支持
+
+**目的：** Monorepo 和多仓库设置的自动检测和项目根目录解析。支持 `.planning/` 可能需要跨仓库边界解析的 workspace。
+
+**需求：**
+- REQ-MULTIREPO-01：系统必须自动检测多仓库 workspace 配置
+- REQ-MULTIREPO-02：系统必须跨仓库边界解析项目根目录
+- REQ-MULTIREPO-03：Executor 在多仓库模式下必须记录每个仓库的 commit 哈希
+
+---
+
+### 48. 讨论审计线索
+
+**目的：** 在 `/gsd:discuss-phase` 期间自动生成 `DISCUSSION-LOG.md`，提供决策的完整审计线索。
+
+**需求：**
+- REQ-DISCLOG-01：系统必须在 discuss-phase 期间自动生成 DISCUSSION-LOG.md
+- REQ-DISCLOG-02：日志必须捕获提出的问题、呈现的选项和做出的决策
+- REQ-DISCLOG-03：决策 ID 必须实现从 discuss-phase 到 plan-phase 的可追溯性
+
+---
+
+## v1.28 功能
 
 ### 49. Forensics
 
-**Command:** `/gsd:forensics [description]`
+**命令：** `/gsd:forensics [description]`
 
-**Purpose:** Post-mortem investigation of failed or stuck GSD workflows.
+**目的：** 对失败或卡住的 GSD workflow 进行事后调查。
 
-**Requirements:**
-- REQ-FORENSICS-01: System MUST analyze git history for anomalies (stuck loops, long gaps, repeated commits)
-- REQ-FORENSICS-02: System MUST check artifact integrity (completed phases have expected files)
-- REQ-FORENSICS-03: System MUST generate a markdown report saved to `.planning/forensics/`
-- REQ-FORENSICS-04: System MUST offer to create a GitHub issue with findings
-- REQ-FORENSICS-05: System MUST NOT modify project files (read-only investigation)
+**需求：**
+- REQ-FORENSICS-01：系统必须分析 git 历史中的异常（卡住循环、长时间间隔、重复 commit）
+- REQ-FORENSICS-02：系统必须检查工件完整性（已完成的 phase 有预期的文件）
+- REQ-FORENSICS-03：系统必须生成保存到 `.planning/forensics/` 的 markdown 报告
+- REQ-FORENSICS-04：系统必须提供创建 GitHub issue 的选项
+- REQ-FORENSICS-05：系统不得修改项目文件（只读调查）
 
-**Produces:**
-| Artifact | Description |
-|----------|-------------|
-| `.planning/forensics/report-{timestamp}.md` | Post-mortem investigation report |
+**产出：**
+| 工件 | 描述 |
+|------|------|
+| `.planning/forensics/report-{timestamp}.md` | 事后调查报告 |
 
-**Process:**
-1. **Scan** — Analyze git history for anomalies: stuck loops, long gaps between commits, repeated identical commits
-2. **Integrity Check** — Verify completed phases have expected artifact files
-3. **Report** — Generate markdown report with findings, saved to `.planning/forensics/`
-4. **Issue** — Offer to create a GitHub issue with findings for team visibility
-
----
-
-### 50. Milestone Summary
-
-**Command:** `/gsd:milestone-summary [version]`
-
-**Purpose:** Generate comprehensive project summary from milestone artifacts for team onboarding.
-
-**Requirements:**
-- REQ-SUMMARY-01: System MUST aggregate phase plans, summaries, and verification results
-- REQ-SUMMARY-02: System MUST work for both current and archived milestones
-- REQ-SUMMARY-03: System MUST produce a single navigable document
-
-**Produces:**
-| Artifact | Description |
-|----------|-------------|
-| `MILESTONE-SUMMARY.md` | Comprehensive navigable summary of milestone artifacts |
-
-**Process:**
-1. **Collect** — Aggregate phase plans, summaries, and verification results from the target milestone
-2. **Synthesize** — Combine artifacts into a single navigable document with cross-references
-3. **Output** — Write `MILESTONE-SUMMARY.md` suitable for team onboarding and stakeholder review
+**流程：**
+1. **扫描** —— 分析 git 历史中的异常：卡住循环、commit 间长时间间隔、重复的相同 commit
+2. **完整性检查** —— 验证已完成的 phase 有预期的工件文件
+3. **报告** —— 生成含发现的 markdown 报告，保存到 `.planning/forensics/`
+4. **Issue** —— 提供创建含发现的 GitHub issue 以供团队可见
 
 ---
 
-### 51. Workstream Namespacing
+### 50. Milestone 摘要
 
-**Command:** `/gsd:workstreams`
+**命令：** `/gsd:milestone-summary [version]`
 
-**Purpose:** Parallel workstreams for concurrent work on different milestone areas.
+**目的：** 从 milestone 工件生成综合项目摘要，用于团队入职。
 
-**Requirements:**
-- REQ-WS-01: System MUST isolate workstream state in separate `.planning/workstreams/{name}/` directories
-- REQ-WS-02: System MUST validate workstream names (alphanumeric + hyphens only, no path traversal)
-- REQ-WS-03: System MUST support list, create, switch, status, progress, complete, resume subcommands
+**需求：**
+- REQ-SUMMARY-01：系统必须聚合 phase 计划、摘要和验证结果
+- REQ-SUMMARY-02：系统必须适用于当前和已归档的 milestone
+- REQ-SUMMARY-03：系统必须产出单一可导航文档
 
-**Produces:**
-| Artifact | Description |
-|----------|-------------|
-| `.planning/workstreams/{name}/` | Isolated workstream directory structure |
+**产出：**
+| 工件 | 描述 |
+|------|------|
+| `MILESTONE-SUMMARY.md` | milestone 工件的综合可导航摘要 |
 
-**Process:**
-1. **Create** — Initialize a named workstream with isolated `.planning/workstreams/{name}/` directory
-2. **Switch** — Change active workstream context for subsequent GSD commands
-3. **Manage** — List, check status, track progress, complete, or resume workstreams
-
----
-
-### 52. Manager Dashboard
-
-**Command:** `/gsd:manager`
-
-**Purpose:** Interactive command center for managing multiple phases from one terminal.
-
-**Requirements:**
-- REQ-MGR-01: System MUST show overview of all phases with status
-- REQ-MGR-02: System MUST filter to current milestone scope
-- REQ-MGR-03: System MUST show phase dependencies and conflicts
-
-**Produces:** Interactive terminal output
-
-**Process:**
-1. **Scan** — Load all phases in the current milestone with their statuses
-2. **Display** — Render overview showing phase dependencies, conflicts, and progress
-3. **Interact** — Accept commands to navigate, inspect, or act on individual phases
+**流程：**
+1. **收集** —— 从目标 milestone 聚合 phase 计划、摘要和验证结果
+2. **综合** —— 将工件合并为带交叉引用的单一可导航文档
+3. **输出** —— 写入适合团队入职和利益相关者审查的 `MILESTONE-SUMMARY.md`
 
 ---
 
-### 53. Assumptions Discussion Mode
+### 51. Workstream 命名空间
 
-**Command:** `/gsd:discuss-phase` with `workflow.discuss_mode: 'assumptions'`
+**命令：** `/gsd:workstreams`
 
-**Purpose:** Replace interview-style questioning with codebase-first assumption analysis.
+**目的：** 并行 workstream，用于在不同 milestone 领域并发工作。
 
-**Requirements:**
-- REQ-ASSUME-01: System MUST analyze codebase to generate structured assumptions before asking questions
-- REQ-ASSUME-02: System MUST classify assumptions by confidence level (Confident/Likely/Unclear)
-- REQ-ASSUME-03: System MUST produce identical CONTEXT.md format as default discuss mode
-- REQ-ASSUME-04: System MUST support confidence-based skip gate (all HIGH = no questions)
+**需求：**
+- REQ-WS-01：系统必须在独立的 `.planning/workstreams/{name}/` 目录中隔离 workstream 状态
+- REQ-WS-02：系统必须验证 workstream 名称（仅字母数字 + 连字符，无路径遍历）
+- REQ-WS-03：系统必须支持 list、create、switch、status、progress、complete、resume 子命令
 
-**Produces:**
-| Artifact | Description |
-|----------|-------------|
-| `{phase}-CONTEXT.md` | Same format as default discuss mode |
+**产出：**
+| 工件 | 描述 |
+|------|------|
+| `.planning/workstreams/{name}/` | 隔离的 workstream 目录结构 |
 
-**Process:**
-1. **Analyze** — Scan codebase to generate structured assumptions about implementation approach
-2. **Classify** — Categorize assumptions by confidence level: Confident, Likely, Unclear
-3. **Gate** — If all assumptions are HIGH confidence, skip questioning entirely
-4. **Confirm** — Present unclear assumptions as targeted questions to the user
-5. **Output** — Produce `{phase}-CONTEXT.md` in identical format to default discuss mode
+**流程：**
+1. **创建** —— 用隔离的 `.planning/workstreams/{name}/` 目录初始化命名的 workstream
+2. **切换** —— 为后续 GSD 命令切换活跃 workstream 上下文
+3. **管理** —— 列出、检查状态、跟踪进度、完成或恢复 workstream
 
 ---
 
-### 54. UI Phase Auto-Detection
+### 52. Manager 仪表板
 
-**Part of:** `/gsd:new-project` and `/gsd:progress`
+**命令：** `/gsd:manager`
 
-**Purpose:** Automatically detect UI-heavy projects and surface `/gsd:ui-phase` recommendation.
+**目的：** 交互式命令中心，从一个终端管理多个 phase。
 
-**Requirements:**
-- REQ-UI-DETECT-01: System MUST detect UI signals in project description (keywords, framework references)
-- REQ-UI-DETECT-02: System MUST annotate ROADMAP.md phases with `ui_hint` when applicable
-- REQ-UI-DETECT-03: System MUST suggest `/gsd:ui-phase` in next steps for UI-heavy phases
-- REQ-UI-DETECT-04: System MUST NOT make `/gsd:ui-phase` mandatory
+**需求：**
+- REQ-MGR-01：系统必须显示所有 phase 的概览和状态
+- REQ-MGR-02：系统必须过滤到当前 milestone 范围
+- REQ-MGR-03：系统必须显示 phase 依赖关系和冲突
 
-**Process:**
-1. **Detect** — Scan project description and tech stack for UI signals (keywords, framework references)
-2. **Annotate** — Add `ui_hint` markers to applicable phases in ROADMAP.md
-3. **Surface** — Include `/gsd:ui-phase` recommendation in next steps for UI-heavy phases
+**产出：** 交互式终端输出
+
+**流程：**
+1. **扫描** —— 加载当前 milestone 中所有 phase 及其状态
+2. **显示** —— 渲染显示 phase 依赖关系、冲突和进度的概览
+3. **交互** —— 接受命令以导航、检查或操作单个 phase
 
 ---
 
-### 55. Multi-Runtime Installer Selection
+### 53. Assumptions 讨论模式
 
-**Part of:** `npx get-shit-done-cc`
+**命令：** `/gsd:discuss-phase` 配合 `workflow.discuss_mode: 'assumptions'`
 
-**Purpose:** Select multiple runtimes in a single interactive install session.
+**目的：** 用代码库优先的假设分析替代面试式提问。
 
-**Requirements:**
-- REQ-MULTI-RT-01: Interactive prompt MUST support multi-select (e.g., Claude Code + Gemini)
-- REQ-MULTI-RT-02: CLI flags MUST continue to work for non-interactive installs
+**需求：**
+- REQ-ASSUME-01：系统必须在提问前分析代码库以生成结构化假设
+- REQ-ASSUME-02：系统必须按置信度分类假设（Confident/Likely/Unclear）
+- REQ-ASSUME-03：系统必须产出与默认 discuss 模式相同的 CONTEXT.md 格式
+- REQ-ASSUME-04：系统必须支持基于置信度的跳过 gate（全部 HIGH = 不提问）
 
-**Process:**
-1. **Detect** — Identify available AI CLI runtimes on the system
-2. **Prompt** — Present multi-select interface for runtime selection
-3. **Install** — Configure GSD for all selected runtimes in a single session
+**产出：**
+| 工件 | 描述 |
+|------|------|
+| `{phase}-CONTEXT.md` | 与默认 discuss 模式相同的格式 |
+
+**流程：**
+1. **分析** —— 扫描代码库以生成关于实现方法的结构化假设
+2. **分类** —— 按置信度分类假设：Confident、Likely、Unclear
+3. **Gate** —— 如果所有假设都是 HIGH 置信度，完全跳过提问
+4. **确认** —— 将不明确的假设作为有针对性的问题呈现给用户
+5. **输出** —— 产出与默认 discuss 模式格式相同的 `{phase}-CONTEXT.md`
+
+---
+
+### 54. UI Phase 自动检测
+
+**属于：** `/gsd:new-project` 和 `/gsd:progress`
+
+**目的：** 自动检测 UI 密集型项目并浮现 `/gsd:ui-phase` 推荐。
+
+**需求：**
+- REQ-UI-DETECT-01：系统必须检测项目描述中的 UI 信号（关键词、框架引用）
+- REQ-UI-DETECT-02：系统必须在适用时为 ROADMAP.md phase 添加 `ui_hint` 标注
+- REQ-UI-DETECT-03：系统必须在 UI 密集型 phase 的后续步骤中建议 `/gsd:ui-phase`
+- REQ-UI-DETECT-04：系统不得将 `/gsd:ui-phase` 设为强制
+
+**流程：**
+1. **检测** —— 扫描项目描述和技术栈中的 UI 信号（关键词、框架引用）
+2. **标注** —— 在 ROADMAP.md 中为适用的 phase 添加 `ui_hint` 标记
+3. **浮现** —— 在 UI 密集型 phase 的后续步骤中包含 `/gsd:ui-phase` 推荐
+
+---
+
+### 55. 多运行时安装器选择
+
+**属于：** `npx get-shit-done-cc`
+
+**目的：** 在单个交互式安装会话中选择多个运行时。
+
+**需求：**
+- REQ-MULTI-RT-01：交互式提示必须支持多选（如 Claude Code + Gemini）
+- REQ-MULTI-RT-02：CLI flags 必须继续用于非交互式安装
+
+**流程：**
+1. **检测** —— 识别系统上可用的 AI CLI 运行时
+2. **提示** —— 呈现用于运行时选择的多选界面
+3. **安装** —— 在单个会话中为所有选定的运行时配置 GSD

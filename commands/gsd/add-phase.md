@@ -1,7 +1,7 @@
 ---
 name: gsd:add-phase
-description: Add phase to end of current milestone in roadmap
-argument-hint: <description>
+description: 将 phase 添加到当前 milestone 的末尾
+argument-hint: <描述>
 allowed-tools:
   - Read
   - Write
@@ -9,13 +9,13 @@ allowed-tools:
 ---
 
 <objective>
-Add a new integer phase to the end of the current milestone in the roadmap.
+在 roadmap 中向当前 milestone 末尾添加一个新的整数 phase。
 
-Routes to the add-phase workflow which handles:
-- Phase number calculation (next sequential integer)
-- Directory creation with slug generation
-- Roadmap structure updates
-- STATE.md roadmap evolution tracking
+路由到 add-phase workflow，该 workflow 处理以下内容：
+- Phase 编号计算（下一个顺序整数）
+- 目录创建与 slug 生成
+- Roadmap 结构更新
+- STATE.md roadmap 演进跟踪
 </objective>
 
 <execution_context>
@@ -23,21 +23,21 @@ Routes to the add-phase workflow which handles:
 </execution_context>
 
 <context>
-Arguments: $ARGUMENTS (phase description)
+参数：$ARGUMENTS（phase 描述）
 
-Roadmap and state are resolved in-workflow via `init phase-op` and targeted tool calls.
+Roadmap 和 state 在 workflow 内通过 `init phase-op` 和定向工具调用解析。
 </context>
 
 <process>
-**Follow the add-phase workflow** from `@~/.claude/get-shit-done/workflows/add-phase.md`.
+**按照 add-phase workflow 执行**，来自 `@~/.claude/get-shit-done/workflows/add-phase.md`。
 
-The workflow handles all logic including:
-1. Argument parsing and validation
-2. Roadmap existence checking
-3. Current milestone identification
-4. Next phase number calculation (ignoring decimals)
-5. Slug generation from description
-6. Phase directory creation
-7. Roadmap entry insertion
-8. STATE.md updates
+该 workflow 处理所有逻辑，包括：
+1. 参数解析和验证
+2. Roadmap 存在性检查
+3. 当前 milestone 识别
+4. 下一个 phase 编号计算（忽略小数）
+5. 从描述生成 slug
+6. Phase 目录创建
+7. Roadmap 条目插入
+8. STATE.md 更新
 </process>

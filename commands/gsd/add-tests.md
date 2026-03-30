@@ -1,7 +1,7 @@
 ---
 name: gsd:add-tests
-description: Generate tests for a completed phase based on UAT criteria and implementation
-argument-hint: "<phase> [additional instructions]"
+description: 基于 UAT 标准和实现为已完成的 phase 生成测试
+argument-hint: "<phase> [附加指令]"
 allowed-tools:
   - Read
   - Write
@@ -12,16 +12,16 @@ allowed-tools:
   - Task
   - AskUserQuestion
 argument-instructions: |
-  Parse the argument as a phase number (integer, decimal, or letter-suffix), plus optional free-text instructions.
-  Example: /gsd:add-tests 12
-  Example: /gsd:add-tests 12 focus on edge cases in the pricing module
+  将参数解析为 phase 编号（整数、小数或字母后缀），加上可选的自由文本指令。
+  示例: /gsd:add-tests 12
+  示例: /gsd:add-tests 12 focus on edge cases in the pricing module
 ---
 <objective>
-Generate unit and E2E tests for a completed phase, using its SUMMARY.md, CONTEXT.md, and VERIFICATION.md as specifications.
+为已完成的 phase 生成单元测试和 E2E 测试，使用其 SUMMARY.md、CONTEXT.md 和 VERIFICATION.md 作为规范。
 
-Analyzes implementation files, classifies them into TDD (unit), E2E (browser), or Skip categories, presents a test plan for user approval, then generates tests following RED-GREEN conventions.
+分析实现文件，将其分类为 TDD（单元）、E2E（浏览器）或跳过类别，展示测试计划供用户批准，然后按照 RED-GREEN 规范生成测试。
 
-Output: Test files committed with message `test(phase-{N}): add unit and E2E tests from add-tests command`
+输出：测试文件以 `test(phase-{N}): add unit and E2E tests from add-tests command` 为提交信息提交。
 </objective>
 
 <execution_context>
@@ -36,6 +36,6 @@ Phase: $ARGUMENTS
 </context>
 
 <process>
-Execute the add-tests workflow from @~/.claude/get-shit-done/workflows/add-tests.md end-to-end.
-Preserve all workflow gates (classification approval, test plan approval, RED-GREEN verification, gap reporting).
+执行 add-tests workflow，来自 @~/.claude/get-shit-done/workflows/add-tests.md，端到端执行。
+保留所有 workflow 关卡（分类审批、测试计划审批、RED-GREEN 验证、差距报告）。
 </process>

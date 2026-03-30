@@ -1,280 +1,164 @@
-# External Integrations Template
+# 外部集成模板
 
-Template for `.planning/codebase/INTEGRATIONS.md` - captures external service dependencies.
+用于 `.planning/codebase/INTEGRATIONS.md` 的模板 — 捕获外部服务依赖。
 
-**Purpose:** Document what external systems this codebase communicates with. Focused on "what lives outside our code that we depend on."
+**目的：** 记录此外部系统与之通信的内容。聚焦于 "我们依赖的代码之外的东西"。
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
-# External Integrations
+# 外部集成
 
-**Analysis Date:** [YYYY-MM-DD]
+**分析日期：** [YYYY-MM-DD]
 
-## APIs & External Services
+## APIs 和外部服务
 
-**Payment Processing:**
-- [Service] - [What it's used for: e.g., "subscription billing, one-time payments"]
-  - SDK/Client: [e.g., "stripe npm package v14.x"]
-  - Auth: [e.g., "API key in STRIPE_SECRET_KEY env var"]
-  - Endpoints used: [e.g., "checkout sessions, webhooks"]
+**支付处理：**
+- [服务] - [用途：例如 "订阅计费、一次性支付"]
+  - SDK/客户端：[例如 "stripe npm 包 v14.x"]
+  - 认证：[例如 "STRIPE_SECRET_KEY 环境变量中的 API key"]
+  - 使用的 endpoints：[例如 "checkout sessions、webhooks"]
 
-**Email/SMS:**
-- [Service] - [What it's used for: e.g., "transactional emails"]
-  - SDK/Client: [e.g., "sendgrid/mail v8.x"]
-  - Auth: [e.g., "API key in SENDGRID_API_KEY env var"]
-  - Templates: [e.g., "managed in SendGrid dashboard"]
+**邮件/短信：**
+- [服务] - [用途：例如 "事务性邮件"]
+  - SDK/客户端：[例如 "sendgrid/mail v8.x"]
+  - 认证：[例如 "SENDGRID_API_KEY 环境变量中的 API key"]
+  - 模板：[例如 "在 SendGrid dashboard 中管理"]
 
-**External APIs:**
-- [Service] - [What it's used for]
-  - Integration method: [e.g., "REST API via fetch", "GraphQL client"]
-  - Auth: [e.g., "OAuth2 token in AUTH_TOKEN env var"]
-  - Rate limits: [if applicable]
+**外部 APIs：**
+- [服务] - [用途]
+  - 集成方法：[例如 "REST API via fetch"、"GraphQL 客户端"]
+  - 认证：[例如 "AUTH_TOKEN 环境变量中的 OAuth2 token"]
+  - 速率限制：[如适用]
 
-## Data Storage
+## 数据存储
 
-**Databases:**
-- [Type/Provider] - [e.g., "PostgreSQL on Supabase"]
-  - Connection: [e.g., "via DATABASE_URL env var"]
-  - Client: [e.g., "Prisma ORM v5.x"]
-  - Migrations: [e.g., "prisma migrate in migrations/"]
+**数据库：**
+- [类型/提供商] - [例如 "Supabase 上的 PostgreSQL"]
+  - 连接：[例如 "通过 DATABASE_URL 环境变量"]
+  - 客户端：[例如 "Prisma ORM v5.x"]
+  - 迁移：[例如 "migrations/ 中的 prisma migrate"]
 
-**File Storage:**
-- [Service] - [e.g., "AWS S3 for user uploads"]
-  - SDK/Client: [e.g., "@aws-sdk/client-s3"]
-  - Auth: [e.g., "IAM credentials in AWS_* env vars"]
-  - Buckets: [e.g., "prod-uploads, dev-uploads"]
+**文件存储：**
+- [服务] - [例如 "AWS S3 用于用户上传"]
+  - SDK/客户端：[例如 "@aws-sdk/client-s3"]
+  - 认证：[例如 "AWS_* 环境变量中的 IAM 凭证"]
+  - Buckets：[例如 "prod-uploads、dev-uploads"]
 
-**Caching:**
-- [Service] - [e.g., "Redis for session storage"]
-  - Connection: [e.g., "REDIS_URL env var"]
-  - Client: [e.g., "ioredis v5.x"]
+**缓存：**
+- [服务] - [例如 "Redis 用于会话存储"]
+  - 连接：[例如 "REDIS_URL 环境变量"]
+  - 客户端：[例如 "ioredis v5.x"]
 
-## Authentication & Identity
+## 认证和身份
 
-**Auth Provider:**
-- [Service] - [e.g., "Supabase Auth", "Auth0", "custom JWT"]
-  - Implementation: [e.g., "Supabase client SDK"]
-  - Token storage: [e.g., "httpOnly cookies", "localStorage"]
-  - Session management: [e.g., "JWT refresh tokens"]
+**认证提供商：**
+- [服务] - [例如 "Supabase Auth"、"Auth0"、"自定义 JWT"]
+  - 实现：[例如 "Supabase 客户端 SDK"]
+  - Token 存储：[例如 "httpOnly cookies"、"localStorage"]
+  - 会话管理：[例如 "JWT refresh tokens"]
 
-**OAuth Integrations:**
-- [Provider] - [e.g., "Google OAuth for sign-in"]
-  - Credentials: [e.g., "GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET"]
-  - Scopes: [e.g., "email, profile"]
+**OAuth 集成：**
+- [提供商] - [例如 "Google OAuth 登录"]
+  - 凭证：[例如 "GOOGLE_CLIENT_ID、GOOGLE_CLIENT_SECRET"]
+  - 范围：[例如 "email、profile"]
 
-## Monitoring & Observability
+## 监控和可观测性
 
-**Error Tracking:**
-- [Service] - [e.g., "Sentry"]
-  - DSN: [e.g., "SENTRY_DSN env var"]
-  - Release tracking: [e.g., "via SENTRY_RELEASE"]
+**错误追踪：**
+- [服务] - [例如 "Sentry"]
+  - DSN：[例如 "SENTRY_DSN 环境变量"]
+  - 发布追踪：[例如 "通过 SENTRY_RELEASE"]
 
-**Analytics:**
-- [Service] - [e.g., "Mixpanel for product analytics"]
-  - Token: [e.g., "MIXPANEL_TOKEN env var"]
-  - Events tracked: [e.g., "user actions, page views"]
+**分析：**
+- [服务] - [例如 "Mixpanel 用于产品分析"]
+  - Token：[例如 "MIXPANEL_TOKEN 环境变量"]
+  - 追踪的事件：[例如 "用户操作、页面浏览"]
 
-**Logs:**
-- [Service] - [e.g., "CloudWatch", "Datadog", "none (stdout only)"]
-  - Integration: [e.g., "AWS Lambda built-in"]
+**日志：**
+- [服务] - [例如 "CloudWatch"、"Datadog"、"无（仅 stdout）"]
+  - 集成：[例如 "AWS Lambda 内置"]
 
-## CI/CD & Deployment
+## CI/CD 和部署
 
-**Hosting:**
-- [Platform] - [e.g., "Vercel", "AWS Lambda", "Docker on ECS"]
-  - Deployment: [e.g., "automatic on main branch push"]
-  - Environment vars: [e.g., "configured in Vercel dashboard"]
+**托管：**
+- [平台] - [例如 "Vercel"、"AWS Lambda"、"Docker on ECS"]
+  - 部署：[例如 "main 分支推送时自动部署"]
+  - 环境变量：[例如 "在 Vercel dashboard 中配置"]
 
-**CI Pipeline:**
-- [Service] - [e.g., "GitHub Actions"]
-  - Workflows: [e.g., "test.yml, deploy.yml"]
-  - Secrets: [e.g., "stored in GitHub repo secrets"]
+**CI 流水线：**
+- [服务] - [例如 "GitHub Actions"]
+  - Workflows：[例如 "test.yml、deploy.yml"]
+  - Secrets：[例如 "存储在 GitHub repo secrets 中"]
 
-## Environment Configuration
+## 环境配置
 
-**Development:**
-- Required env vars: [List critical vars]
-- Secrets location: [e.g., ".env.local (gitignored)", "1Password vault"]
-- Mock/stub services: [e.g., "Stripe test mode", "local PostgreSQL"]
+**开发：**
+- 必需的环境变量：[列出关键变量]
+- Secrets 位置：[例如 ".env.local（gitignored）"、"1Password vault"]
+- Mock/stub 服务：[例如 "Stripe 测试模式"、"本地 PostgreSQL"]
 
-**Staging:**
-- Environment-specific differences: [e.g., "uses staging Stripe account"]
-- Data: [e.g., "separate staging database"]
+**预发布：**
+- 环境特定差异：[例如 "使用预发布 Stripe 账户"]
+- 数据：[例如 "独立的预发布数据库"]
 
-**Production:**
-- Secrets management: [e.g., "Vercel environment variables"]
-- Failover/redundancy: [e.g., "multi-region DB replication"]
+**生产：**
+- Secrets 管理：[例如 "Vercel 环境变量"]
+- 故障转移/冗余：[例如 "多区域 DB 复制"]
 
-## Webhooks & Callbacks
+## Webhooks 和回调
 
-**Incoming:**
-- [Service] - [Endpoint: e.g., "/api/webhooks/stripe"]
-  - Verification: [e.g., "signature validation via stripe.webhooks.constructEvent"]
-  - Events: [e.g., "payment_intent.succeeded, customer.subscription.updated"]
+**传入：**
+- [服务] - [Endpoint：例如 "/api/webhooks/stripe"]
+  - 验证：[例如 "通过 stripe.webhooks.constructEvent 进行签名验证"]
+  - 事件：[例如 "payment_intent.succeeded、customer.subscription.updated"]
 
-**Outgoing:**
-- [Service] - [What triggers it]
-  - Endpoint: [e.g., "external CRM webhook on user signup"]
-  - Retry logic: [if applicable]
-
----
-
-*Integration audit: [date]*
-*Update when adding/removing external services*
-```
-
-<good_examples>
-```markdown
-# External Integrations
-
-**Analysis Date:** 2025-01-20
-
-## APIs & External Services
-
-**Payment Processing:**
-- Stripe - Subscription billing and one-time course payments
-  - SDK/Client: stripe npm package v14.8
-  - Auth: API key in STRIPE_SECRET_KEY env var
-  - Endpoints used: checkout sessions, customer portal, webhooks
-
-**Email/SMS:**
-- SendGrid - Transactional emails (receipts, password resets)
-  - SDK/Client: @sendgrid/mail v8.1
-  - Auth: API key in SENDGRID_API_KEY env var
-  - Templates: Managed in SendGrid dashboard (template IDs in code)
-
-**External APIs:**
-- OpenAI API - Course content generation
-  - Integration method: REST API via openai npm package v4.x
-  - Auth: Bearer token in OPENAI_API_KEY env var
-  - Rate limits: 3500 requests/min (tier 3)
-
-## Data Storage
-
-**Databases:**
-- PostgreSQL on Supabase - Primary data store
-  - Connection: via DATABASE_URL env var
-  - Client: Prisma ORM v5.8
-  - Migrations: prisma migrate in prisma/migrations/
-
-**File Storage:**
-- Supabase Storage - User uploads (profile images, course materials)
-  - SDK/Client: @supabase/supabase-js v2.x
-  - Auth: Service role key in SUPABASE_SERVICE_ROLE_KEY
-  - Buckets: avatars (public), course-materials (private)
-
-**Caching:**
-- None currently (all database queries, no Redis)
-
-## Authentication & Identity
-
-**Auth Provider:**
-- Supabase Auth - Email/password + OAuth
-  - Implementation: Supabase client SDK with server-side session management
-  - Token storage: httpOnly cookies via @supabase/ssr
-  - Session management: JWT refresh tokens handled by Supabase
-
-**OAuth Integrations:**
-- Google OAuth - Social sign-in
-  - Credentials: GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET (Supabase dashboard)
-  - Scopes: email, profile
-
-## Monitoring & Observability
-
-**Error Tracking:**
-- Sentry - Server and client errors
-  - DSN: SENTRY_DSN env var
-  - Release tracking: Git commit SHA via SENTRY_RELEASE
-
-**Analytics:**
-- None (planned: Mixpanel)
-
-**Logs:**
-- Vercel logs - stdout/stderr only
-  - Retention: 7 days on Pro plan
-
-## CI/CD & Deployment
-
-**Hosting:**
-- Vercel - Next.js app hosting
-  - Deployment: Automatic on main branch push
-  - Environment vars: Configured in Vercel dashboard (synced to .env.example)
-
-**CI Pipeline:**
-- GitHub Actions - Tests and type checking
-  - Workflows: .github/workflows/ci.yml
-  - Secrets: None needed (public repo tests only)
-
-## Environment Configuration
-
-**Development:**
-- Required env vars: DATABASE_URL, NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY
-- Secrets location: .env.local (gitignored), team shared via 1Password vault
-- Mock/stub services: Stripe test mode, Supabase local dev project
-
-**Staging:**
-- Uses separate Supabase staging project
-- Stripe test mode
-- Same Vercel account, different environment
-
-**Production:**
-- Secrets management: Vercel environment variables
-- Database: Supabase production project with daily backups
-
-## Webhooks & Callbacks
-
-**Incoming:**
-- Stripe - /api/webhooks/stripe
-  - Verification: Signature validation via stripe.webhooks.constructEvent
-  - Events: payment_intent.succeeded, customer.subscription.updated, customer.subscription.deleted
-
-**Outgoing:**
-- None
+**传出：**
+- [服务] - [什么触发它]
+  - Endpoint：[例如 "用户注册时外部 CRM webhook"]
+  - 重试逻辑：[如适用]
 
 ---
-
-*Integration audit: 2025-01-20*
-*Update when adding/removing external services*
+*集成审计：[date]*
+*添加/移除外部服务时更新*
 ```
-</good_examples>
 
 <guidelines>
-**What belongs in INTEGRATIONS.md:**
-- External services the code communicates with
-- Authentication patterns (where secrets live, not the secrets themselves)
-- SDKs and client libraries used
-- Environment variable names (not values)
-- Webhook endpoints and verification methods
-- Database connection patterns
-- File storage locations
-- Monitoring and logging services
+**INTEGRATIONS.md 中包含什么：**
+- 代码与之通信的外部服务
+- 认证模式（secrets 存放位置，不是 secrets 本身）
+- 使用的 SDKs 和客户端库
+- 环境变量名称（不是值）
+- Webhook endpoints 和验证方法
+- 数据库连接模式
+- 文件存储位置
+- 监控和日志服务
 
-**What does NOT belong here:**
-- Actual API keys or secrets (NEVER write these)
-- Internal architecture (that's ARCHITECTURE.md)
-- Code patterns (that's PATTERNS.md)
-- Technology choices (that's STACK.md)
-- Performance issues (that's CONCERNS.md)
+**不包含：**
+- 实际的 API keys 或 secrets（绝不写这些）
+- 内部架构（那是 ARCHITECTURE.md）
+- 代码模式（那是 PATTERNS.md）
+- 技术选择（那是 STACK.md）
+- 性能问题（那是 CONCERNS.md）
 
-**When filling this template:**
-- Check .env.example or .env.template for required env vars
-- Look for SDK imports (stripe, @sendgrid/mail, etc.)
-- Check for webhook handlers in routes/endpoints
-- Note where secrets are managed (not the secrets)
-- Document environment-specific differences (dev/staging/prod)
-- Include auth patterns for each service
+**填充此模板时：**
+- 检查 .env.example 或 .env.template 获取必需的环境变量
+- 查找 SDK 导入（stripe、@sendgrid/mail 等）
+- 检查路由/endpoints 中的 webhook handlers
+- 注意 secrets 管理位置（不是 secrets 本身）
+- 记录环境特定差异（dev/staging/prod）
+- 包含每个服务的认证模式
 
-**Useful for phase planning when:**
-- Adding new external service integrations
-- Debugging authentication issues
-- Understanding data flow outside the application
-- Setting up new environments
-- Auditing third-party dependencies
-- Planning for service outages or migrations
+**在 phase planning 时有用：**
+- 添加新的外部服务集成
+- 调试认证问题
+- 理解应用外部的数据流
+- 设置新环境
+- 审计第三方依赖
+- 规划服务中断或迁移
 
-**Security note:**
-Document WHERE secrets live (env vars, Vercel dashboard, 1Password), never WHAT the secrets are.
+**安全注意事项：**
+记录 secrets 存放位置（环境变量、Vercel dashboard、1Password），绝不记录 secrets 内容。
 </guidelines>

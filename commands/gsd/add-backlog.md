@@ -1,7 +1,7 @@
 ---
 name: gsd:add-backlog
-description: Add an idea to the backlog parking lot (999.x numbering)
-argument-hint: <description>
+description: 将一个想法添加到 backlog 停车场（999.x 编号）
+argument-hint: <描述>
 allowed-tools:
   - Read
   - Write
@@ -9,68 +9,68 @@ allowed-tools:
 ---
 
 <objective>
-Add a backlog item to the roadmap using 999.x numbering. Backlog items are
-unsequenced ideas that aren't ready for active planning — they live outside
-the normal phase sequence and accumulate context over time.
+使用 999.x 编号将一个 backlog 条目添加到 roadmap。Backlog 条目是
+尚未准备好进行活动规划的未排序想法——它们位于
+正常 phase 序列之外，并随时间积累上下文。
 </objective>
 
 <process>
 
-1. **Read ROADMAP.md** to find existing backlog entries:
+1. **读取 ROADMAP.md** 查找已有的 backlog 条目：
    ```bash
    cat .planning/ROADMAP.md
    ```
 
-2. **Find next backlog number:**
+2. **查找下一个 backlog 编号：**
    ```bash
    NEXT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" phase next-decimal 999 --raw)
    ```
-   If no 999.x phases exist, start at 999.1.
+   如果不存在 999.x phase，则从 999.1 开始。
 
-3. **Create the phase directory:**
+3. **创建 phase 目录：**
    ```bash
    SLUG=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" generate-slug "$ARGUMENTS")
    mkdir -p ".planning/phases/${NEXT}-${SLUG}"
    touch ".planning/phases/${NEXT}-${SLUG}/.gitkeep"
    ```
 
-4. **Add to ROADMAP.md** under a `## Backlog` section. If the section doesn't exist, create it at the end:
+4. **添加到 ROADMAP.md** 的 `## Backlog` 部分下。如果该部分不存在，则在末尾创建：
 
    ```markdown
    ## Backlog
 
-   ### Phase {NEXT}: {description} (BACKLOG)
+   ### Phase {NEXT}: {描述} (BACKLOG)
 
-   **Goal:** [Captured for future planning]
-   **Requirements:** TBD
-   **Plans:** 0 plans
+   **目标：** [待后续规划确定]
+   **需求：** 待定
+   **计划：** 0 个计划
 
    Plans:
-   - [ ] TBD (promote with /gsd:review-backlog when ready)
+   - [ ] 待定（准备就绪时使用 /gsd:review-backlog 提升）
    ```
 
-5. **Commit:**
+5. **提交：**
    ```bash
    node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" commit "docs: add backlog item ${NEXT} — ${ARGUMENTS}" --files .planning/ROADMAP.md ".planning/phases/${NEXT}-${SLUG}/.gitkeep"
    ```
 
-6. **Report:**
+6. **报告：**
    ```
-   ## 📋 Backlog Item Added
+   ## 📋 Backlog 条目已添加
 
-   Phase {NEXT}: {description}
-   Directory: .planning/phases/{NEXT}-{slug}/
+   Phase {NEXT}: {描述}
+   目录: .planning/phases/{NEXT}-{slug}/
 
-   This item lives in the backlog parking lot.
-   Use /gsd:discuss-phase {NEXT} to explore it further.
-   Use /gsd:review-backlog to promote items to active milestone.
+   此条目位于 backlog 停车场。
+   使用 /gsd:discuss-phase {NEXT} 进一步探索。
+   使用 /gsd:review-backlog 将条目提升到活动 milestone。
    ```
 
 </process>
 
 <notes>
-- 999.x numbering keeps backlog items out of the active phase sequence
-- Phase directories are created immediately, so /gsd:discuss-phase and /gsd:plan-phase work on them
-- No `Depends on:` field — backlog items are unsequenced by definition
-- Sparse numbering is fine (999.1, 999.3) — always uses next-decimal
+- 999.x 编号将 backlog 条目排除在活动 phase 序列之外
+- phase 目录立即创建，因此 /gsd:discuss-phase 和 /gsd:plan-phase 可以对它们进行操作
+- 无 `Depends on:` 字段——backlog 条目本质上是未排序的
+- 稀疏编号是允许的（999.1, 999.3）——始终使用 next-decimal
 </notes>

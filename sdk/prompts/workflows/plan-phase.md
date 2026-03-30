@@ -1,84 +1,84 @@
 <purpose>
-Create executable phase plans (PLAN.md files) for a roadmap phase with integrated research and verification.
-Headless SDK variant — runs autonomously. Research, planning, and plan-checking proceed without user prompts.
-Default flow: Research (if needed) -> Plan -> Verify -> Done.
+为 roadmap phase 创建可执行的 phase plans（PLAN.md 文件），集成 research 和 verification。
+Headless SDK 变体 -- 自主运行。Research、planning 和 plan-checking 无需用户提示进行。
+默认流程：Research（如需要）-> Plan -> Verify -> 完成。
 </purpose>
 
 <process>
 
 <step name="initialize">
-Load all context from injected context files. Extract: phase directory, phase number, phase name, research status, context status, plan count, requirement IDs.
+从注入的上下文文件加载所有上下文。提取：phase 目录、phase 编号、phase 名称、research 状态、context 状态、plan 数量、requirement IDs。
 
-If planning directory is missing: report error via event stream.
+如果 planning 目录缺失：通过事件流报告错误。
 </step>
 
 <step name="validate_phase">
-Validate phase exists in roadmap. If not found: report error with available phases.
+验证 phase 存在于 roadmap 中。如未找到：报告可用的 phases。
 </step>
 
 <step name="load_context">
-Load CONTEXT.md if it exists. This contains user decisions that constrain planning.
+如果存在则加载 CONTEXT.md。这包含约束 planning 的用户决策。
 
-If no CONTEXT.md exists: proceed without — plan using research and requirements only. In headless mode, there is no interactive discuss-phase; context comes from prior artifacts or is skipped.
+如不存在 CONTEXT.md：继续 -- 仅使用 research 和需求进行 planning。在 headless 模式下，没有交互式 discuss-phase；上下文来自先前的工件或被跳过。
 </step>
 
 <step name="handle_research">
-If RESEARCH.md exists: use existing research.
+如果 RESEARCH.md 已存在：使用现有 research。
 
-If RESEARCH.md is missing and research is enabled:
-1. Execute research phase (spawn researcher agent)
-2. Researcher writes RESEARCH.md
-3. Continue to planning
+如果 RESEARCH.md 缺失且 research 已启用：
+1. 执行 research phase（生成 researcher agent）
+2. Researcher 写入 RESEARCH.md
+3. 继续 planning
 
-If research is disabled: skip to planning step.
+如果 research 已禁用：跳到 planning 步骤。
 </step>
 
 <step name="spawn_planner">
-Execute planning with the planner agent definition. Provide:
-- Phase number, name, and goal
-- Context files: state, roadmap, requirements, context, research
-- Phase requirement IDs (every ID must appear in a plan's requirements field)
+使用 planner agent 定义执行 planning。提供：
+- Phase 编号、名称和目标
+- 上下文文件：state、roadmap、requirements、context、research
+- Phase requirement IDs（每个 ID 必须出现在 plan 的 requirements 字段中）
 
-The planner creates PLAN.md files with task breakdown, dependency analysis, and verification criteria.
+Planner 创建包含 task 分解、依赖分析和验证标准的 PLAN.md 文件。
 </step>
 
 <step name="handle_planner_return">
-- **PLANNING COMPLETE** — Plans created. If plan checker is enabled: proceed to verification.
-- **PLANNING BLOCKED** — Log blocker, report via event stream.
-- **PLANNING INCONCLUSIVE** — Report with available context.
+- **PLANNING COMPLETE** -- Plans 已创建。如 plan checker 已启用：继续验证。
+- **PLANNING BLOCKED** -- 记录 blocker，通过事件流报告。
+- **PLANNING INCONCLUSIVE** -- 用可用上下文报告。
 </step>
 
 <step name="spawn_plan_checker">
-If plan checker is enabled, execute verification with the plan-checker agent. Provide:
-- Phase number and goal
-- Plan files to verify
-- Roadmap, requirements, context, research files
+如 plan checker 已启用，使用 plan-checker agent 执行验证。提供：
+- Phase 编号和目标
+- 需要验证的 plan 文件
+- Roadmap、requirements、context、research 文件
 - Phase requirement IDs
 
-The checker verifies plans will achieve the phase goal before execution.
+Checker 验证 plans 在执行前是否能达成 phase 目标。
 </step>
 
 <step name="handle_checker_return">
-- **VERIFICATION PASSED** — Plans ready for execution.
-- **ISSUES FOUND** — Enter revision loop (max 3 iterations):
-  1. Send issues back to planner for targeted revision
-  2. Re-run plan checker
-  3. If max iterations reached: proceed with current plans, log remaining issues
+- **VERIFICATION PASSED** -- Plans 准备执行。
+- **ISSUES FOUND** -- 进入修改循环（最多 3 次迭代）：
+  1. 将 issues 发回 planner 进行针对性修改
+  2. 重新运行 plan checker
+  3. 如达到最大迭代次数：使用当前 plans 继续，记录剩余 issues
 </step>
 
 <step name="requirements_coverage_gate">
-After plans pass the checker (or checker is skipped), verify all phase requirements are covered:
-1. Extract requirement IDs claimed by plans
-2. Compare against phase requirements from roadmap
-3. If gaps found: log as warning, continue (headless mode does not block for coverage gaps)
+在 plans 通过 checker（或 checker 被跳过）后，验证所有 phase 需求已覆盖：
+1. 提取 plans 声明的 requirement IDs
+2. 与 roadmap 中的 phase 需求对比
+3. 如发现差距：记录为警告，继续（headless 模式不因覆盖差距而阻塞）
 </step>
 
 </process>
 
 <success_criteria>
-- Phase validated against roadmap
-- Research completed (unless skipped or existing)
-- PLAN.md file(s) created with valid structure
-- Plan checker passed (or issues logged)
-- Requirements coverage verified
+- Phase 已对照 roadmap 验证
+- Research 已完成（除非跳过或已存在）
+- PLAN.md 文件已创建且具有有效结构
+- Plan checker 已通过（或 issues 已记录）
+- 需求覆盖已验证
 </success_criteria>

@@ -1,70 +1,70 @@
-# GSD Command Reference
+# GSD 命令参考
 
-> Complete command syntax, flags, options, and examples. For feature details, see [Feature Reference](FEATURES.md). For workflow walkthroughs, see [User Guide](USER-GUIDE.md).
-
----
-
-## Command Syntax
-
-- **Claude Code / Gemini / Copilot:** `/gsd:command-name [args]`
-- **OpenCode:** `/gsd-command-name [args]`
-- **Codex:** `$gsd-command-name [args]`
+> 完整的命令语法、flags、选项和示例。功能详情请参阅 [功能参考](FEATURES.md)。Workflow 流程请参阅 [用户指南](USER-GUIDE.md)。
 
 ---
 
-## Core Workflow Commands
+## 命令语法
+
+- **Claude Code / Gemini / Copilot：** `/gsd:command-name [args]`
+- **OpenCode：** `/gsd-command-name [args]`
+- **Codex：** `$gsd-command-name [args]`
+
+---
+
+## 核心 Workflow 命令
 
 ### `/gsd:new-project`
 
-Initialize a new project with deep context gathering.
+通过深度上下文收集初始化新项目。
 
-| Flag | Description |
-|------|-------------|
-| `--auto @file.md` | Auto-extract from document, skip interactive questions |
+| Flag | 描述 |
+|------|------|
+| `--auto @file.md` | 从文档自动提取，跳过交互式提问 |
 
-**Prerequisites:** No existing `.planning/PROJECT.md`
-**Produces:** `PROJECT.md`, `REQUIREMENTS.md`, `ROADMAP.md`, `STATE.md`, `config.json`, `research/`, `CLAUDE.md`
+**前置条件：** 不存在 `.planning/PROJECT.md`
+**产出：** `PROJECT.md`、`REQUIREMENTS.md`、`ROADMAP.md`、`STATE.md`、`config.json`、`research/`、`CLAUDE.md`
 
 ```bash
-/gsd:new-project                    # Interactive mode
-/gsd:new-project --auto @prd.md     # Auto-extract from PRD
+/gsd:new-project                    # 交互模式
+/gsd:new-project --auto @prd.md     # 从 PRD 自动提取
 ```
 
 ---
 
 ### `/gsd:new-workspace`
 
-Create an isolated workspace with repo copies and independent `.planning/` directory.
+创建带有仓库副本和独立 `.planning/` 目录的隔离 workspace。
 
-| Flag | Description |
-|------|-------------|
-| `--name <name>` | Workspace name (required) |
-| `--repos repo1,repo2` | Comma-separated repo paths or names |
-| `--path /target` | Target directory (default: `~/gsd-workspaces/<name>`) |
-| `--strategy worktree\|clone` | Copy strategy (default: `worktree`) |
-| `--branch <name>` | Branch to checkout (default: `workspace/<name>`) |
-| `--auto` | Skip interactive questions |
+| Flag | 描述 |
+|------|------|
+| `--name <name>` | Workspace 名称（必填） |
+| `--repos repo1,repo2` | 逗号分隔的仓库路径或名称 |
+| `--path /target` | 目标目录（默认：`~/gsd-workspaces/<name>`） |
+| `--strategy worktree\|clone` | 复制策略（默认：`worktree`） |
+| `--branch <name>` | 要 checkout 的分支（默认：`workspace/<name>`） |
+| `--auto` | 跳过交互式提问 |
 
-**Use cases:**
-- Multi-repo: work on a subset of repos with isolated GSD state
-- Feature isolation: `--repos .` creates a worktree of the current repo
+**使用场景：**
+- 多仓库：在仓库子集上工作，使用隔离的 GSD 状态
+- 功能隔离：`--repos .` 创建当前仓库的 worktree
 
-**Produces:** `WORKSPACE.md`, `.planning/`, repo copies (worktrees or clones)
+**产出：** `WORKSPACE.md`、`.planning/`、仓库副本（worktree 或 clone）
 
 ```bash
 /gsd:new-workspace --name feature-b --repos hr-ui,ZeymoAPI
-/gsd:new-workspace --name feature-b --repos . --strategy worktree  # Same-repo isolation
-/gsd:new-workspace --name spike --repos api,web --strategy clone   # Full clones
+/gsd:new-workspace --name feature-b --repos . --strategy worktree  # 同仓库隔离
+/gsd:new-workspace --name spike --repos api,web --strategy clone   # 完整克隆
 ```
 
 ---
 
 ### `/gsd:list-workspaces`
 
-List active GSD workspaces and their status.
+列出活跃的 GSD workspace 及其状态。
 
-**Scans:** `~/gsd-workspaces/` for `WORKSPACE.md` manifests
-**Shows:** Name, repo count, strategy, GSD project status
+**扫描：** `~/gsd-workspaces/` 中的 `WORKSPACE.md` 清单
+**显示：** 名称、仓库数、策略、GSD 项目状态
 
 ```bash
 /gsd:list-workspaces
@@ -74,13 +74,13 @@ List active GSD workspaces and their status.
 
 ### `/gsd:remove-workspace`
 
-Remove a workspace and clean up git worktrees.
+移除 workspace 并清理 git worktree。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `<name>` | Yes | Workspace name to remove |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `<name>` | 是 | 要移除的 workspace 名称 |
 
-**Safety:** Refuses removal if any repo has uncommitted changes. Requires name confirmation.
+**安全：** 如果任何仓库有未提交的更改，拒绝移除。需要名称确认。
 
 ```bash
 /gsd:remove-workspace feature-b
@@ -90,201 +90,201 @@ Remove a workspace and clean up git worktrees.
 
 ### `/gsd:discuss-phase`
 
-Capture implementation decisions before planning.
+在规划之前捕获实现决策。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number (defaults to current phase) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号（默认为当前 phase） |
 
-| Flag | Description |
-|------|-------------|
-| `--auto` | Auto-select recommended defaults for all questions |
-| `--batch` | Group questions for batch intake instead of one-by-one |
-| `--analyze` | Add trade-off analysis during discussion |
+| Flag | 描述 |
+|------|------|
+| `--auto` | 为所有问题自动选择推荐默认值 |
+| `--batch` | 将问题分组批量采集，而非逐个询问 |
+| `--analyze` | 在讨论中添加权衡分析 |
 
-**Prerequisites:** `.planning/ROADMAP.md` exists
-**Produces:** `{phase}-CONTEXT.md`, `{phase}-DISCUSSION-LOG.md` (audit trail)
+**前置条件：** `.planning/ROADMAP.md` 存在
+**产出：** `{phase}-CONTEXT.md`、`{phase}-DISCUSSION-LOG.md`（审计线索）
 
 ```bash
-/gsd:discuss-phase 1                # Interactive discussion for phase 1
-/gsd:discuss-phase 3 --auto         # Auto-select defaults for phase 3
-/gsd:discuss-phase --batch          # Batch mode for current phase
-/gsd:discuss-phase 2 --analyze      # Discussion with trade-off analysis
+/gsd:discuss-phase 1                # Phase 1 的交互式讨论
+/gsd:discuss-phase 3 --auto         # 为 Phase 3 自动选择默认值
+/gsd:discuss-phase --batch          # 当前 phase 的批量模式
+/gsd:discuss-phase 2 --analyze      # 带权衡分析的讨论
 ```
 
 ---
 
 ### `/gsd:ui-phase`
 
-Generate UI design contract for frontend phases.
+为前端 phase 生成 UI 设计合约。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number (defaults to current phase) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号（默认为当前 phase） |
 
-**Prerequisites:** `.planning/ROADMAP.md` exists, phase has frontend/UI work
-**Produces:** `{phase}-UI-SPEC.md`
+**前置条件：** `.planning/ROADMAP.md` 存在，phase 有前端/UI 工作
+**产出：** `{phase}-UI-SPEC.md`
 
 ```bash
-/gsd:ui-phase 2                     # Design contract for phase 2
+/gsd:ui-phase 2                     # Phase 2 的设计合约
 ```
 
 ---
 
 ### `/gsd:plan-phase`
 
-Research, plan, and verify a phase.
+研究、规划和验证一个 phase。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number (defaults to next unplanned phase) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号（默认为下一个未规划的 phase） |
 
-| Flag | Description |
-|------|-------------|
-| `--auto` | Skip interactive confirmations |
-| `--research` | Force re-research even if RESEARCH.md exists |
-| `--skip-research` | Skip domain research step |
-| `--gaps` | Gap closure mode (reads VERIFICATION.md, skips research) |
-| `--skip-verify` | Skip plan checker verification loop |
-| `--prd <file>` | Use a PRD file instead of discuss-phase for context |
-| `--reviews` | Replan with cross-AI review feedback from REVIEWS.md |
+| Flag | 描述 |
+|------|------|
+| `--auto` | 跳过交互式确认 |
+| `--research` | 即使 RESEARCH.md 存在也强制重新研究 |
+| `--skip-research` | 跳过领域研究步骤 |
+| `--gaps` | 缺口关闭模式（读取 VERIFICATION.md，跳过研究） |
+| `--skip-verify` | 跳过 plan checker 验证循环 |
+| `--prd <file>` | 使用 PRD 文件替代 discuss-phase 获取上下文 |
+| `--reviews` | 使用 REVIEWS.md 中的跨 AI 审查反馈重新规划 |
 
-**Prerequisites:** `.planning/ROADMAP.md` exists
-**Produces:** `{phase}-RESEARCH.md`, `{phase}-{N}-PLAN.md`, `{phase}-VALIDATION.md`
+**前置条件：** `.planning/ROADMAP.md` 存在
+**产出：** `{phase}-RESEARCH.md`、`{phase}-{N}-PLAN.md`、`{phase}-VALIDATION.md`
 
 ```bash
-/gsd:plan-phase 1                   # Research + plan + verify phase 1
-/gsd:plan-phase 3 --skip-research   # Plan without research (familiar domain)
-/gsd:plan-phase --auto              # Non-interactive planning
+/gsd:plan-phase 1                   # 研究 + 规划 + 验证 phase 1
+/gsd:plan-phase 3 --skip-research   # 跳过研究规划（熟悉领域）
+/gsd:plan-phase --auto              # 非交互式规划
 ```
 
 ---
 
 ### `/gsd:execute-phase`
 
-Execute all plans in a phase with wave-based parallelization, or run a specific wave.
+使用基于 wave 的并行化执行 phase 中的所有计划，或运行特定 wave。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | **Yes** | Phase number to execute |
-| `--wave N` | No | Execute only Wave `N` in the phase |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | **是** | 要执行的 phase 编号 |
+| `--wave N` | 否 | 仅执行 phase 中的 Wave `N` |
 
-**Prerequisites:** Phase has PLAN.md files
-**Produces:** per-plan `{phase}-{N}-SUMMARY.md`, git commits, and `{phase}-VERIFICATION.md` when the phase is fully complete
+**前置条件：** Phase 有 PLAN.md 文件
+**产出：** 每个计划的 `{phase}-{N}-SUMMARY.md`、git commit，以及 phase 完全完成时的 `{phase}-VERIFICATION.md`
 
 ```bash
-/gsd:execute-phase 1                # Execute phase 1
-/gsd:execute-phase 1 --wave 2       # Execute only Wave 2
+/gsd:execute-phase 1                # 执行 phase 1
+/gsd:execute-phase 1 --wave 2       # 仅执行 Wave 2
 ```
 
 ---
 
 ### `/gsd:verify-work`
 
-User acceptance testing with auto-diagnosis.
+带自动诊断的用户验收测试。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number (defaults to last executed phase) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号（默认为最后执行的 phase） |
 
-**Prerequisites:** Phase has been executed
-**Produces:** `{phase}-UAT.md`, fix plans if issues found
+**前置条件：** Phase 已被执行
+**产出：** `{phase}-UAT.md`，发现问题时生成修复计划
 
 ```bash
-/gsd:verify-work 1                  # UAT for phase 1
+/gsd:verify-work 1                  # Phase 1 的 UAT
 ```
 
 ---
 
 ### `/gsd:next`
 
-Automatically advance to the next logical workflow step. Reads project state and runs the appropriate command.
+自动推进到下一个逻辑 workflow 步骤。读取项目状态并运行适当的命令。
 
-**Prerequisites:** `.planning/` directory exists
-**Behavior:**
-- No project → suggests `/gsd:new-project`
-- Phase needs discussion → runs `/gsd:discuss-phase`
-- Phase needs planning → runs `/gsd:plan-phase`
-- Phase needs execution → runs `/gsd:execute-phase`
-- Phase needs verification → runs `/gsd:verify-work`
-- All phases complete → suggests `/gsd:complete-milestone`
+**前置条件：** `.planning/` 目录存在
+**行为：**
+- 无项目 → 建议 `/gsd:new-project`
+- Phase 需要讨论 → 运行 `/gsd:discuss-phase`
+- Phase 需要规划 → 运行 `/gsd:plan-phase`
+- Phase 需要执行 → 运行 `/gsd:execute-phase`
+- Phase 需要验证 → 运行 `/gsd:verify-work`
+- 所有 phase 完成 → 建议 `/gsd:complete-milestone`
 
 ```bash
-/gsd:next                           # Auto-detect and run next step
+/gsd:next                           # 自动检测并运行下一步
 ```
 
 ---
 
 ### `/gsd:session-report`
 
-Generate a session report with work summary, outcomes, and estimated resource usage.
+生成会话报告，包含工作摘要、成果和预估资源使用。
 
-**Prerequisites:** Active project with recent work
-**Produces:** `.planning/reports/SESSION_REPORT.md`
+**前置条件：** 有近期工作的活跃项目
+**产出：** `.planning/reports/SESSION_REPORT.md`
 
 ```bash
-/gsd:session-report                 # Generate post-session summary
+/gsd:session-report                 # 生成会话后摘要
 ```
 
-**Report includes:**
-- Work performed (commits, plans executed, phases progressed)
-- Outcomes and deliverables
-- Blockers and decisions made
-- Estimated token/cost usage
-- Next steps recommendation
+**报告包含：**
+- 执行的工作（commits、执行的计划、推进的 phase）
+- 成果和交付物
+- 阻塞项和已做的决策
+- 预估的 token/成本使用
+- 后续步骤建议
 
 ---
 
 ### `/gsd:ship`
 
-Create PR from completed phase work with auto-generated body.
+从完成的 phase 工作创建 PR，自动生成 body。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number or milestone version (e.g., `4` or `v1.0`) |
-| `--draft` | No | Create as draft PR |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号或 milestone 版本（如 `4` 或 `v1.0`） |
+| `--draft` | 否 | 以草稿 PR 创建 |
 
-**Prerequisites:** Phase verified (`/gsd:verify-work` passed), `gh` CLI installed and authenticated
-**Produces:** GitHub PR with rich body from planning artifacts, STATE.md updated
+**前置条件：** Phase 已验证（`/gsd:verify-work` 通过），`gh` CLI 已安装并认证
+**产出：** 带有从规划工件生成的丰富 body 的 GitHub PR，STATE.md 已更新
 
 ```bash
-/gsd:ship 4                         # Ship phase 4
-/gsd:ship 4 --draft                 # Ship as draft PR
+/gsd:ship 4                         # 发布 phase 4
+/gsd:ship 4 --draft                 # 以草稿 PR 发布
 ```
 
-**PR body includes:**
-- Phase goal from ROADMAP.md
-- Changes summary from SUMMARY.md files
-- Requirements addressed (REQ-IDs)
-- Verification status
-- Key decisions
+**PR body 包含：**
+- 来自 ROADMAP.md 的 phase 目标
+- 来自 SUMMARY.md 文件的变更摘要
+- 已处理的需求（REQ-ID）
+- 验证状态
+- 关键决策
 
 ---
 
 ### `/gsd:ui-review`
 
-Retroactive 6-pillar visual audit of implemented frontend.
+对已实现的前端进行回顾性 6 柱视觉审计。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number (defaults to last executed phase) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号（默认为最后执行的 phase） |
 
-**Prerequisites:** Project has frontend code (works standalone, no GSD project needed)
-**Produces:** `{phase}-UI-REVIEW.md`, screenshots in `.planning/ui-reviews/`
+**前置条件：** 项目有前端代码（可独立使用，无需 GSD 项目）
+**产出：** `{phase}-UI-REVIEW.md`、`.planning/ui-reviews/` 中的截图
 
 ```bash
-/gsd:ui-review                      # Audit current phase
-/gsd:ui-review 3                    # Audit phase 3
+/gsd:ui-review                      # 审计当前 phase
+/gsd:ui-review 3                    # 审计 phase 3
 ```
 
 ---
 
 ### `/gsd:audit-uat`
 
-Cross-phase audit of all outstanding UAT and verification items.
+跨 phase 审计所有未完成的 UAT 和验证项目。
 
-**Prerequisites:** At least one phase has been executed with UAT or verification
-**Produces:** Categorized audit report with human test plan
+**前置条件：** 至少有一个 phase 已执行并有 UAT 或验证
+**产出：** 分类审计报告含人工测试计划
 
 ```bash
 /gsd:audit-uat
@@ -294,10 +294,10 @@ Cross-phase audit of all outstanding UAT and verification items.
 
 ### `/gsd:audit-milestone`
 
-Verify milestone met its definition of done.
+验证 milestone 是否达到其完成定义。
 
-**Prerequisites:** All phases executed
-**Produces:** Audit report with gap analysis
+**前置条件：** 所有 phase 已执行
+**产出：** 含差距分析的审计报告
 
 ```bash
 /gsd:audit-milestone
@@ -307,10 +307,10 @@ Verify milestone met its definition of done.
 
 ### `/gsd:complete-milestone`
 
-Archive milestone, tag release.
+归档 milestone，打 tag 发布。
 
-**Prerequisites:** Milestone audit complete (recommended)
-**Produces:** `MILESTONES.md` entry, git tag
+**前置条件：** Milestone 审计完成（推荐）
+**产出：** `MILESTONES.md` 条目、git tag
 
 ```bash
 /gsd:complete-milestone
@@ -320,238 +320,238 @@ Archive milestone, tag release.
 
 ### `/gsd:milestone-summary`
 
-Generate comprehensive project summary from milestone artifacts for team onboarding and review.
+从 milestone 工件生成综合项目摘要，用于团队入职和审查。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `version` | No | Milestone version (defaults to current/latest milestone) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `version` | 否 | Milestone 版本（默认为当前/最新 milestone） |
 
-**Prerequisites:** At least one completed or in-progress milestone
-**Produces:** `.planning/reports/MILESTONE_SUMMARY-v{version}.md`
+**前置条件：** 至少有一个进行中或已完成的 milestone
+**产出：** `.planning/reports/MILESTONE_SUMMARY-v{version}.md`
 
-**Summary includes:**
-- Overview, architecture decisions, phase-by-phase breakdown
-- Key decisions and trade-offs
-- Requirements coverage
-- Tech debt and deferred items
-- Getting started guide for new team members
-- Interactive Q&A offered after generation
+**摘要包含：**
+- 概述、架构决策、逐 phase 分解
+- 关键决策和权衡
+- 需求覆盖
+- 技术债务和延期项目
+- 新团队成员入门指南
+- 生成后提供交互式 Q&A
 
 ```bash
-/gsd:milestone-summary                # Summarize current milestone
-/gsd:milestone-summary v1.0           # Summarize specific milestone
+/gsd:milestone-summary                # 摘要当前 milestone
+/gsd:milestone-summary v1.0           # 摘要特定 milestone
 ```
 
 ---
 
 ### `/gsd:new-milestone`
 
-Start next version cycle.
+开始下一个版本周期。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `name` | No | Milestone name |
-| `--reset-phase-numbers` | No | Restart the new milestone at Phase 1 and archive old phase dirs before roadmapping |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `name` | 否 | Milestone 名称 |
+| `--reset-phase-numbers` | 否 | 在新 milestone 中从 Phase 1 重新开始，并在 roadmapping 前归档旧 phase 目录 |
 
-**Prerequisites:** Previous milestone completed
-**Produces:** Updated `PROJECT.md`, new `REQUIREMENTS.md`, new `ROADMAP.md`
+**前置条件：** 前一个 milestone 已完成
+**产出：** 更新的 `PROJECT.md`、新的 `REQUIREMENTS.md`、新的 `ROADMAP.md`
 
 ```bash
-/gsd:new-milestone                  # Interactive
-/gsd:new-milestone "v2.0 Mobile"    # Named milestone
-/gsd:new-milestone --reset-phase-numbers "v2.0 Mobile"  # Restart milestone numbering at 1
+/gsd:new-milestone                  # 交互式
+/gsd:new-milestone "v2.0 Mobile"    # 命名 milestone
+/gsd:new-milestone --reset-phase-numbers "v2.0 Mobile"  # 从 1 重新编号
 ```
 
 ---
 
-## Phase Management Commands
+## Phase 管理命令
 
 ### `/gsd:add-phase`
 
-Append new phase to roadmap.
+追加新 phase 到 roadmap。
 
 ```bash
-/gsd:add-phase                      # Interactive — describe the phase
+/gsd:add-phase                      # 交互式 —— 描述 phase
 ```
 
 ### `/gsd:insert-phase`
 
-Insert urgent work between phases using decimal numbering.
+使用十进制编号在 phase 之间插入紧急工作。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Insert after this phase number |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | 在此 phase 编号后插入 |
 
 ```bash
-/gsd:insert-phase 3                 # Insert between phase 3 and 4 → creates 3.1
+/gsd:insert-phase 3                 # 在 phase 3 和 4 之间插入 → 创建 3.1
 ```
 
 ### `/gsd:remove-phase`
 
-Remove future phase and renumber subsequent phases.
+移除未来 phase 并重新编号后续 phase。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number to remove |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | 要移除的 phase 编号 |
 
 ```bash
-/gsd:remove-phase 7                 # Remove phase 7, renumber 8→7, 9→8, etc.
+/gsd:remove-phase 7                 # 移除 phase 7，重新编号 8→7、9→8 等。
 ```
 
 ### `/gsd:list-phase-assumptions`
 
-Preview Claude's intended approach before planning.
+在规划前预览 Claude 的预期方案。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号 |
 
 ```bash
-/gsd:list-phase-assumptions 2       # See assumptions for phase 2
+/gsd:list-phase-assumptions 2       # 查看 phase 2 的假设
 ```
 
 ### `/gsd:plan-milestone-gaps`
 
-Create phases to close gaps from milestone audit.
+创建 phase 以关闭 milestone 审计发现的缺口。
 
 ```bash
-/gsd:plan-milestone-gaps             # Creates phases for each audit gap
+/gsd:plan-milestone-gaps             # 为每个审计缺口创建 phase
 ```
 
 ### `/gsd:research-phase`
 
-Deep ecosystem research only (standalone — usually use `/gsd:plan-phase` instead).
+仅深度生态研究（独立 —— 通常改用 `/gsd:plan-phase`）。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号 |
 
 ```bash
-/gsd:research-phase 4               # Research phase 4 domain
+/gsd:research-phase 4               # 研究 phase 4 领域
 ```
 
 ### `/gsd:validate-phase`
 
-Retroactively audit and fill Nyquist validation gaps.
+回顾性审计并填补 Nyquist 验证缺口。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号 |
 
 ```bash
-/gsd:validate-phase 2               # Audit test coverage for phase 2
+/gsd:validate-phase 2               # 审计 phase 2 的测试覆盖
 ```
 
 ---
 
-## Navigation Commands
+## 导航命令
 
 ### `/gsd:progress`
 
-Show status and next steps.
+显示状态和下一步。
 
 ```bash
-/gsd:progress                       # "Where am I? What's next?"
+/gsd:progress                       # "我在哪？下一步是什么？"
 ```
 
 ### `/gsd:resume-work`
 
-Restore full context from last session.
+从上次会话恢复完整上下文。
 
 ```bash
-/gsd:resume-work                    # After context reset or new session
+/gsd:resume-work                    # 在 context 重置或新会话后
 ```
 
 ### `/gsd:pause-work`
 
-Save context handoff when stopping mid-phase.
+在 phase 中途停止时保存上下文交接。
 
 ```bash
-/gsd:pause-work                     # Creates continue-here.md
+/gsd:pause-work                     # 创建 continue-here.md
 ```
 
 ### `/gsd:manager`
 
-Interactive command center for managing multiple phases from one terminal.
+交互式命令中心，从一个终端管理多个 phase。
 
-**Prerequisites:** `.planning/ROADMAP.md` exists
-**Behavior:**
-- Dashboard of all phases with visual status indicators
-- Recommends optimal next actions based on dependencies and progress
-- Dispatches work: discuss runs inline, plan/execute run as background agents
-- Designed for power users parallelizing work across phases from one terminal
+**前置条件：** `.planning/ROADMAP.md` 存在
+**行为：**
+- 所有 phase 的仪表板，含视觉状态指示器
+- 根据依赖和进度推荐最优下一步
+- 派发工作：discuss 内联运行，plan/execute 作为后台 agent 运行
+- 专为高级用户从一个终端并行化跨 phase 工作而设计
 
 ```bash
-/gsd:manager                        # Open command center dashboard
+/gsd:manager                        # 打开命令中心仪表板
 ```
 
 ---
 
 ### `/gsd:help`
 
-Show all commands and usage guide.
+显示所有命令和用法指南。
 
 ```bash
-/gsd:help                           # Quick reference
+/gsd:help                           # 快速参考
 ```
 
 ---
 
-## Utility Commands
+## 实用命令
 
 ### `/gsd:quick`
 
-Execute ad-hoc task with GSD guarantees.
+执行临时任务并享有 GSD 保证。
 
-| Flag | Description |
-|------|-------------|
-| `--full` | Enable plan checking (2 iterations) + post-execution verification |
-| `--discuss` | Lightweight pre-planning discussion |
-| `--research` | Spawn focused researcher before planning |
+| Flag | 描述 |
+|------|------|
+| `--full` | 启用计划检查（2 次迭代）+ 执行后验证 |
+| `--discuss` | 轻量级规划前讨论 |
+| `--research` | 在规划前生成聚焦的 researcher |
 
-Flags are composable.
+Flags 可组合使用。
 
 ```bash
-/gsd:quick                          # Basic quick task
-/gsd:quick --discuss --research     # Discussion + research + planning
-/gsd:quick --full                   # With plan checking and verification
-/gsd:quick --discuss --research --full  # All optional stages
+/gsd:quick                          # 基本快速任务
+/gsd:quick --discuss --research     # 讨论 + 研究 + 规划
+/gsd:quick --full                   # 含计划检查和验证
+/gsd:quick --discuss --research --full  # 所有可选阶段
 ```
 
 ### `/gsd:autonomous`
 
-Run all remaining phases autonomously.
+自主运行所有剩余 phase。
 
-| Flag | Description |
-|------|-------------|
-| `--from N` | Start from a specific phase number |
+| Flag | 描述 |
+|------|------|
+| `--from N` | 从特定 phase 编号开始 |
 
 ```bash
-/gsd:autonomous                     # Run all remaining phases
-/gsd:autonomous --from 3            # Start from phase 3
+/gsd:autonomous                     # 运行所有剩余 phase
+/gsd:autonomous --from 3            # 从 phase 3 开始
 ```
 
 ### `/gsd:do`
 
-Route freeform text to the right GSD command.
+将自由格式文本路由到正确的 GSD 命令。
 
 ```bash
-/gsd:do                             # Then describe what you want
+/gsd:do                             # 然后描述你想要什么
 ```
 
 ### `/gsd:note`
 
-Zero-friction idea capture — append, list, or promote notes to todos.
+零摩擦想法捕获 —— 追加、列出或将 note 提升为 todo。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `text` | No | Note text to capture (default: append mode) |
-| `list` | No | List all notes from project and global scopes |
-| `promote N` | No | Convert note N into a structured todo |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `text` | 否 | 要捕获的 note 文本（默认：追加模式） |
+| `list` | 否 | 列出项目和全局范围的所有 notes |
+| `promote N` | 否 | 将 note N 转换为结构化 todo |
 
-| Flag | Description |
-|------|-------------|
-| `--global` | Use global scope for note operations |
+| Flag | 描述 |
+|------|------|
+| `--global` | 对 note 操作使用全局范围 |
 
 ```bash
 /gsd:note "Consider caching strategy for API responses"
@@ -561,11 +561,11 @@ Zero-friction idea capture — append, list, or promote notes to todos.
 
 ### `/gsd:debug`
 
-Systematic debugging with persistent state.
+带持久化状态的系统化调试。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `description` | No | Description of the bug |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `description` | 否 | Bug 描述 |
 
 ```bash
 /gsd:debug "Login button not responding on mobile Safari"
@@ -573,11 +573,11 @@ Systematic debugging with persistent state.
 
 ### `/gsd:add-todo`
 
-Capture idea or task for later.
+捕获想法或任务以备后用。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `description` | No | Todo description |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `description` | 否 | Todo 描述 |
 
 ```bash
 /gsd:add-todo "Consider adding dark mode support"
@@ -585,7 +585,7 @@ Capture idea or task for later.
 
 ### `/gsd:check-todos`
 
-List pending todos and select one to work on.
+列出待处理的 todos 并选择一个进行处理。
 
 ```bash
 /gsd:check-todos
@@ -593,60 +593,60 @@ List pending todos and select one to work on.
 
 ### `/gsd:add-tests`
 
-Generate tests for a completed phase.
+为已完成的 phase 生成测试。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `N` | No | Phase number |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `N` | 否 | Phase 编号 |
 
 ```bash
-/gsd:add-tests 2                    # Generate tests for phase 2
+/gsd:add-tests 2                    # 为 phase 2 生成测试
 ```
 
 ### `/gsd:stats`
 
-Display project statistics.
+显示项目统计。
 
 ```bash
-/gsd:stats                          # Project metrics dashboard
+/gsd:stats                          # 项目指标仪表板
 ```
 
 ### `/gsd:profile-user`
 
-Generate a developer behavioral profile from Claude Code session analysis across 8 dimensions (communication style, decision patterns, debugging approach, UX preferences, vendor choices, frustration triggers, learning style, explanation depth). Produces artifacts that personalize Claude's responses.
+从 Claude Code 会话分析跨 8 个维度生成开发者行为画像（沟通风格、决策模式、调试方法、UX 偏好、技术选型、挫折触发点、学习风格、解释深度）。生成个性化 Claude 响应的工件。
 
-| Flag | Description |
-|------|-------------|
-| `--questionnaire` | Use interactive questionnaire instead of session analysis |
-| `--refresh` | Re-analyze sessions and regenerate profile |
+| Flag | 描述 |
+|------|------|
+| `--questionnaire` | 使用交互式问卷而非会话分析 |
+| `--refresh` | 重新分析会话并重新生成画像 |
 
-**Generated artifacts:**
-- `USER-PROFILE.md` — Full behavioral profile
-- `/gsd:dev-preferences` command — Load preferences in any session
-- `CLAUDE.md` profile section — Auto-discovered by Claude Code
+**生成的工件：**
+- `USER-PROFILE.md` —— 完整行为画像
+- `/gsd:dev-preferences` 命令 —— 在任何会话中加载偏好
+- `CLAUDE.md` 画像部分 —— 由 Claude Code 自动发现
 
 ```bash
-/gsd:profile-user                   # Analyze sessions and build profile
-/gsd:profile-user --questionnaire   # Interactive questionnaire fallback
-/gsd:profile-user --refresh         # Re-generate from fresh analysis
+/gsd:profile-user                   # 分析会话并构建画像
+/gsd:profile-user --questionnaire   # 交互式问卷回退
+/gsd:profile-user --refresh         # 从新分析重新生成
 ```
 
 ### `/gsd:health`
 
-Validate `.planning/` directory integrity.
+验证 `.planning/` 目录完整性。
 
-| Flag | Description |
-|------|-------------|
-| `--repair` | Auto-fix recoverable issues |
+| Flag | 描述 |
+|------|------|
+| `--repair` | 自动修复可恢复的问题 |
 
 ```bash
-/gsd:health                         # Check integrity
-/gsd:health --repair                # Check and fix
+/gsd:health                         # 检查完整性
+/gsd:health --repair                # 检查并修复
 ```
 
 ### `/gsd:cleanup`
 
-Archive accumulated phase directories from completed milestones.
+归档已完成 milestone 积累的 phase 目录。
 
 ```bash
 /gsd:cleanup
@@ -654,140 +654,140 @@ Archive accumulated phase directories from completed milestones.
 
 ---
 
-## Diagnostics Commands
+## 诊断命令
 
 ### `/gsd:forensics`
 
-Post-mortem investigation of failed or stuck GSD workflows.
+对失败或卡住的 GSD workflow 进行事后调查。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `description` | No | Problem description (prompted if omitted) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `description` | 否 | 问题描述（省略时提示输入） |
 
-**Prerequisites:** `.planning/` directory exists
-**Produces:** `.planning/forensics/report-{timestamp}.md`
+**前置条件：** `.planning/` 目录存在
+**产出：** `.planning/forensics/report-{timestamp}.md`
 
-**Investigation covers:**
-- Git history analysis (recent commits, stuck patterns, time gaps)
-- Artifact integrity (expected files for completed phases)
-- STATE.md anomalies and session history
-- Uncommitted work, conflicts, abandoned changes
-- At least 4 anomaly types checked (stuck loop, missing artifacts, abandoned work, crash/interruption)
-- GitHub issue creation offered if actionable findings exist
+**调查覆盖：**
+- Git 历史分析（近期 commit、卡住模式、时间间隔）
+- 工件完整性（已完成 phase 的预期文件）
+- STATE.md 异常和会话历史
+- 未提交的工作、冲突、放弃的更改
+- 至少检查 4 种异常类型（卡住循环、缺少工件、放弃的工作、崩溃/中断）
+- 如果存在可操作的发现，提供创建 GitHub issue
 
 ```bash
-/gsd:forensics                              # Interactive — prompted for problem
-/gsd:forensics "Phase 3 execution stalled"  # With problem description
+/gsd:forensics                              # 交互式 —— 提示输入问题
+/gsd:forensics "Phase 3 execution stalled"  # 带问题描述
 ```
 
 ---
 
-## Workstream Management
+## Workstream 管理
 
 ### `/gsd:workstreams`
 
-Manage parallel workstreams for concurrent work on different milestone areas.
+管理并行 workstream，用于在不同 milestone 领域并发工作。
 
-**Subcommands:**
+**子命令：**
 
-| Subcommand | Description |
-|------------|-------------|
-| `list` | List all workstreams with status (default if no subcommand) |
-| `create <name>` | Create a new workstream |
-| `status <name>` | Detailed status for one workstream |
-| `switch <name>` | Set active workstream |
-| `progress` | Progress summary across all workstreams |
-| `complete <name>` | Archive a completed workstream |
-| `resume <name>` | Resume work in a workstream |
+| 子命令 | 描述 |
+|--------|------|
+| `list` | 列出所有 workstream 及状态（无子命令时的默认行为） |
+| `create <name>` | 创建新 workstream |
+| `status <name>` | 单个 workstream 的详细状态 |
+| `switch <name>` | 设置活跃 workstream |
+| `progress` | 所有 workstream 的进度摘要 |
+| `complete <name>` | 归档已完成的 workstream |
+| `resume <name>` | 恢复 workstream 中的工作 |
 
-**Prerequisites:** Active GSD project
-**Produces:** Workstream directories under `.planning/`, state tracking per workstream
+**前置条件：** 活跃的 GSD 项目
+**产出：** `.planning/` 下的 workstream 目录，每个 workstream 的状态跟踪
 
 ```bash
-/gsd:workstreams                    # List all workstreams
-/gsd:workstreams create backend-api # Create new workstream
-/gsd:workstreams switch backend-api # Set active workstream
-/gsd:workstreams status backend-api # Detailed status
-/gsd:workstreams progress           # Cross-workstream progress overview
-/gsd:workstreams complete backend-api  # Archive completed workstream
-/gsd:workstreams resume backend-api    # Resume work in workstream
+/gsd:workstreams                    # 列出所有 workstreams
+/gsd:workstreams create backend-api # 创建新 workstream
+/gsd:workstreams switch backend-api # 设置活跃 workstream
+/gsd:workstreams status backend-api # 详细状态
+/gsd:workstreams progress           # 跨 workstream 进度概览
+/gsd:workstreams complete backend-api  # 归档已完成的 workstream
+/gsd:workstreams resume backend-api    # 恢复 workstream 中的工作
 ```
 
 ---
 
-## Configuration Commands
+## 配置命令
 
 ### `/gsd:settings`
 
-Interactive configuration of workflow toggles and model profile.
+交互式配置 workflow 开关和 model profile。
 
 ```bash
-/gsd:settings                       # Interactive config
+/gsd:settings                       # 交互式配置
 ```
 
 ### `/gsd:set-profile`
 
-Quick profile switch.
+快速 profile 切换。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `profile` | **Yes** | `quality`, `balanced`, `budget`, or `inherit` |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `profile` | **是** | `quality`、`balanced`、`budget` 或 `inherit` |
 
 ```bash
-/gsd:set-profile budget             # Switch to budget profile
-/gsd:set-profile quality            # Switch to quality profile
+/gsd:set-profile budget             # 切换到 budget profile
+/gsd:set-profile quality            # 切换到 quality profile
 ```
 
 ---
 
-## Brownfield Commands
+## Brownfield 命令
 
 ### `/gsd:map-codebase`
 
-Analyze existing codebase with parallel mapper agents.
+使用并行 mapper agent 分析现有代码库。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `area` | No | Scope mapping to a specific area |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `area` | 否 | 将映射范围限定到特定区域 |
 
 ```bash
-/gsd:map-codebase                   # Full codebase analysis
-/gsd:map-codebase auth              # Focus on auth area
+/gsd:map-codebase                   # 完整代码库分析
+/gsd:map-codebase auth              # 专注 auth 区域
 ```
 
 ---
 
-## Update Commands
+## 更新命令
 
 ### `/gsd:update`
 
-Update GSD with changelog preview.
+带 changelog 预览的 GSD 更新。
 
 ```bash
-/gsd:update                         # Check for updates and install
+/gsd:update                         # 检查更新并安装
 ```
 
 ### `/gsd:reapply-patches`
 
-Restore local modifications after a GSD update.
+在 GSD 更新后恢复本地修改。
 
 ```bash
-/gsd:reapply-patches                # Merge back local changes
+/gsd:reapply-patches                # 合并回本地更改
 ```
 
 ---
 
-## Fast & Inline Commands
+## 快速和内联命令
 
 ### `/gsd:fast`
 
-Execute a trivial task inline — no subagents, no planning overhead. For typo fixes, config changes, small refactors, forgotten commits.
+内联执行琐碎任务 —— 无 subagent、无规划开销。适用于拼写修复、配置更改、小重构、遗忘的 commit。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `task description` | No | What to do (prompted if omitted) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `task description` | 否 | 要做什么（省略时提示输入） |
 
-**Not a replacement for `/gsd:quick`** — use `/gsd:quick` for anything needing research, multi-step planning, or verification.
+**不是 `/gsd:quick` 的替代品** —— 对于需要研究、多步规划或验证的任务请使用 `/gsd:quick`。
 
 ```bash
 /gsd:fast "fix typo in README"
@@ -796,24 +796,24 @@ Execute a trivial task inline — no subagents, no planning overhead. For typo f
 
 ---
 
-## Code Quality Commands
+## 代码质量命令
 
 ### `/gsd:review`
 
-Cross-AI peer review of phase plans from external AI CLIs.
+来自外部 AI CLI 的跨 AI 同行审查。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `--phase N` | **Yes** | Phase number to review |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `--phase N` | **是** | 要审查的 phase 编号 |
 
-| Flag | Description |
-|------|-------------|
-| `--gemini` | Include Gemini CLI review |
-| `--claude` | Include Claude CLI review (separate session) |
-| `--codex` | Include Codex CLI review |
-| `--all` | Include all available CLIs |
+| Flag | 描述 |
+|------|------|
+| `--gemini` | 包含 Gemini CLI 审查 |
+| `--claude` | 包含 Claude CLI 审查（独立会话） |
+| `--codex` | 包含 Codex CLI 审查 |
+| `--all` | 包含所有可用的 CLI |
 
-**Produces:** `{phase}-REVIEWS.md` — consumable by `/gsd:plan-phase --reviews`
+**产出：** `{phase}-REVIEWS.md` —— 可由 `/gsd:plan-phase --reviews` 消费
 
 ```bash
 /gsd:review --phase 3 --all
@@ -824,27 +824,27 @@ Cross-AI peer review of phase plans from external AI CLIs.
 
 ### `/gsd:pr-branch`
 
-Create a clean PR branch by filtering out `.planning/` commits.
+通过过滤掉 `.planning/` commit 创建干净的 PR 分支。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `target branch` | No | Base branch (default: `main`) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `target branch` | 否 | 基础分支（默认：`main`） |
 
-**Purpose:** Reviewers see only code changes, not GSD planning artifacts.
+**目的：** 审查者只看到代码变更，而非 GSD 规划工件。
 
 ```bash
-/gsd:pr-branch                     # Filter against main
-/gsd:pr-branch develop             # Filter against develop
+/gsd:pr-branch                     # 针对 main 过滤
+/gsd:pr-branch develop             # 针对 develop 过滤
 ```
 
 ---
 
 ### `/gsd:audit-uat`
 
-Cross-phase audit of all outstanding UAT and verification items.
+跨 phase 审计所有未完成的 UAT 和验证项目。
 
-**Prerequisites:** At least one phase has been executed with UAT or verification
-**Produces:** Categorized audit report with human test plan
+**前置条件：** 至少有一个 phase 已执行并有 UAT 或验证
+**产出：** 分类审计报告含人工测试计划
 
 ```bash
 /gsd:audit-uat
@@ -852,17 +852,17 @@ Cross-phase audit of all outstanding UAT and verification items.
 
 ---
 
-## Backlog & Thread Commands
+## Backlog 和 Thread 命令
 
 ### `/gsd:add-backlog`
 
-Add an idea to the backlog parking lot using 999.x numbering.
+使用 999.x 编号将想法添加到 backlog 停车场。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `description` | **Yes** | Backlog item description |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `description` | **是** | Backlog 项目描述 |
 
-**999.x numbering** keeps backlog items outside the active phase sequence. Phase directories are created immediately so `/gsd:discuss-phase` and `/gsd:plan-phase` work on them.
+**999.x 编号** 将 backlog 项目保持在活跃 phase 序列之外。Phase 目录立即创建，以便 `/gsd:discuss-phase` 和 `/gsd:plan-phase` 可以处理它们。
 
 ```bash
 /gsd:add-backlog "GraphQL API layer"
@@ -873,9 +873,9 @@ Add an idea to the backlog parking lot using 999.x numbering.
 
 ### `/gsd:review-backlog`
 
-Review and promote backlog items to active milestone.
+审查并提升 backlog 项目到活跃 milestone。
 
-**Actions per item:** Promote (move to active sequence), Keep (leave in backlog), Remove (delete).
+**每个项目的操作：** 提升（移到活跃序列）、保留（留在 backlog）、移除（删除）。
 
 ```bash
 /gsd:review-backlog
@@ -885,16 +885,16 @@ Review and promote backlog items to active milestone.
 
 ### `/gsd:plant-seed`
 
-Capture a forward-looking idea with trigger conditions — surfaces automatically at the right milestone.
+捕获带触发条件的前瞻性想法 —— 在正确的 milestone 时自动浮现。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| `idea summary` | No | Seed description (prompted if omitted) |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| `idea summary` | 否 | Seed 描述（省略时提示输入） |
 
-Seeds solve context rot: instead of a one-liner in Deferred that nobody reads, a seed preserves the full WHY, WHEN to surface, and breadcrumbs to details.
+Seed 解决 context rot 问题：与其在 Deferred 中放一行没人看的文本，seed 保留完整的 WHY（原因）、WHEN to surface（何时浮现）和指向详情的线索。
 
-**Produces:** `.planning/seeds/SEED-NNN-slug.md`
-**Consumed by:** `/gsd:new-milestone` (scans seeds and presents matches)
+**产出：** `.planning/seeds/SEED-NNN-slug.md`
+**由谁消费：** `/gsd:new-milestone`（扫描 seeds 并展示匹配项）
 
 ```bash
 /gsd:plant-seed "Add real-time collaboration when WebSocket infra is in place"
@@ -904,29 +904,29 @@ Seeds solve context rot: instead of a one-liner in Deferred that nobody reads, a
 
 ### `/gsd:thread`
 
-Manage persistent context threads for cross-session work.
+管理跨会话工作的持久化 context thread。
 
-| Argument | Required | Description |
-|----------|----------|-------------|
-| (none) | — | List all threads |
-| `name` | — | Resume existing thread by name |
-| `description` | — | Create new thread |
+| 参数 | 必填 | 描述 |
+|------|------|------|
+| （无） | — | 列出所有 threads |
+| `name` | — | 按名称恢复已有 thread |
+| `description` | — | 创建新 thread |
 
-Threads are lightweight cross-session knowledge stores for work that spans multiple sessions but doesn't belong to any specific phase. Lighter weight than `/gsd:pause-work`.
+Thread 是轻量级的跨会话知识存储，适用于跨越多个会话但不属于任何特定 phase 的工作。比 `/gsd:pause-work` 更轻量。
 
 ```bash
-/gsd:thread                         # List all threads
-/gsd:thread fix-deploy-key-auth     # Resume thread
-/gsd:thread "Investigate TCP timeout in pasta service"  # Create new
+/gsd:thread                         # 列出所有 threads
+/gsd:thread fix-deploy-key-auth     # 恢复 thread
+/gsd:thread "Investigate TCP timeout in pasta service"  # 创建新 thread
 ```
 
 ---
 
-## Community Commands
+## 社区命令
 
 ### `/gsd:join-discord`
 
-Open Discord community invite.
+打开 Discord 社区邀请。
 
 ```bash
 /gsd:join-discord

@@ -1,175 +1,175 @@
-# State Template
+# State 模板
 
-Template for `.planning/STATE.md` — the project's living memory.
+用于 `.planning/STATE.md` 的模板 -- 项目的活跃记忆。
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
-# Project State
+# 项目状态
 
-## Project Reference
+## 项目参考
 
-See: .planning/PROJECT.md (updated [date])
+参见：.planning/PROJECT.md（更新于 [日期]）
 
-**Core value:** [One-liner from PROJECT.md Core Value section]
-**Current focus:** [Current phase name]
+**核心价值：** [来自 PROJECT.md 核心价值章节的一句话]
+**当前关注点：** [当前 phase 名称]
 
-## Current Position
+## 当前位置
 
-Phase: [X] of [Y] ([Phase name])
-Plan: [A] of [B] in current phase
-Status: [Ready to plan / Planning / Ready to execute / In progress / Phase complete]
-Last activity: [YYYY-MM-DD] — [What happened]
+Phase：[Y] 个中的第 [X] 个（[Phase 名称]）
+Plan：当前 phase 中 [B] 个中的第 [A] 个
+状态：[准备 planning / Planning / 准备执行 / 进行中 / Phase 完成]
+最后活动：[YYYY-MM-DD] -- [发生了什么]
 
-Progress: [░░░░░░░░░░] 0%
+进度：[░░░░░░░░░░] 0%
 
-## Performance Metrics
+## 性能指标
 
-**Velocity:**
-- Total plans completed: [N]
-- Average duration: [X] min
-- Total execution time: [X.X] hours
+**速度：**
+- 已完成的 plans 总数：[N]
+- 平均时长：[X] 分钟
+- 总执行时间：[X.X] 小时
 
-**By Phase:**
+**按 Phase：**
 
-| Phase | Plans | Total | Avg/Plan |
+| Phase | Plans | 总计 | 平均/Plan |
 |-------|-------|-------|----------|
 | - | - | - | - |
 
-**Recent Trend:**
-- Last 5 plans: [durations]
-- Trend: [Improving / Stable / Degrading]
+**近期趋势：**
+- 最近 5 个 plans：[时长]
+- 趋势：[改善 / 稳定 / 恶化]
 
-*Updated after each plan completion*
+*每次 plan 完成后更新*
 
-## Accumulated Context
+## 累积上下文
 
-### Decisions
+### 决策
 
-Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
+决策记录在 PROJECT.md 关键决策表中。
+影响当前工作的近期决策：
 
-- [Phase X]: [Decision summary]
-- [Phase Y]: [Decision summary]
+- [Phase X]：[决策摘要]
+- [Phase Y]：[决策摘要]
 
-### Pending Todos
+### 待处理 Todos
 
-[Pending ideas captured during sessions]
+[会话期间捕获的待处理想法]
 
-None yet.
+暂无。
 
-### Blockers/Concerns
+### 阻塞项/关注点
 
-[Issues that affect future work]
+[影响未来工作的问题]
 
-None yet.
+暂无。
 
-## Session Continuity
+## 会话连续性
 
-Last session: [YYYY-MM-DD HH:MM]
-Stopped at: [Description of last completed action]
-Resume file: [Path to .continue-here*.md if exists, otherwise "None"]
+最后会话：[YYYY-MM-DD HH:MM]
+停止于：[最后完成动作的描述]
+恢复文件：[.continue-here*.md 的路径，如不存在则为"无"]
 ```
 
 <purpose>
 
-STATE.md is the project's short-term memory spanning all phases and sessions.
+STATE.md 是跨越所有 phases 和会话的项目短期记忆。
 
-**Problem it solves:** Information is captured in summaries, issues, and decisions but not systematically consumed. Sessions start without context.
+**它解决的问题：** 信息被记录在 summaries、issues 和 decisions 中，但没有被系统性地消费。会话开始时缺乏上下文。
 
-**Solution:** A single, small file that's:
-- Read first in every workflow
-- Updated after every significant action
-- Contains digest of accumulated context
-- Enables instant session restoration
+**解决方案：** 一个单一的、小的文件，它：
+- 在每个 workflow 中首先被读取
+- 在每个重要操作后更新
+- 包含累积上下文的摘要
+- 支持即时会话恢复
 
 </purpose>
 
 <lifecycle>
 
-**Creation:** After ROADMAP.md is created (during init)
-- Reference PROJECT.md (read it for current context)
-- Initialize empty accumulated context sections
-- Set position to "Phase 1 ready to plan"
+**创建：** 在 ROADMAP.md 创建后（init 期间）
+- 引用 PROJECT.md（读取它以获取当前上下文）
+- 初始化空的累积上下文章节
+- 将位置设置为"Phase 1 准备 planning"
 
-**Reading:** First step of every workflow
-- progress: Present status to user
-- plan: Inform planning decisions
-- execute: Know current position
-- transition: Know what's complete
+**读取：** 每个 workflow 的第一步
+- progress：向用户展示当前状态
+- plan：为 planning 决策提供信息
+- execute：知道当前位置
+- transition：知道什么已完成
 
-**Writing:** After every significant action
-- execute: After SUMMARY.md created
-  - Update position (phase, plan, status)
-  - Note new decisions (detail in PROJECT.md)
-  - Add blockers/concerns
-- transition: After phase marked complete
-  - Update progress bar
-  - Clear resolved blockers
-  - Refresh Project Reference date
+**写入：** 每个重要操作后
+- execute：在 SUMMARY.md 创建后
+  - 更新位置（phase、plan、状态）
+  - 注意新决策（详细信息在 PROJECT.md 中）
+  - 添加阻塞项/关注点
+- transition：在 phase 标记完成后
+  - 更新进度条
+  - 清除已解决的阻塞项
+  - 刷新项目参考日期
 
 </lifecycle>
 
 <sections>
 
-### Project Reference
-Points to PROJECT.md for full context. Includes:
-- Core value (the ONE thing that matters)
-- Current focus (which phase)
-- Last update date (triggers re-read if stale)
+### 项目参考
+指向 PROJECT.md 以获取完整上下文。包括：
+- 核心价值（最重要的那件事）
+- 当前关注点（哪个 phase）
+- 最后更新日期（如过时则触发重新读取）
 
-Claude reads PROJECT.md directly for requirements, constraints, and decisions.
+Claude 直接读取 PROJECT.md 以获取需求、约束和决策。
 
-### Current Position
-Where we are right now:
-- Phase X of Y — which phase
-- Plan A of B — which plan within phase
-- Status — current state
-- Last activity — what happened most recently
-- Progress bar — visual indicator of overall completion
+### 当前位置
+我们现在在哪里：
+- Phase X of Y -- 哪个 phase
+- Plan A of B -- phase 中的哪个 plan
+- 状态 -- 当前状态
+- 最后活动 -- 最近发生了什么
+- 进度条 -- 整体完成的视觉指示
 
-Progress calculation: (completed plans) / (total plans across all phases) × 100%
+进度计算：（已完成的 plans）/（所有 phases 的总 plans）x 100%
 
-### Performance Metrics
-Track velocity to understand execution patterns:
-- Total plans completed
-- Average duration per plan
-- Per-phase breakdown
-- Recent trend (improving/stable/degrading)
+### 性能指标
+跟踪速度以理解执行模式：
+- 已完成的 plans 总数
+- 每个 plan 的平均时长
+- 按 phase 分解
+- 近期趋势（改善/稳定/恶化）
 
-Updated after each plan completion.
+每次 plan 完成后更新。
 
-### Accumulated Context
+### 累积上下文
 
-**Decisions:** Reference to PROJECT.md Key Decisions table, plus recent decisions summary for quick access. Full decision log lives in PROJECT.md.
+**决策：** 引用 PROJECT.md 关键决策表，加上近期决策摘要以便快速访问。完整的决策日志在 PROJECT.md 中。
 
-**Pending Todos:** Ideas captured during sessions.
-- Count of pending todos
-- Brief list if few, count if many
+**待处理 Todos：** 会话期间捕获的想法。
+- 待处理 todos 数量
+- 少量时简要列出，大量时仅显示数量
 
-**Blockers/Concerns:** From "Next Phase Readiness" sections
-- Issues that affect future work
-- Prefix with originating phase
-- Cleared when addressed
+**阻塞项/关注点：** 来自"下一 Phase 就绪"章节
+- 影响未来工作的问题
+- 以来源 phase 为前缀
+- 解决时清除
 
-### Session Continuity
-Enables instant resumption:
-- When was last session
-- What was last completed
-- Is there a .continue-here file to resume from
+### 会话连续性
+支持即时恢复：
+- 最后会话时间
+- 最后完成的内容
+- 是否有 .continue-here 文件可以恢复
 
 </sections>
 
 <size_constraint>
 
-Keep STATE.md under 100 lines.
+保持 STATE.md 在 100 行以下。
 
-It's a DIGEST, not an archive. If accumulated context grows too large:
-- Keep only 3-5 recent decisions in summary (full log in PROJECT.md)
-- Keep only active blockers, remove resolved ones
+它是摘要，不是档案。如果累积上下文增长过大：
+- 仅保留最近 3-5 个决策的摘要（完整日志在 PROJECT.md 中）
+- 仅保留活跃的阻塞项，移除已解决的
 
-The goal is "read once, know where we are" — if it's too long, that fails.
+目标是"读一次，知道我们在哪" -- 如果太长，就失败了。
 
 </size_constraint>

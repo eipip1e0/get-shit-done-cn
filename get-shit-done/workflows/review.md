@@ -1,17 +1,17 @@
 <purpose>
-Cross-AI peer review — invoke external AI CLIs to independently review phase plans.
-Each CLI gets the same prompt (PROJECT.md context, phase plans, requirements) and
-produces structured feedback. Results are combined into REVIEWS.md for the planner
+跨 AI 同行评审——调用外部 AI CLIs 独立审查 phase 计划。
+每个 CLI 获取相同的 prompt (PROJECT.md context, phase plans, requirements) and
+produces structured feedback. 结果合并到 REVIEWS.md for the planner
 to incorporate via --reviews flag.
 
-This implements adversarial review: different AI models catch different blind spots.
-A plan that survives review from 2-3 independent AI systems is more robust.
+这实现了对抗性评审：不同的 AI 模型捕获不同的盲点。
+经受 2-3 个独立 AI 系统评审的计划更加健壮。
 </purpose>
 
 <process>
 
 <step name="detect_clis">
-Check which AI CLIs are available on the system:
+检查系统上哪些 AI CLIs 可用：
 
 ```bash
 # Check each CLI
@@ -20,12 +20,12 @@ command -v claude >/dev/null 2>&1 && echo "claude:available" || echo "claude:mis
 command -v codex >/dev/null 2>&1 && echo "codex:available" || echo "codex:missing"
 ```
 
-Parse flags from `$ARGUMENTS`:
-- `--gemini` → include Gemini
-- `--claude` → include Claude
-- `--codex` → include Codex
-- `--all` → include all available
-- No flags → include all available
+从 `$ARGUMENTS` 解析标志：
+- `--gemini` → 包含 Gemini
+- `--claude` → 包含 Claude
+- `--codex` → 包含 Codex
+- `--all` → 包含所有可用的
+- 无标志 → 包含所有可用的
 
 If no CLIs are available:
 ```
@@ -39,11 +39,11 @@ Then run /gsd:review again.
 Exit.
 
 If only one CLI is the current runtime (e.g. running inside Claude), skip it for the review
-to ensure independence. At least one DIFFERENT CLI must be available.
+to ensure independence. 至少一个不同的 CLI 必须可用。
 </step>
 
 <step name="gather_context">
-Collect phase artifacts for the review prompt:
+为评审 prompt 收集 phase 产物：
 
 ```bash
 INIT=$(node "$HOME/.claude/get-shit-done/bin/gsd-tools.cjs" init phase-op "${PHASE_ARG}")
@@ -62,7 +62,7 @@ Then read:
 </step>
 
 <step name="build_prompt">
-Build a structured review prompt:
+构建结构化评审 prompt：
 
 ```markdown
 # Cross-AI Plan Review Request
@@ -114,7 +114,7 @@ Write to a temp file: `/tmp/gsd-review-prompt-{phase}.md`
 </step>
 
 <step name="invoke_reviewers">
-For each selected CLI, invoke in sequence (not parallel — avoid rate limits):
+对每个选定的 CLI，顺序调用（非并行——避免速率限制）：
 
 **Gemini:**
 ```bash
@@ -131,7 +131,7 @@ claude -p "$(cat /tmp/gsd-review-prompt-{phase}.md)" --no-input 2>/dev/null > /t
 codex exec --skip-git-repo-check "$(cat /tmp/gsd-review-prompt-{phase}.md)" 2>/dev/null > /tmp/gsd-review-codex-{phase}.md
 ```
 
-If a CLI fails, log the error and continue with remaining CLIs.
+如果 CLI 失败，记录错误并继续剩余 CLIs。
 
 Display progress:
 ```
@@ -145,7 +145,7 @@ Display progress:
 </step>
 
 <step name="write_reviews">
-Combine all review responses into `{phase_dir}/{padded_phase}-REVIEWS.md`:
+将所有评审响应合并到 `{phase_dir}/{padded_phase}-REVIEWS.md`:
 
 ```markdown
 ---
@@ -214,7 +214,7 @@ To incorporate feedback into planning:
   /gsd:plan-phase {N} --reviews
 ```
 
-Clean up temp files.
+清理临时文件。
 </step>
 
 </process>

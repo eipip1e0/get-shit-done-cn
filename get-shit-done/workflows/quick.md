@@ -177,7 +177,7 @@ Store `$QUICK_DIR` for use in orchestration.
 
 Skip this step entirely if NOT `$DISCUSS_MODE`.
 
-Display banner:
+展示 banner：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► DISCUSSING QUICK TASK
@@ -304,7 +304,7 @@ Report: `Context captured: ${QUICK_DIR}/${quick_id}-CONTEXT.md`
 
 Skip this step entirely if NOT `$RESEARCH_MODE`.
 
-Display banner:
+展示 banner：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► RESEARCHING QUICK TASK
@@ -426,7 +426,7 @@ If plan not found, error: "Planner failed to create ${quick_id}-PLAN.md"
 
 Skip this step entirely if NOT `$FULL_MODE`.
 
-Display banner:
+展示 banner：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► CHECKING PLAN
@@ -488,7 +488,7 @@ Track `iteration_count` (starts at 1 after initial plan + check).
 
 **If iteration_count < 2:**
 
-Display: `Sending back to planner for revision... (iteration ${N}/2)`
+展示： `Sending back to planner for revision... (iteration ${N}/2)`
 
 Revision prompt:
 
@@ -526,7 +526,7 @@ After planner returns → spawn checker again, increment iteration_count.
 
 **If iteration_count >= 2:**
 
-Display: `Max iterations reached. ${N} issues remain:` + issue list
+展示： `Max iterations reached. ${N} issues remain:` + issue list
 
 Offer: 1) Force proceed, 2) Abort
 
@@ -581,7 +581,7 @@ Note: For quick tasks producing multiple plans (rare), spawn executors in parall
 
 Skip this step entirely if NOT `$FULL_MODE`.
 
-Display banner:
+展示 banner：
 ```
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  GSD ► VERIFYING RESULTS
@@ -624,9 +624,9 @@ Store as `$VERIFICATION_STATUS`.
 
 ---
 
-**Step 7: Update STATE.md**
+**Step 7: 更新 STATE.md**
 
-Update STATE.md with quick task completion record.
+更新 STATE.md with quick task completion record.
 
 **7a. Check if "Quick Tasks Completed" section exists:**
 

@@ -1,185 +1,185 @@
-# Multi-Project Workspaces (`/gsd:new-workspace`)
+# 多项目工作区（`/gsd:new-workspace`）
 
-**Issue:** #1241
-**Date:** 2026-03-20
-**Status:** Approved
+**Issue：** #1241
+**日期：** 2026-03-20
+**状态：** 已批准
 
-## Problem
+## 问题
 
-GSD is tied to one `.planning/` directory per working directory. Users with multiple independent projects (monorepo-style setups with 20+ child repos) or users needing feature branch isolation in the same repo cannot run parallel GSD sessions without manual cloning and state management.
+GSD 绑定到每个工作目录下的一个 `.planning/` 目录。拥有多个独立项目（monorepo 风格的 20+ 子仓库）的用户，或在同一仓库中需要功能分支隔离的用户，无法在没有手动克隆和状态管理的情况下并行运行 GSD 会话。
 
-## Solution
+## 解决方案
 
-Three new commands that create, list, and remove **physical workspace directories** — each containing repo copies (git worktrees or clones) and an independent `.planning/` directory.
+三个新命令，用于创建、列出和删除**物理工作区目录**——每个目录包含仓库副本（git worktree 或克隆）和独立的 `.planning/` 目录。
 
-This covers two use cases:
-- **Multi-repo orchestration (A):** Workspace spanning multiple repos from a parent directory
-- **Feature branch isolation (B):** Workspace containing a worktree of the current repo (special case of A where `--repos .`)
+这覆盖两种用例：
+- **多仓库编排（A）：** 工作区跨越父目录下的多个仓库
+- **功能分支隔离（B）：** 工作区包含当前仓库的 worktree（A 的特殊情况，其中 `--repos .`）
 
-## Commands
+## 命令
 
 ### `/gsd:new-workspace`
 
-Creates a workspace directory with repo copies and its own `.planning/`.
+创建包含仓库副本和独立 `.planning/` 的工作区目录。
 
 ```
 /gsd:new-workspace --name feature-b --repos hr-ui,ZeymoAPI --path ~/workspaces/feature-b
-/gsd:new-workspace --name feature-b --repos . --strategy worktree   # same-repo isolation
+/gsd:new-workspace --name feature-b --repos . --strategy worktree   # 同仓库隔离
 ```
 
-**Arguments:**
+**参数：**
 
-| Flag | Required | Default | Description |
-|------|----------|---------|-------------|
-| `--name` | Yes | — | Workspace name |
-| `--repos` | No | Interactive selection | Comma-separated repo paths or names |
-| `--path` | No | `~/gsd-workspaces/<name>` | Target directory |
-| `--strategy` | No | `worktree` | `worktree` (lightweight, shared .git) or `clone` (fully independent) |
-| `--branch` | No | `workspace/<name>` | Branch to checkout |
-| `--auto` | No | false | Skip interactive questions, use defaults |
+| 标志 | 必需 | 默认值 | 描述 |
+|------|------|--------|------|
+| `--name` | 是 | — | 工作区名称 |
+| `--repos` | 否 | 交互选择 | 逗号分隔的仓库路径或名称 |
+| `--path` | 否 | `~/gsd-workspaces/<name>` | 目标目录 |
+| `--strategy` | 否 | `worktree` | `worktree`（轻量级，共享 .git）或 `clone`（完全独立） |
+| `--branch` | 否 | `workspace/<name>` | 要检出的分支 |
+| `--auto` | 否 | false | 跳过交互问题，使用默认值 |
 
 ### `/gsd:list-workspaces`
 
-Scans `~/gsd-workspaces/*/WORKSPACE.md` for workspace manifests. Displays table with name, path, repo count, GSD status (has PROJECT.md, current phase).
+扫描 `~/gsd-workspaces/*/WORKSPACE.md` 以查找工作区清单。显示包含名称、路径、仓库数、GSD 状态（是否有 PROJECT.md、当前阶段）的表格。
 
 ### `/gsd:remove-workspace`
 
-Removes a workspace directory after confirmation. For worktree strategy, runs `git worktree remove` for each member repo first. Refuses if any repo has uncommitted changes.
+确认后删除工作区目录。对于 worktree 策略，首先为每个成员仓库运行 `git worktree remove`。如果任何仓库有未提交的更改则拒绝删除。
 
-## Directory Structure
+## 目录结构
 
 ```
-~/gsd-workspaces/feature-b/          # workspace root
-├── WORKSPACE.md                      # manifest
-├── .planning/                        # independent GSD planning directory
-│   ├── PROJECT.md                    # (if user ran /gsd:new-project)
+~/gsd-workspaces/feature-b/          # 工作区根目录
+├── WORKSPACE.md                      # 清单
+├── .planning/                        # 独立的 GSD 规划目录
+│   ├── PROJECT.md                    #（如果用户运行了 /gsd:new-project）
 │   ├── STATE.md
 │   └── config.json
-├── hr-ui/                            # git worktree of source repo
-│   └── (repo contents on workspace/feature-b branch)
-└── ZeymoAPI/                         # git worktree of source repo
-    └── (repo contents on workspace/feature-b branch)
+├── hr-ui/                            # 源仓库的 git worktree
+│   └──（workspace/feature-b 分支上的仓库内容）
+└── ZeymoAPI/                         # 源仓库的 git worktree
+    └──（workspace/feature-b 分支上的仓库内容）
 ```
 
-Key properties:
-- `.planning/` is at the workspace root, not inside any individual repo
-- Each repo is a peer directory under the workspace root
-- `WORKSPACE.md` is the only GSD-specific file at the root (besides `.planning/`)
-- For `--strategy clone`, same structure but repos are full clones
+关键属性：
+- `.planning/` 位于工作区根目录，不在任何单个仓库内
+- 每个仓库是工作区根目录下的同级目录
+- `WORKSPACE.md` 是根目录下唯一的 GSD 特定文件（除了 `.planning/`）
+- 对于 `--strategy clone`，结构相同，但仓库是完整克隆
 
-## WORKSPACE.md Format
+## WORKSPACE.md 格式
 
 ```markdown
-# Workspace: feature-b
+# 工作区：feature-b
 
-Created: 2026-03-20
-Strategy: worktree
+创建时间：2026-03-20
+策略：worktree
 
-## Member Repos
+## 成员仓库
 
-| Repo | Source | Branch | Strategy |
-|------|--------|--------|----------|
+| 仓库 | 来源 | 分支 | 策略 |
+|------|------|------|------|
 | hr-ui | /root/source/repos/hr-ui | workspace/feature-b | worktree |
 | ZeymoAPI | /root/source/repos/ZeymoAPI | workspace/feature-b | worktree |
 
-## Notes
+## 备注
 
-[User can add context about what this workspace is for]
+[用户可以添加关于此工作区用途的上下文]
 ```
 
-## Workflow
+## 工作流
 
-### `/gsd:new-workspace` Workflow Steps
+### `/gsd:new-workspace` 工作流步骤
 
-1. **Setup** — Call `init new-workspace`, parse JSON context
-2. **Gather inputs** — If `--name`/`--repos`/`--path` not provided, ask interactively. For repos, show child `.git` directories in cwd as options
-3. **Validate** — Target path doesn't exist (or is empty). Source repos exist and are git repos
-4. **Create workspace directory** — `mkdir -p <path>`
-5. **Copy repos** — For each repo:
-   - Worktree: `git worktree add <workspace>/<repo-name> -b workspace/<name>`
-   - Clone: `git clone <source> <workspace>/<repo-name>`
-6. **Write WORKSPACE.md** — Manifest with source paths, strategy, branch
-7. **Initialize .planning/** — `mkdir -p <workspace>/.planning`
-8. **Offer /gsd:new-project** — Ask if user wants to run project initialization in the new workspace
-9. **Commit** — If commit_docs enabled, atomic commit of WORKSPACE.md
-10. **Done** — Print workspace path and next steps
+1. **设置** — 调用 `init new-workspace`，解析 JSON 上下文
+2. **收集输入** — 如果未提供 `--name`/`--repos`/`--path`，交互式询问。对于仓库，显示 cwd 中的子 `.git` 目录作为选项
+3. **验证** — 目标路径不存在（或为空）。源仓库存在且为 git 仓库
+4. **创建工作区目录** — `mkdir -p <path>`
+5. **复制仓库** — 对于每个仓库：
+   - Worktree：`git worktree add <workspace>/<repo-name> -b workspace/<name>`
+   - Clone：`git clone <source> <workspace>/<repo-name>`
+6. **写入 WORKSPACE.md** — 包含源路径、策略、分支的清单
+7. **初始化 .planning/** — `mkdir -p <workspace>/.planning`
+8. **提供 /gsd:new-project** — 询问用户是否要在新工作区中运行项目初始化
+9. **提交** — 如果启用了 commit_docs，原子提交 WORKSPACE.md
+10. **完成** — 打印工作区路径和后续步骤
 
-### Init Function (`cmdInitNewWorkspace`)
+### 初始化函数（`cmdInitNewWorkspace`）
 
-Detects:
-- Child git repos in cwd (for interactive repo selection)
-- Whether target path already exists
-- Whether source repos have uncommitted changes
-- Whether `git worktree` is available
-- Default workspace base dir (`~/gsd-workspaces/`)
+检测：
+- cwd 中的子 git 仓库（用于交互式仓库选择）
+- 目标路径是否已存在
+- 源仓库是否有未提交的更改
+- `git worktree` 是否可用
+- 默认工作区基础目录（`~/gsd-workspaces/`）
 
-Returns JSON with flags for workflow gating.
+返回包含工作流门控标志的 JSON。
 
-## Error Handling
+## 错误处理
 
-### Validation Errors (Block Creation)
+### 验证错误（阻止创建）
 
-- **Target path exists and is non-empty** — Error with suggestion to pick a different name/path
-- **Source repo path doesn't exist or isn't a git repo** — Error listing which repos failed
-- **`git worktree add` fails** (e.g., branch exists) — Fall back to `workspace/<name>-<timestamp>` branch, or error if that also fails
+- **目标路径存在且非空** — 报错并建议选择不同的名称/路径
+- **源仓库路径不存在或不是 git 仓库** — 列出失败仓库的错误
+- **`git worktree add` 失败**（如分支已存在）— 回退到 `workspace/<name>-<timestamp>` 分支，或再次失败时报错
 
-### Graceful Handling
+### 优雅处理
 
-- **Source repo has uncommitted changes** — Warn but allow (worktrees checkout the branch fresh, don't copy working directory state)
-- **Partial failure in multi-repo workspace** — Create workspace with repos that succeeded, report failures, write partial WORKSPACE.md
-- **`--repos .` (current repo, case B)** — Detect repo name from directory name or git remote, use as subdirectory name
+- **源仓库有未提交的更改** — 警告但允许（worktree 是全新检出分支，不复制工作目录状态）
+- **多仓库工作区部分失败** — 用成功的仓库创建工作区，报告失败，写入部分 WORKSPACE.md
+- **`--repos .`（当前仓库，情况 B）** — 从目录名或 git remote 检测仓库名称，用作子目录名
 
-### Remove-Workspace Safety
+### 删除工作区安全
 
-- **Uncommitted changes in workspace repos** — Refuse removal, print which repos have changes
-- **Worktree removal fails** (e.g., source repo deleted) — Warn and continue with directory cleanup
-- **Confirmation** — Require explicit confirmation with workspace name typed out
+- **工作区仓库有未提交的更改** — 拒绝删除，打印哪些仓库有更改
+- **worktree 删除失败**（如源仓库已删除）— 警告并继续目录清理
+- **确认** — 需要显式输入工作区名称确认
 
-### List-Workspaces Edge Cases
+### 列出工作区边界情况
 
-- **`~/gsd-workspaces/` doesn't exist** — "No workspaces found"
-- **WORKSPACE.md exists but repos inside are gone** — Show workspace, mark repos as missing
+- **`~/gsd-workspaces/` 不存在** — "未找到工作区"
+- **WORKSPACE.md 存在但内部仓库已消失** — 显示工作区，将仓库标记为缺失
 
-## Testing
+## 测试
 
-### Unit Tests (`tests/workspace.test.cjs`)
+### 单元测试（`tests/workspace.test.cjs`）
 
-1. `cmdInitNewWorkspace` returns correct JSON — detects child git repos, validates target path, detects git worktree availability
-2. WORKSPACE.md generation — correct format with repo table, strategy, date
-3. Repo discovery — identifies `.git` directories in cwd children, skips non-git directories and files
-4. Validation — rejects existing non-empty target paths, rejects non-git source paths
+1. `cmdInitNewWorkspace` 返回正确的 JSON — 检测子 git 仓库、验证目标路径、检测 git worktree 可用性
+2. WORKSPACE.md 生成 — 正确格式的仓库表格、策略、日期
+3. 仓库发现 — 识别 cwd 子目录中的 `.git` 目录，跳过非 git 目录和文件
+4. 验证 — 拒绝已存在的非空目标路径，拒绝非 git 源路径
 
-### Integration Tests (same file)
+### 集成测试（同一文件）
 
-5. Worktree creation — creates workspace, verifies repo directories are valid git worktrees
-6. Clone creation — creates workspace, verifies repos are independent clones
-7. List workspaces — creates two workspaces, verifies list output includes both
-8. Remove workspace — creates workspace with worktrees, removes it, verifies cleanup
-9. Partial failure — one valid repo + one invalid path, workspace created with valid repo only
+5. Worktree 创建 — 创建工作区，验证仓库目录是有效的 git worktree
+6. Clone 创建 — 创建工作区，验证仓库是独立克隆
+7. 列出工作区 — 创建两个工作区，验证列表输出包含两者
+8. 删除工作区 — 创建带有 worktree 的工作区，删除它，验证清理完成
+9. 部分失败 — 一个有效仓库 + 一个无效路径，仅用有效仓库创建工作区
 
-All tests use temp directories and clean up after themselves. Follow existing `node:test` + `node:assert` patterns.
+所有测试使用临时目录并在完成后自行清理。遵循现有的 `node:test` + `node:assert` 模式。
 
-## Implementation Files
+## 实现文件
 
-| Component | Path |
-|-----------|------|
-| Command: new-workspace | `commands/gsd/new-workspace.md` |
-| Command: list-workspaces | `commands/gsd/list-workspaces.md` |
-| Command: remove-workspace | `commands/gsd/remove-workspace.md` |
-| Workflow: new-workspace | `get-shit-done/workflows/new-workspace.md` |
-| Workflow: list-workspaces | `get-shit-done/workflows/list-workspaces.md` |
-| Workflow: remove-workspace | `get-shit-done/workflows/remove-workspace.md` |
-| Init function | `get-shit-done/bin/lib/init.cjs` (add `cmdInitNewWorkspace`, `cmdInitListWorkspaces`, `cmdInitRemoveWorkspace`) |
-| Routing | `get-shit-done/bin/gsd-tools.cjs` (add cases to init switch) |
-| Tests | `tests/workspace.test.cjs` |
+| 组件 | 路径 |
+|------|------|
+| 命令：new-workspace | `commands/gsd/new-workspace.md` |
+| 命令：list-workspaces | `commands/gsd/list-workspaces.md` |
+| 命令：remove-workspace | `commands/gsd/remove-workspace.md` |
+| 工作流：new-workspace | `get-shit-done/workflows/new-workspace.md` |
+| 工作流：list-workspaces | `get-shit-done/workflows/list-workspaces.md` |
+| 工作流：remove-workspace | `get-shit-done/workflows/remove-workspace.md` |
+| 初始化函数 | `get-shit-done/bin/lib/init.cjs`（添加 `cmdInitNewWorkspace`、`cmdInitListWorkspaces`、`cmdInitRemoveWorkspace`） |
+| 路由 | `get-shit-done/bin/gsd-tools.cjs`（在 init switch 中添加 case） |
+| 测试 | `tests/workspace.test.cjs` |
 
-## Design Decisions
+## 设计决策
 
-| Decision | Rationale |
-|----------|-----------|
-| Physical directories over logical registry | Filesystem is source of truth — matches GSD's existing cwd-based detection pattern |
-| Worktree as default strategy | Lightweight (shared .git objects), fast to create, easy to clean up |
-| `.planning/` at workspace root | Gives full isolation from individual repo planning. Each workspace is an independent GSD project |
-| No central registry | Avoids state drift. `list-workspaces` scans the filesystem directly |
-| Case B as special case of A | `--repos .` reuses the same machinery, no special feature-branch code needed |
-| Default path `~/gsd-workspaces/<name>` | Predictable location for `list-workspaces` to scan, keeps workspaces out of source repos |
+| 决策 | 理由 |
+|------|------|
+| 物理目录而非逻辑注册表 | 文件系统是数据源——匹配 GSD 现有的基于 cwd 的检测模式 |
+| Worktree 作为默认策略 | 轻量级（共享 .git 对象），快速创建，易于清理 |
+| `.planning/` 位于工作区根目录 | 与单个仓库规划完全隔离。每个工作区是独立的 GSD 项目 |
+| 无中央注册表 | 避免状态漂移。`list-workspaces` 直接扫描文件系统 |
+| 情况 B 作为 A 的特殊情况 | `--repos .` 复用相同机制，无需特殊的功能分支代码 |
+| 默认路径 `~/gsd-workspaces/<name>` | 为 `list-workspaces` 扫描提供可预测的位置，将工作区置于源仓库之外 |

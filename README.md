@@ -2,11 +2,11 @@
 
 # GET SHIT DONE
 
-**English** · [Português](README.pt-BR.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja-JP.md) · [한국어](README.ko-KR.md)
+[English](README.md) · [Português](README.pt-BR.md) · **简体中文** · [日本語](README.ja-JP.md)
 
-**A light-weight and powerful meta-prompting, context engineering and spec-driven development system for Claude Code, OpenCode, Gemini CLI, Codex, Copilot, Cursor, Windsurf, and Antigravity.**
+**一个轻量但强大的元提示、上下文工程与规格驱动开发系统，适用于 Claude Code、OpenCode、Gemini CLI、Codex、Copilot、Cursor 和 Antigravity。**
 
-**Solves context rot — the quality degradation that happens as Claude fills its context window.**
+**它解决的是 context rot：随着 Claude 的上下文窗口被填满，输出质量逐步劣化的问题。**
 
 [![npm version](https://img.shields.io/npm/v/get-shit-done-cc?style=for-the-badge&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/get-shit-done-cc)
 [![npm downloads](https://img.shields.io/npm/dm/get-shit-done-cc?style=for-the-badge&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/get-shit-done-cc)
@@ -23,7 +23,7 @@
 npx get-shit-done-cc@latest
 ```
 
-**Works on Mac, Windows, and Linux.**
+**支持 Mac、Windows 和 Linux。**
 
 <br>
 
@@ -31,126 +31,121 @@ npx get-shit-done-cc@latest
 
 <br>
 
-*"If you know clearly what you want, this WILL build it for you. No bs."*
+*"只要你清楚自己想要什么，它就真的能给你做出来。不扯淡。"*
 
-*"I've done SpecKit, OpenSpec and Taskmaster — this has produced the best results for me."*
+*"我试过 SpecKit、OpenSpec 和 Taskmaster，这套东西目前给我的结果最好。"*
 
-*"By far the most powerful addition to my Claude Code. Nothing over-engineered. Literally just gets shit done."*
+*"这是我给 Claude Code 加过最强的增强。没有过度设计，是真的把事做完。"*
 
 <br>
 
-**Trusted by engineers at Amazon, Google, Shopify, and Webflow.**
+**已被 Amazon、Google、Shopify 和 Webflow 的工程师采用。**
 
-[Why I Built This](#why-i-built-this) · [How It Works](#how-it-works) · [Commands](#commands) · [Why It Works](#why-it-works) · [User Guide](docs/USER-GUIDE.md)
+[我为什么做这个](#我为什么做这个) · [它是怎么工作的](#它是怎么工作的) · [命令](#命令) · [为什么它有效](#为什么它有效) · [用户指南](docs/USER-GUIDE.md)
 
 </div>
 
 ---
 
-## Why I Built This
+## 我为什么做这个
 
-I'm a solo developer. I don't write code — Claude Code does.
+我是独立开发者。我不写代码，Claude Code 写。
 
-Other spec-driven development tools exist; BMAD, Speckit... But they all seem to make things way more complicated than they need to be (sprint ceremonies, story points, stakeholder syncs, retrospectives, Jira workflows) or lack real big picture understanding of what you're building. I'm not a 50-person software company. I don't want to play enterprise theater. I'm just a creative person trying to build great things that work.
+市面上已经有其他规格驱动开发工具，比如 BMAD、Speckit……但它们要么把事情搞得比必要的复杂得多了些（冲刺仪式、故事点、利益相关方同步、复盘、Jira 流程），要么根本缺少对你到底在构建什么的整体理解。我不是一家 50 人的软件公司。我不想演企业流程。我只是个想把好东西真正做出来的创作者。
 
-So I built GSD. The complexity is in the system, not in your workflow. Behind the scenes: context engineering, XML prompt formatting, subagent orchestration, state management. What you see: a few commands that just work.
+所以我做了 GSD。复杂性在系统内部，不在你的工作流里。幕后是上下文工程、XML 提示格式、子代理编排、状态管理；你看到的是几个真能工作的命令。
 
-The system gives Claude everything it needs to do the work *and* verify it. I trust the workflow. It just does a good job.
+这套系统会把 Claude 完成工作 *以及* 验证结果所需的一切上下文都准备好。我信任这个工作流，因为它确实能把事情做好。
 
-That's what this is. No enterprise roleplay bullshit. Just an incredibly effective system for building cool stuff consistently using Claude Code.
+这就是它。没有企业角色扮演式的废话，只有一套非常有效、能让你持续用 Claude Code 构建酷东西的系统。
 
 — **TÂCHES**
 
 ---
 
-Vibecoding has a bad reputation. You describe what you want, AI generates code, and you get inconsistent garbage that falls apart at scale.
+Vibecoding 的名声不算好。你描述需求，AI 生成代码，结果往往是质量不稳定、规模一上来就散架的垃圾。
 
-GSD fixes that. It's the context engineering layer that makes Claude Code reliable. Describe your idea, let the system extract everything it needs to know, and let Claude Code get to work.
-
----
-
-## Who This Is For
-
-People who want to describe what they want and have it built correctly — without pretending they're running a 50-person engineering org.
+GSD 解决的就是这个问题。它是让 Claude Code 变得可靠的上下文工程层。你只要描述想法，系统会自动提取它需要知道的一切，然后让 Claude Code 去干活。
 
 ---
 
-## Getting Started
+## 适合谁用
+
+适合那些想把自己的需求说明白，然后让系统正确构建出来的人，而不是假装自己在运营一个 50 人工程组织的人。
+
+---
+
+## 快速开始
 
 ```bash
 npx get-shit-done-cc@latest
 ```
 
-The installer prompts you to choose:
-1. **Runtime** — Claude Code, OpenCode, Gemini, Codex, Copilot, Cursor, Windsurf, Antigravity, or all (interactive multi-select — pick multiple runtimes in a single install session)
-2. **Location** — Global (all projects) or local (current project only)
+安装器会提示你选择：
+1. **运行时**：Claude Code、OpenCode、Gemini、Codex、Copilot、Cursor、Antigravity，或全部
+2. **安装位置**：全局（所有项目）或本地（仅当前项目）
 
-Verify with:
-- Claude Code / Gemini: `/gsd:help`
-- OpenCode: `/gsd-help`
-- Codex: `$gsd-help`
-- Copilot: `/gsd:help`
-- Antigravity: `/gsd:help`
+安装后可这样验证：
+- Claude Code / Gemini：`/gsd:help`
+- OpenCode：`/gsd-help`
+- Codex：`$gsd-help`
+- Copilot：`/gsd:help`
+- Antigravity：`/gsd:help`
 
 > [!NOTE]
-> Codex installation uses skills (`skills/gsd-*/SKILL.md`) rather than custom prompts.
+> Codex 安装走的是 skill 机制（`skills/gsd-*/SKILL.md`），不是自定义 prompt。
 
-### Staying Updated
+### 保持更新
 
-GSD evolves fast. Update periodically:
+GSD 迭代很快，建议定期更新：
 
 ```bash
 npx get-shit-done-cc@latest
 ```
 
 <details>
-<summary><strong>Non-interactive Install (Docker, CI, Scripts)</strong></summary>
+<summary><strong>非交互式安装（Docker、CI、脚本）</strong></summary>
 
 ```bash
 # Claude Code
-npx get-shit-done-cc --claude --global   # Install to ~/.claude/
-npx get-shit-done-cc --claude --local    # Install to ./.claude/
+npx get-shit-done-cc --claude --global   # 安装到 ~/.claude/
+npx get-shit-done-cc --claude --local    # 安装到 ./.claude/
 
-# OpenCode (open source, free models)
-npx get-shit-done-cc --opencode --global # Install to ~/.config/opencode/
+# OpenCode（开源，可用免费模型）
+npx get-shit-done-cc --opencode --global # 安装到 ~/.config/opencode/
 
 # Gemini CLI
-npx get-shit-done-cc --gemini --global   # Install to ~/.gemini/
+npx get-shit-done-cc --gemini --global   # 安装到 ~/.gemini/
 
-# Codex (skills-first)
-npx get-shit-done-cc --codex --global    # Install to ~/.codex/
-npx get-shit-done-cc --codex --local     # Install to ./.codex/
+# Codex（以 skills 为主）
+npx get-shit-done-cc --codex --global    # 安装到 ~/.codex/
+npx get-shit-done-cc --codex --local     # 安装到 ./.codex/
 
-# Copilot (GitHub Copilot CLI)
-npx get-shit-done-cc --copilot --global  # Install to ~/.github/
-npx get-shit-done-cc --copilot --local   # Install to ./.github/
+# Copilot（GitHub Copilot CLI）
+npx get-shit-done-cc --copilot --global  # 安装到 ~/.github/
+npx get-shit-done-cc --copilot --local   # 安装到 ./.github/
 
 # Cursor CLI
-npx get-shit-done-cc --cursor --global      # Install to ~/.cursor/
-npx get-shit-done-cc --cursor --local       # Install to ./.cursor/
+npx get-shit-done-cc --cursor --global   # 安装到 ~/.cursor/
+npx get-shit-done-cc --cursor --local    # 安装到 ./.cursor/
 
-# Windsurf (Codeium, VS Code-based)
-npx get-shit-done-cc --windsurf --global    # Install to ~/.windsurf/
-npx get-shit-done-cc --windsurf --local     # Install to ./.windsurf/
+# Antigravity（Google，以 skills 为主，基于 Gemini）
+npx get-shit-done-cc --antigravity --global # 安装到 ~/.gemini/antigravity/
+npx get-shit-done-cc --antigravity --local  # 安装到 ./.agent/
 
-# Antigravity (Google, skills-first, Gemini-based)
-npx get-shit-done-cc --antigravity --global # Install to ~/.gemini/antigravity/
-npx get-shit-done-cc --antigravity --local  # Install to ./.agent/
-
-# All runtimes
-npx get-shit-done-cc --all --global      # Install to all directories
+# 所有运行时
+npx get-shit-done-cc --all --global      # 安装到所有目录
 ```
 
-Use `--global` (`-g`) or `--local` (`-l`) to skip the location prompt.
-Use `--claude`, `--opencode`, `--gemini`, `--codex`, `--copilot`, `--cursor`, `--windsurf`, `--antigravity`, or `--all` to skip the runtime prompt.
-Use `--sdk` to also install the GSD SDK CLI (`gsd-sdk`) for headless autonomous execution.
+使用 `--global`（`-g`）或 `--local`（`-l`）可以跳过安装位置提示。
+使用 `--claude`、`--opencode`、`--gemini`、`--codex`、`--copilot`、`--cursor`、`--antigravity` 或 `--all` 可以跳过运行时提示。
 
 </details>
 
 <details>
-<summary><strong>Development Installation</strong></summary>
+<summary><strong>开发安装</strong></summary>
 
-Clone the repository and run the installer locally:
+克隆仓库并在本地运行安装器：
 
 ```bash
 git clone https://github.com/gsd-build/get-shit-done.git
@@ -158,25 +153,25 @@ cd get-shit-done
 node bin/install.js --claude --local
 ```
 
-Installs to `./.claude/` for testing modifications before contributing.
+这样会安装到 `./.claude/`，方便你在贡献代码前测试自己的改动。
 
 </details>
 
-### Recommended: Skip Permissions Mode
+### 推荐：跳过权限确认模式
 
-GSD is designed for frictionless automation. Run Claude Code with:
+GSD 的设计目标是无摩擦自动化。运行 Claude Code 时建议使用：
 
 ```bash
 claude --dangerously-skip-permissions
 ```
 
 > [!TIP]
-> This is how GSD is intended to be used — stopping to approve `date` and `git commit` 50 times defeats the purpose.
+> 这才是 GSD 的预期用法。连 `date` 和 `git commit` 都要来回确认 50 次，整个体验就废了。
 
 <details>
-<summary><strong>Alternative: Granular Permissions</strong></summary>
+<summary><strong>替代方案：细粒度权限</strong></summary>
 
-If you prefer not to use that flag, add this to your project's `.claude/settings.json`:
+如果你不想使用这个 flag，可以在项目的 `.claude/settings.json` 中加入：
 
 ```json
 {
@@ -208,239 +203,235 @@ If you prefer not to use that flag, add this to your project's `.claude/settings
 
 ---
 
-## How It Works
+## 它是怎么工作的
 
-> **Already have code?** Run `/gsd:map-codebase` first. It spawns parallel agents to analyze your stack, architecture, conventions, and concerns. Then `/gsd:new-project` knows your codebase — questions focus on what you're adding, and planning automatically loads your patterns.
+> **已经有现成代码库？** 先运行 `/gsd:map-codebase`。它会并行拉起多个代理分析你的技术栈、架构、约定和风险点。之后 `/gsd:new-project` 就会真正“理解”你的代码库，提问会聚焦在你打算新增的部分，规划时也会自动加载你的现有模式。
 
-### 1. Initialize Project
+### 1. 初始化项目
 
 ```
 /gsd:new-project
 ```
 
-One command, one flow. The system:
+一个命令，一条完整流程。系统会：
 
-1. **Questions** — Asks until it understands your idea completely (goals, constraints, tech preferences, edge cases)
-2. **Research** — Spawns parallel agents to investigate the domain (optional but recommended)
-3. **Requirements** — Extracts what's v1, v2, and out of scope
-4. **Roadmap** — Creates phases mapped to requirements
+1. **提问**：一直问到它彻底理解你的想法（目标、约束、技术偏好、边界情况）
+2. **研究**：并行拉起代理调研领域知识（可选，但强烈建议）
+3. **需求梳理**：提取哪些属于 v1、v2，哪些不在范围内
+4. **路线图**：创建与需求映射的阶段规划
 
-You approve the roadmap. Now you're ready to build.
+你审核并批准路线图后，就可以开始构建。
 
-**Creates:** `PROJECT.md`, `REQUIREMENTS.md`, `ROADMAP.md`, `STATE.md`, `.planning/research/`
+**生成：** `PROJECT.md`、`REQUIREMENTS.md`、`ROADMAP.md`、`STATE.md`、`.planning/research/`
 
 ---
 
-### 2. Discuss Phase
+### 2. 讨论阶段
 
 ```
 /gsd:discuss-phase 1
 ```
 
-**This is where you shape the implementation.**
+**这是你塑造实现方式的地方。**
 
-Your roadmap has a sentence or two per phase. That's not enough context to build something the way *you* imagine it. This step captures your preferences before anything gets researched or planned.
+你的路线图里，每个阶段通常只有一两句话。这点信息不足以让系统按 *你脑中的样子* 把东西做出来。这一步的作用，就是在研究和规划之前，把你的偏好先收进去。
 
-The system analyzes the phase and identifies gray areas based on what's being built:
+系统会分析该阶段，并根据要构建的内容识别灰区：
 
-- **Visual features** → Layout, density, interactions, empty states
-- **APIs/CLIs** → Response format, flags, error handling, verbosity
-- **Content systems** → Structure, tone, depth, flow
-- **Organization tasks** → Grouping criteria, naming, duplicates, exceptions
+- **视觉功能**：布局、信息密度、交互、空状态
+- **API / CLI**：返回格式、flags、错误处理、详细程度
+- **内容系统**：结构、语气、深度、流转方式
+- **组织型任务**：分组标准、命名、去重、例外情况
 
-For each area you select, it asks until you're satisfied. The output — `CONTEXT.md` — feeds directly into the next two steps:
+对每个你选择的区域，系统都会持续追问，直到你满意为止。最终产物 `CONTEXT.md` 会直接喂给后续两个步骤：
 
-1. **Researcher reads it** — Knows what patterns to investigate ("user wants card layout" → research card component libraries)
-2. **Planner reads it** — Knows what decisions are locked ("infinite scroll decided" → plan includes scroll handling)
+1. **研究代理会读取它**：知道该研究哪些模式（例如“用户想要卡片布局” → 去研究卡片组件库）
+2. **规划代理会读取它**：知道哪些决策已经锁定（例如“已决定使用无限滚动” → 计划里就会包含滚动处理）
 
-The deeper you go here, the more the system builds what you actually want. Skip it and you get reasonable defaults. Use it and you get *your* vision.
+你在这里给出的信息越具体，系统越能构建出你真正想要的东西。跳过它，你拿到的是合理默认值；用好它，你拿到的是 *你的* 方案。
 
-**Creates:** `{phase_num}-CONTEXT.md`
-
-> **Assumptions Mode:** Prefer codebase analysis over questions? Set `workflow.discuss_mode` to `assumptions` in `/gsd:settings`. The system reads your code, surfaces what it would do and why, and only asks you to correct what's wrong. See [Discuss Mode](docs/workflow-discuss-mode.md).
+**生成：** `{phase_num}-CONTEXT.md`
 
 ---
 
-### 3. Plan Phase
+### 3. 规划阶段
 
 ```
 /gsd:plan-phase 1
 ```
 
-The system:
+系统会：
 
-1. **Researches** — Investigates how to implement this phase, guided by your CONTEXT.md decisions
-2. **Plans** — Creates 2-3 atomic task plans with XML structure
-3. **Verifies** — Checks plans against requirements, loops until they pass
+1. **研究**：结合你的 `CONTEXT.md` 决策，调研这一阶段该怎么实现
+2. **制定计划**：创建 2-3 份原子化任务计划，使用 XML 结构
+3. **验证**：将计划与需求对照检查，直到通过为止
 
-Each plan is small enough to execute in a fresh context window. No degradation, no "I'll be more concise now."
+每份计划都足够小，可以在一个全新的上下文窗口里执行。没有质量衰减，也不会出现“我接下来会更简洁一些”的退化状态。
 
-**Creates:** `{phase_num}-RESEARCH.md`, `{phase_num}-{N}-PLAN.md`
+**生成：** `{phase_num}-RESEARCH.md`、`{phase_num}-{N}-PLAN.md`
 
 ---
 
-### 4. Execute Phase
+### 4. 执行阶段
 
 ```
 /gsd:execute-phase 1
 ```
 
-The system:
+系统会：
 
-1. **Runs plans in waves** — Parallel where possible, sequential when dependent
-2. **Fresh context per plan** — 200k tokens purely for implementation, zero accumulated garbage
-3. **Commits per task** — Every task gets its own atomic commit
-4. **Verifies against goals** — Checks the codebase delivers what the phase promised
+1. **按 wave 执行计划**：能并行的并行，有依赖的顺序执行
+2. **每个计划使用新上下文**：20 万 token 纯用于实现，零历史垃圾
+3. **每个任务单独提交**：每项任务都有自己的原子提交
+4. **对照目标验证**：检查代码库是否真的交付了该阶段承诺的内容
 
-Walk away, come back to completed work with clean git history.
+你可以离开，回来时看到的是已经完成的工作和干净的 git 历史。
 
-**How Wave Execution Works:**
+**Wave 执行方式：**
 
-Plans are grouped into "waves" based on dependencies. Within each wave, plans run in parallel. Waves run sequentially.
+计划会根据依赖关系被分组为不同的 “wave”。同一 wave 内并行执行，不同 wave 之间顺序推进。
 
 ```
-┌────────────────────────────────────────────────────────────────────┐
-│  PHASE EXECUTION                                                   │
-├────────────────────────────────────────────────────────────────────┤
-│                                                                    │
-│  WAVE 1 (parallel)          WAVE 2 (parallel)          WAVE 3      │
+┌─────────────────────────────────────────────────────────────────────┐
+│  PHASE EXECUTION                                                     │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  WAVE 1 (parallel)          WAVE 2 (parallel)          WAVE 3       │
 │  ┌─────────┐ ┌─────────┐    ┌─────────┐ ┌─────────┐    ┌─────────┐ │
 │  │ Plan 01 │ │ Plan 02 │ →  │ Plan 03 │ │ Plan 04 │ →  │ Plan 05 │ │
 │  │         │ │         │    │         │ │         │    │         │ │
 │  │ User    │ │ Product │    │ Orders  │ │ Cart    │    │ Checkout│ │
 │  │ Model   │ │ Model   │    │ API     │ │ API     │    │ UI      │ │
 │  └─────────┘ └─────────┘    └─────────┘ └─────────┘    └─────────┘ │
-│       │           │              ↑           ↑              ↑      │
-│       └───────────┴──────────────┴───────────┘              │      │
-│              Dependencies: Plan 03 needs Plan 01            │      │
-│                          Plan 04 needs Plan 02              │      │
-│                          Plan 05 needs Plans 03 + 04        │      │
-│                                                                    │
-└────────────────────────────────────────────────────────────────────┘
+│       │           │              ↑           ↑              ↑       │
+│       └───────────┴──────────────┴───────────┘              │       │
+│              Dependencies: Plan 03 needs Plan 01            │       │
+│                          Plan 04 needs Plan 02              │       │
+│                          Plan 05 needs Plans 03 + 04        │       │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘
 ```
 
-**Why waves matter:**
-- Independent plans → Same wave → Run in parallel
-- Dependent plans → Later wave → Wait for dependencies
-- File conflicts → Sequential plans or same plan
+**为什么 wave 很重要：**
+- 独立计划 → 同一 wave → 并行执行
+- 依赖计划 → 更晚的 wave → 等依赖完成
+- 文件冲突 → 顺序执行，或合并到同一个计划里
 
-This is why "vertical slices" (Plan 01: User feature end-to-end) parallelize better than "horizontal layers" (Plan 01: All models, Plan 02: All APIs).
+这也是为什么“垂直切片”（Plan 01：端到端完成用户功能）比“水平分层”（Plan 01：所有 model，Plan 02：所有 API）更容易并行化。
 
-**Creates:** `{phase_num}-{N}-SUMMARY.md`, `{phase_num}-VERIFICATION.md`
+**生成：** `{phase_num}-{N}-SUMMARY.md`、`{phase_num}-VERIFICATION.md`
 
 ---
 
-### 5. Verify Work
+### 5. 验证工作
 
 ```
 /gsd:verify-work 1
 ```
 
-**This is where you confirm it actually works.**
+**这是你确认它是否真的可用的地方。**
 
-Automated verification checks that code exists and tests pass. But does the feature *work* the way you expected? This is your chance to use it.
+自动化验证能检查代码存在、测试通过。但这个功能是否真的按你的预期工作？这一步就是让你亲自用。
 
-The system:
+系统会：
 
-1. **Extracts testable deliverables** — What you should be able to do now
-2. **Walks you through one at a time** — "Can you log in with email?" Yes/no, or describe what's wrong
-3. **Diagnoses failures automatically** — Spawns debug agents to find root causes
-4. **Creates verified fix plans** — Ready for immediate re-execution
+1. **提取可测试的交付项**：你现在应该能做到什么
+2. **逐项带你验证**：“能否用邮箱登录？” 可以 / 不可以，或者描述哪里不对
+3. **自动诊断失败**：拉起 debug 代理定位根因
+4. **创建验证过的修复计划**：可立刻重新执行
 
-If everything passes, you move on. If something's broken, you don't manually debug — you just run `/gsd:execute-phase` again with the fix plans it created.
+如果一切通过，就进入下一步；如果哪里坏了，你不需要手动 debug，只要重新运行 `/gsd:execute-phase`，执行它自动生成的修复计划即可。
 
-**Creates:** `{phase_num}-UAT.md`, fix plans if issues found
+**生成：** `{phase_num}-UAT.md`，以及发现问题时的修复计划
 
 ---
 
-### 6. Repeat → Ship → Complete → Next Milestone
+### 6. 重复 → 发布 → 完成 → 下一个里程碑
 
 ```
 /gsd:discuss-phase 2
 /gsd:plan-phase 2
 /gsd:execute-phase 2
 /gsd:verify-work 2
-/gsd:ship 2                  # Create PR from verified work
+/gsd:ship 2                  # 从已验证的工作创建 PR
 ...
 /gsd:complete-milestone
 /gsd:new-milestone
 ```
 
-Or let GSD figure out the next step automatically:
+或者让 GSD 自动判断下一步：
 
 ```
-/gsd:next                    # Auto-detect and run next step
+/gsd:next                    # 自动检测并执行下一步
 ```
 
-Loop **discuss → plan → execute → verify → ship** until milestone complete.
+循环执行 **讨论 → 规划 → 执行 → 验证 → 发布**，直到整个里程碑完成。
 
-If you want faster intake during discussion, use `/gsd:discuss-phase <n> --batch` to answer a small grouped set of questions at once instead of one-by-one.
+如果你希望在讨论阶段更快收集信息，可以用 `/gsd:discuss-phase <n> --batch`，一次回答一小组问题，而不是逐个问答。
 
-Each phase gets your input (discuss), proper research (plan), clean execution (execute), and human verification (verify). Context stays fresh. Quality stays high.
+每个阶段都会得到你的输入（discuss）、充分研究（plan）、干净执行（execute）和人工验证（verify）。上下文始终保持新鲜，质量也能持续稳定。
 
-When all phases are done, `/gsd:complete-milestone` archives the milestone and tags the release.
+当所有阶段完成后，`/gsd:complete-milestone` 会归档当前里程碑并打 release tag。
 
-Then `/gsd:new-milestone` starts the next version — same flow as `new-project` but for your existing codebase. You describe what you want to build next, the system researches the domain, you scope requirements, and it creates a fresh roadmap. Each milestone is a clean cycle: define → build → ship.
+接着用 `/gsd:new-milestone` 开启下一个版本。它和 `new-project` 流程相同，只是面向你现有的代码库。你描述下一步想构建什么，系统研究领域、梳理需求，再产出新的路线图。每个里程碑都是一个干净周期：定义 → 构建 → 发布。
 
 ---
 
-### Quick Mode
+### 快速模式
 
 ```
 /gsd:quick
 ```
 
-**For ad-hoc tasks that don't need full planning.**
+**适用于不需要完整规划的临时任务。**
 
-Quick mode gives you GSD guarantees (atomic commits, state tracking) with a faster path:
+快速模式保留 GSD 的核心保障（原子提交、状态跟踪），但路径更短：
 
-- **Same agents** — Planner + executor, same quality
-- **Skips optional steps** — No research, no plan checker, no verifier by default
-- **Separate tracking** — Lives in `.planning/quick/`, not phases
+- **相同的代理体系**：同样是 planner + executor，质量不降
+- **跳过可选步骤**：默认不启用 research、plan checker、verifier
+- **独立跟踪**：数据存放在 `.planning/quick/`，不和 phase 混在一起
 
-**`--discuss` flag:** Lightweight discussion to surface gray areas before planning.
+**`--discuss` 参数：** 在规划前先进行轻量讨论，理清灰区。
 
-**`--research` flag:** Spawns a focused researcher before planning. Investigates implementation approaches, library options, and pitfalls. Use when you're unsure how to approach a task.
+**`--research` 参数：** 在规划前拉起研究代理。调查实现方式、库选型和潜在坑点。适合你不确定怎么下手的场景。
 
-**`--full` flag:** Enables plan-checking (max 2 iterations) and post-execution verification.
+**`--full` 参数：** 启用计划检查（最多 2 轮迭代）和执行后验证。
 
-Flags are composable: `--discuss --research --full` gives discussion + research + plan-checking + verification.
+参数可组合使用：`--discuss --research --full` 可同时获得讨论 + 研究 + 计划检查 + 验证。
 
 ```
 /gsd:quick
 > What do you want to do? "Add dark mode toggle to settings"
 ```
 
-**Creates:** `.planning/quick/001-add-dark-mode-toggle/PLAN.md`, `SUMMARY.md`
+**生成：** `.planning/quick/001-add-dark-mode-toggle/PLAN.md`、`SUMMARY.md`
 
 ---
 
-## Why It Works
+## 为什么它有效
 
-### Context Engineering
+### 上下文工程
 
-Claude Code is incredibly powerful *if* you give it the context it needs. Most people don't.
+Claude Code 非常强大，前提是你把它需要的上下文给对。大多数人做不到。
 
-GSD handles it for you:
+GSD 会替你处理：
 
-| File | What it does |
-|------|--------------|
-| `PROJECT.md` | Project vision, always loaded |
-| `research/` | Ecosystem knowledge (stack, features, architecture, pitfalls) |
-| `REQUIREMENTS.md` | Scoped v1/v2 requirements with phase traceability |
-| `ROADMAP.md` | Where you're going, what's done |
-| `STATE.md` | Decisions, blockers, position — memory across sessions |
-| `PLAN.md` | Atomic task with XML structure, verification steps |
-| `SUMMARY.md` | What happened, what changed, committed to history |
-| `todos/` | Captured ideas and tasks for later work |
-| `threads/` | Persistent context threads for cross-session work |
-| `seeds/` | Forward-looking ideas that surface at the right milestone |
+| 文件 | 作用 |
+|------|------|
+| `PROJECT.md` | 项目愿景，始终加载 |
+| `research/` | 生态知识（技术栈、功能、架构、坑点） |
+| `REQUIREMENTS.md` | 带 phase 可追踪性的 v1/v2 范围定义 |
+| `ROADMAP.md` | 你要去哪里、哪些已经完成 |
+| `STATE.md` | 决策、阻塞、当前位置，跨会话记忆 |
+| `PLAN.md` | 带 XML 结构和验证步骤的原子任务 |
+| `SUMMARY.md` | 做了什么、改了什么、已写入历史 |
+| `todos/` | 留待后续处理的想法和任务 |
 
-Size limits based on where Claude's quality degrades. Stay under, get consistent excellence.
+这些尺寸限制都是基于 Claude 在何处开始质量退化得出的。控制在阈值内，输出才能持续稳定。
 
-### XML Prompt Formatting
+### XML 提示格式
 
-Every plan is structured XML optimized for Claude:
+每个计划都会使用为 Claude 优化过的结构化 XML：
 
 ```xml
 <task type="auto">
@@ -456,26 +447,26 @@ Every plan is structured XML optimized for Claude:
 </task>
 ```
 
-Precise instructions. No guessing. Verification built in.
+指令足够精确，不需要猜。验证也内建在计划里。
 
-### Multi-Agent Orchestration
+### 多代理编排
 
-Every stage uses the same pattern: a thin orchestrator spawns specialized agents, collects results, and routes to the next step.
+每个阶段都遵循同一种模式：一个轻量 orchestrator 拉起专用代理、汇总结果，再路由到下一步。
 
-| Stage | Orchestrator does | Agents do |
-|-------|------------------|-----------|
-| Research | Coordinates, presents findings | 4 parallel researchers investigate stack, features, architecture, pitfalls |
-| Planning | Validates, manages iteration | Planner creates plans, checker verifies, loop until pass |
-| Execution | Groups into waves, tracks progress | Executors implement in parallel, each with fresh 200k context |
-| Verification | Presents results, routes next | Verifier checks codebase against goals, debuggers diagnose failures |
+| 阶段 | Orchestrator 做什么 | Agents 做什么 |
+|------|---------------------|---------------|
+| 研究 | 协调与展示研究结果 | 4 个并行研究代理分别调查技术栈、功能、架构、坑点 |
+| 规划 | 校验并管理迭代 | Planner 生成计划，checker 验证，循环直到通过 |
+| 执行 | 按 wave 分组并跟踪进度 | Executors 并行实现，每个都有全新的 20 万上下文 |
+| 验证 | 呈现结果并决定下一步 | Verifier 对照目标检查代码库，debuggers 诊断失败 |
 
-The orchestrator never does heavy lifting. It spawns agents, waits, integrates results.
+Orchestrator 本身不做重活，只负责拉代理、等待、整合结果。
 
-**The result:** You can run an entire phase — deep research, multiple plans created and verified, thousands of lines of code written across parallel executors, automated verification against goals — and your main context window stays at 30-40%. The work happens in fresh subagent contexts. Your session stays fast and responsive.
+**最终效果：** 你可以在一个阶段里完成深度研究、生成并验证多个计划、让多个执行代理并行写下成千上万行代码，再自动对照目标验证，而主上下文窗口依然能维持在 30-40% 左右。真正的工作都发生在新鲜的子代理上下文里，所以你的主会话始终保持快速、响应稳定。
 
-### Atomic Git Commits
+### 原子 Git 提交
 
-Each task gets its own commit immediately after completion:
+每个任务完成后都会立刻生成独立提交：
 
 ```bash
 abc123f docs(08-02): complete user registration plan
@@ -485,252 +476,217 @@ lmn012o feat(08-02): create registration endpoint
 ```
 
 > [!NOTE]
-> **Benefits:** Git bisect finds exact failing task. Each task independently revertable. Clear history for Claude in future sessions. Better observability in AI-automated workflow.
+> **好处：** `git bisect` 能精准定位是哪项任务引入故障；每个任务都可单独回滚；未来 Claude 读取历史时也更清晰；整个 AI 自动化工作流的可观测性更好。
 
-Every commit is surgical, traceable, and meaningful.
+每个 commit 都是外科手术式的：精确、可追踪、有意义。
 
-### Modular by Design
+### 模块化设计
 
-- Add phases to current milestone
-- Insert urgent work between phases
-- Complete milestones and start fresh
-- Adjust plans without rebuilding everything
+- 给当前里程碑追加 phase
+- 在 phase 之间插入紧急工作
+- 完成当前里程碑后开启新的周期
+- 在不推倒重来的前提下调整计划
 
-You're never locked in. The system adapts.
+你不会被这套系统绑死，它会随着项目变化而调整。
 
 ---
 
-## Commands
+## 命令
 
-### Core Workflow
+### 核心工作流
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:new-project [--auto]` | Full initialization: questions → research → requirements → roadmap |
-| `/gsd:discuss-phase [N] [--auto] [--analyze]` | Capture implementation decisions before planning (`--analyze` adds trade-off analysis) |
-| `/gsd:plan-phase [N] [--auto] [--reviews]` | Research + plan + verify for a phase (`--reviews` loads codebase review findings) |
-| `/gsd:execute-phase <N>` | Execute all plans in parallel waves, verify when complete |
-| `/gsd:verify-work [N]` | Manual user acceptance testing ¹ |
-| `/gsd:ship [N] [--draft]` | Create PR from verified phase work with auto-generated body |
-| `/gsd:next` | Automatically advance to the next logical workflow step |
-| `/gsd:fast <text>` | Inline trivial tasks — skips planning entirely, executes immediately |
-| `/gsd:audit-milestone` | Verify milestone achieved its definition of done |
-| `/gsd:complete-milestone` | Archive milestone, tag release |
-| `/gsd:new-milestone [name]` | Start next version: questions → research → requirements → roadmap |
-| `/gsd:forensics [desc]` | Post-mortem investigation of failed workflow runs (diagnoses stuck loops, missing artifacts, git anomalies) |
-| `/gsd:milestone-summary [version]` | Generate comprehensive project summary for team onboarding and review |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:new-project [--auto]` | 完整初始化：提问 → 研究 → 需求 → 路线图 |
+| `/gsd:discuss-phase [N] [--auto] [--analyze]` | 在规划前收集实现决策（`--analyze` 增加权衡分析） |
+| `/gsd:plan-phase [N] [--auto] [--reviews]` | 为某个阶段执行研究 + 规划 + 验证（`--reviews` 加载代码库审查结果） |
+| `/gsd:execute-phase <N>` | 以并行 wave 执行全部计划，完成后验证 |
+| `/gsd:verify-work [N]` | 人工用户验收测试 ¹ |
+| `/gsd:ship [N] [--draft]` | 从已验证的阶段工作创建 PR，自动生成 PR 描述 |
+| `/gsd:fast <text>` | 内联处理琐碎任务——完全跳过规划，立即执行 |
+| `/gsd:next` | 自动推进到下一个逻辑工作流步骤 |
+| `/gsd:audit-milestone` | 验证里程碑是否达到完成定义 |
+| `/gsd:complete-milestone` | 归档里程碑并打 release tag |
+| `/gsd:new-milestone [name]` | 开始下一个版本：提问 → 研究 → 需求 → 路线图 |
+| `/gsd:milestone-summary` | 从已完成的里程碑产物生成项目概览，用于团队上手 |
+| `/gsd:forensics` | 对失败或卡住的工作流进行事后调查 |
 
-### Workstreams
+### 工作流（Workstreams）
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:workstreams list` | Show all workstreams and their status |
-| `/gsd:workstreams create <name>` | Create a namespaced workstream for parallel milestone work |
-| `/gsd:workstreams switch <name>` | Switch active workstream |
-| `/gsd:workstreams complete <name>` | Complete and merge a workstream |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:workstreams list` | 显示所有工作流及其状态 |
+| `/gsd:workstreams create <name>` | 创建命名空间工作流，用于并行里程碑工作 |
+| `/gsd:workstreams switch <name>` | 切换当前活跃工作流 |
+| `/gsd:workstreams complete <name>` | 完成并合并工作流 |
 
-### Multi-Project Workspaces
+### 多项目工作区
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:new-workspace` | Create isolated workspace with repo copies (worktrees or clones) |
-| `/gsd:list-workspaces` | Show all GSD workspaces and their status |
-| `/gsd:remove-workspace` | Remove workspace and clean up worktrees |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:new-workspace` | 创建隔离工作区，包含仓库副本（worktree 或 clone） |
+| `/gsd:list-workspaces` | 显示所有 GSD 工作区及其状态 |
+| `/gsd:remove-workspace` | 移除工作区并清理 worktree |
 
-### UI Design
+### UI 设计
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:ui-phase [N]` | Generate UI design contract (UI-SPEC.md) for frontend phases |
-| `/gsd:ui-review [N]` | Retroactive 6-pillar visual audit of implemented frontend code |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:ui-phase [N]` | 为前端阶段生成 UI 设计合约（UI-SPEC.md） |
+| `/gsd:ui-review [N]` | 对已实现前端代码进行 6 维视觉审计 |
 
-### Navigation
+### 导航
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:progress` | Where am I? What's next? |
-| `/gsd:next` | Auto-detect state and run the next step |
-| `/gsd:help` | Show all commands and usage guide |
-| `/gsd:update` | Update GSD with changelog preview |
-| `/gsd:join-discord` | Join the GSD Discord community |
-| `/gsd:manager` | Interactive command center for managing multiple phases |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:progress` | 我现在在哪？下一步是什么？ |
+| `/gsd:next` | 自动检测状态并执行下一步 |
+| `/gsd:help` | 显示全部命令和使用指南 |
+| `/gsd:update` | 更新 GSD，并预览变更日志 |
+| `/gsd:join-discord` | 加入 GSD Discord 社区 |
 
 ### Brownfield
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:map-codebase [area]` | Analyze existing codebase before new-project |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:map-codebase` | 在 `new-project` 前分析现有代码库 |
 
-### Phase Management
+### 阶段管理
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:add-phase` | Append phase to roadmap |
-| `/gsd:insert-phase [N]` | Insert urgent work between phases |
-| `/gsd:remove-phase [N]` | Remove future phase, renumber |
-| `/gsd:list-phase-assumptions [N]` | See Claude's intended approach before planning |
-| `/gsd:plan-milestone-gaps` | Create phases to close gaps from audit |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:add-phase` | 在路线图末尾追加 phase |
+| `/gsd:insert-phase [N]` | 在 phase 之间插入紧急工作 |
+| `/gsd:remove-phase [N]` | 删除未来 phase，并重编号 |
+| `/gsd:list-phase-assumptions [N]` | 在规划前查看 Claude 打算采用的方案 |
+| `/gsd:plan-milestone-gaps` | 为 audit 发现的缺口创建 phase |
 
-### Session
+### 代码质量
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:pause-work` | Create handoff when stopping mid-phase (writes HANDOFF.json) |
-| `/gsd:resume-work` | Restore from last session |
-| `/gsd:session-report` | Generate session summary with work performed and outcomes |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:review` | 对当前阶段或分支进行跨 AI 同行评审 |
+| `/gsd:pr-branch` | 创建过滤 `.planning/` 提交的干净 PR 分支 |
+| `/gsd:audit-uat` | 审计验证债务——找出缺少 UAT 的阶段 |
 
-### Workstreams
+### 积压
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:workstreams` | Manage parallel workstreams (list, create, switch, status, progress, complete) |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:plant-seed <idea>` | 将想法存入积压停车场，留待未来里程碑 |
 
-### Code Quality
+### 会话
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:review` | Cross-AI peer review of current phase or branch |
-| `/gsd:pr-branch` | Create clean PR branch filtering `.planning/` commits |
-| `/gsd:audit-uat` | Audit verification debt — find phases missing UAT |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:pause-work` | 在中途暂停时创建交接上下文（写入 HANDOFF.json） |
+| `/gsd:resume-work` | 从上一次会话恢复 |
+| `/gsd:session-report` | 生成会话摘要，包含已完成工作和结果 |
 
-### Backlog & Threads
+### 工具
 
-| Command | What it does |
-|---------|--------------|
-| `/gsd:plant-seed <idea>` | Capture forward-looking ideas with trigger conditions — surfaces at the right milestone |
-| `/gsd:add-backlog <desc>` | Add idea to backlog parking lot (999.x numbering, outside active sequence) |
-| `/gsd:review-backlog` | Review and promote backlog items to active milestone or remove stale entries |
-| `/gsd:thread [name]` | Persistent context threads — lightweight cross-session knowledge for work spanning multiple sessions |
+| 命令 | 作用 |
+|------|------|
+| `/gsd:settings` | 配置模型 profile 和工作流代理 |
+| `/gsd:set-profile <profile>` | 切换模型 profile（quality / balanced / budget / inherit） |
+| `/gsd:add-todo [desc]` | 记录一个待办想法 |
+| `/gsd:check-todos` | 查看待办列表 |
+| `/gsd:debug [desc]` | 使用持久状态进行系统化调试 |
+| `/gsd:do <text>` | 将自由文本自动路由到正确的 GSD 命令 |
+| `/gsd:note <text>` | 零摩擦想法捕捉——追加、列出或提升为待办 |
+| `/gsd:quick [--full] [--discuss] [--research]` | 以 GSD 保障执行临时任务（`--full` 增加计划检查和验证，`--discuss` 先补上下文，`--research` 在规划前先调研） |
+| `/gsd:health [--repair]` | 校验 `.planning/` 目录完整性，带 `--repair` 时自动修复 |
+| `/gsd:stats` | 显示项目统计——阶段、计划、需求、git 指标 |
+| `/gsd:profile-user [--questionnaire] [--refresh]` | 从会话分析生成开发者行为档案，用于个性化响应 |
 
-### Utilities
-
-| Command | What it does |
-|---------|--------------|
-| `/gsd:settings` | Configure model profile and workflow agents |
-| `/gsd:set-profile <profile>` | Switch model profile (quality/balanced/budget/inherit) |
-| `/gsd:add-todo [desc]` | Capture idea for later |
-| `/gsd:check-todos` | List pending todos |
-| `/gsd:debug [desc]` | Systematic debugging with persistent state |
-| `/gsd:do <text>` | Route freeform text to the right GSD command automatically |
-| `/gsd:note <text>` | Zero-friction idea capture — append, list, or promote notes to todos |
-| `/gsd:quick [--full] [--discuss] [--research]` | Execute ad-hoc task with GSD guarantees (`--full` adds plan-checking and verification, `--discuss` gathers context first, `--research` investigates approaches before planning) |
-| `/gsd:health [--repair]` | Validate `.planning/` directory integrity, auto-repair with `--repair` |
-| `/gsd:stats` | Display project statistics — phases, plans, requirements, git metrics |
-| `/gsd:profile-user [--questionnaire] [--refresh]` | Generate developer behavioral profile from session analysis for personalized responses |
-
-<sup>¹ Contributed by reddit user OracleGreyBeard</sup>
+<sup>¹ 由 reddit 用户 OracleGreyBeard 贡献</sup>
 
 ---
 
-## Configuration
+## 配置
 
-GSD stores project settings in `.planning/config.json`. Configure during `/gsd:new-project` or update later with `/gsd:settings`. For the full config schema, workflow toggles, git branching options, and per-agent model breakdown, see the [User Guide](docs/USER-GUIDE.md#configuration-reference).
+GSD 将项目设置保存在 `.planning/config.json`。你可以在 `/gsd:new-project` 时配置，也可以稍后通过 `/gsd:settings` 修改。完整的配置 schema、工作流开关、git branching 选项以及各代理的模型分配，请查看[用户指南](docs/USER-GUIDE.md#configuration-reference)。
 
-### Core Settings
+### 核心设置
 
-| Setting | Options | Default | What it controls |
-|---------|---------|---------|------------------|
-| `mode` | `yolo`, `interactive` | `interactive` | Auto-approve vs confirm at each step |
-| `granularity` | `coarse`, `standard`, `fine` | `standard` | Phase granularity — how finely scope is sliced (phases × plans) |
+| Setting | Options | Default | 作用 |
+|---------|---------|---------|------|
+| `mode` | `yolo`, `interactive` | `interactive` | 自动批准，还是每一步确认 |
+| `granularity` | `coarse`, `standard`, `fine` | `standard` | phase 粒度，也就是范围切分得多细 |
 
-### Model Profiles
+### 模型 Profile
 
-Control which Claude model each agent uses. Balance quality vs token spend.
+控制各代理使用哪种 Claude 模型，在质量和 token 成本之间平衡。
 
 | Profile | Planning | Execution | Verification |
 |---------|----------|-----------|--------------|
 | `quality` | Opus | Opus | Sonnet |
-| `balanced` (default) | Opus | Sonnet | Sonnet |
+| `balanced`（默认） | Opus | Sonnet | Sonnet |
 | `budget` | Sonnet | Sonnet | Haiku |
 | `inherit` | Inherit | Inherit | Inherit |
 
-Switch profiles:
+切换方式：
 ```
 /gsd:set-profile budget
 ```
 
-Use `inherit` when using non-Anthropic providers (OpenRouter, local models) or to follow the current runtime model selection (e.g. OpenCode `/model`).
+使用非 Anthropic 提供商（OpenRouter、本地模型）时，或想跟随当前运行时的模型选择时（如 OpenCode 的 `/model`），可用 `inherit`。
 
-Or configure via `/gsd:settings`.
+也可以通过 `/gsd:settings` 配置。
 
-### Workflow Agents
+### 工作流代理
 
-These spawn additional agents during planning/execution. They improve quality but add tokens and time.
+这些设置会在规划或执行时拉起额外代理。它们能提升质量，但也会增加 token 消耗和耗时。
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `workflow.research` | `true` | Researches domain before planning each phase |
-| `workflow.plan_check` | `true` | Verifies plans achieve phase goals before execution |
-| `workflow.verifier` | `true` | Confirms must-haves were delivered after execution |
-| `workflow.auto_advance` | `false` | Auto-chain discuss → plan → execute without stopping |
-| `workflow.research_before_questions` | `false` | Run research before discussion questions instead of after |
-| `workflow.discuss_mode` | `'discuss'` | Discussion mode: `discuss` (interview), `assumptions` (codebase-first) |
-| `workflow.skip_discuss` | `false` | Skip discuss-phase in autonomous mode |
-| `workflow.text_mode` | `false` | Text-only mode for remote sessions (no TUI menus) |
+| Setting | Default | 作用 |
+|---------|---------|------|
+| `workflow.research` | `true` | 每个 phase 规划前先调研领域知识 |
+| `workflow.plan_check` | `true` | 执行前验证计划是否真能达成阶段目标 |
+| `workflow.verifier` | `true` | 执行后确认“必须交付项”是否已经落地 |
+| `workflow.auto_advance` | `false` | 自动串联 discuss → plan → execute，不中途停下 |
+| `workflow.research_before_questions` | `false` | 在讨论提问前先运行研究，而非之后 |
+| `workflow.skip_discuss` | `false` | 在自主模式下完全跳过讨论阶段 |
+| `workflow.discuss_mode` | `null` | 控制讨论阶段行为（`assumptions` 使用推断默认值） |
 
-Use `/gsd:settings` to toggle these, or override per-invocation:
+可以用 `/gsd:settings` 开关这些项，也可以在单次命令里覆盖：
 - `/gsd:plan-phase --skip-research`
 - `/gsd:plan-phase --skip-verify`
 
-### Execution
+### 执行
 
-| Setting | Default | What it controls |
-|---------|---------|------------------|
-| `parallelization.enabled` | `true` | Run independent plans simultaneously |
-| `planning.commit_docs` | `true` | Track `.planning/` in git |
-| `hooks.context_warnings` | `true` | Show context window usage warnings |
+| Setting | Default | 作用 |
+|---------|---------|------|
+| `parallelization.enabled` | `true` | 是否并行执行独立计划 |
+| `planning.commit_docs` | `true` | 是否将 `.planning/` 纳入 git 跟踪 |
+| `hooks.context_warnings` | `true` | 显示上下文窗口使用量警告 |
 
-### Agent Skills
+### Git 分支策略
 
-Inject project-specific skills into subagents during execution.
+控制 GSD 在执行过程中如何处理分支。
 
-| Setting | Type | What it does |
-|---------|------|--------------|
-| `agent_skills.<agent_type>` | `string[]` | Paths to skill directories loaded into that agent type at spawn time |
+| Setting | Options | Default | 作用 |
+|---------|---------|---------|------|
+| `git.branching_strategy` | `none`, `phase`, `milestone` | `none` | 分支创建策略 |
+| `git.phase_branch_template` | string | `gsd/phase-{phase}-{slug}` | phase 分支模板 |
+| `git.milestone_branch_template` | string | `gsd/{milestone}-{slug}` | milestone 分支模板 |
 
-Skills are injected as `<agent_skills>` blocks in agent prompts, giving subagents access to project-specific knowledge.
+**策略说明：**
+- **`none`**：直接提交到当前分支（GSD 默认行为）
+- **`phase`**：每个 phase 创建一个分支，在 phase 完成时合并
+- **`milestone`**：整个里程碑只用一个分支，在里程碑完成时合并
 
-### Git Branching
-
-Control how GSD handles branches during execution.
-
-| Setting | Options | Default | What it does |
-|---------|---------|---------|--------------|
-| `git.branching_strategy` | `none`, `phase`, `milestone` | `none` | Branch creation strategy |
-| `git.phase_branch_template` | string | `gsd/phase-{phase}-{slug}` | Template for phase branches |
-| `git.milestone_branch_template` | string | `gsd/{milestone}-{slug}` | Template for milestone branches |
-
-**Strategies:**
-- **`none`** — Commits to current branch (default GSD behavior)
-- **`phase`** — Creates a branch per phase, merges at phase completion
-- **`milestone`** — Creates one branch for entire milestone, merges at completion
-
-At milestone completion, GSD offers squash merge (recommended) or merge with history.
+在里程碑完成时，GSD 会提供 squash merge（推荐）或保留历史的 merge 选项。
 
 ---
 
-## Security
+## 安全
 
-### Built-in Security Hardening
+### 保护敏感文件
 
-GSD includes defense-in-depth security since v1.27:
+GSD 的代码库映射和分析命令会读取文件来理解你的项目。**包含机密信息的文件应当加入 Claude Code 的 deny list**：
 
-- **Path traversal prevention** — All user-supplied file paths (`--text-file`, `--prd`) are validated to resolve within the project directory
-- **Prompt injection detection** — Centralized `security.cjs` module scans for injection patterns in user-supplied text before it enters planning artifacts
-- **PreToolUse prompt guard hook** — `gsd-prompt-guard` scans writes to `.planning/` for embedded injection vectors (advisory, not blocking)
-- **Safe JSON parsing** — Malformed `--fields` arguments are caught before they corrupt state
-- **Shell argument validation** — User text is sanitized before shell interpolation
-- **CI-ready injection scanner** — `prompt-injection-scan.test.cjs` scans all agent/workflow/command files for embedded injection vectors
-
-> [!NOTE]
-> Because GSD generates markdown files that become LLM system prompts, any user-controlled text flowing into planning artifacts is a potential indirect prompt injection vector. These protections are designed to catch such vectors at multiple layers.
-
-### Protecting Sensitive Files
-
-GSD's codebase mapping and analysis commands read files to understand your project. **Protect files containing secrets** by adding them to Claude Code's deny list:
-
-1. Open Claude Code settings (`.claude/settings.json` or global)
-2. Add sensitive file patterns to the deny list:
+1. 打开 Claude Code 设置（项目级 `.claude/settings.json` 或全局设置）
+2. 把敏感文件模式加入 deny list：
 
 ```json
 {
@@ -747,77 +703,75 @@ GSD's codebase mapping and analysis commands read files to understand your proje
 }
 ```
 
-This prevents Claude from reading these files entirely, regardless of what commands you run.
+这样无论你运行什么命令，Claude 都无法读取这些文件。
 
 > [!IMPORTANT]
-> GSD includes built-in protections against committing secrets, but defense-in-depth is best practice. Deny read access to sensitive files as a first line of defense.
+> GSD 内建了防止提交 secrets 的保护，但纵深防御依然是最佳实践。第一道防线应该是直接禁止读取敏感文件。
 
 ---
 
-## Troubleshooting
+## 故障排查
 
-**Commands not found after install?**
-- Restart your runtime to reload commands/skills
-- Verify files exist in `~/.claude/commands/gsd/` (global) or `./.claude/commands/gsd/` (local)
-- For Codex, verify skills exist in `~/.codex/skills/gsd-*/SKILL.md` (global) or `./.codex/skills/gsd-*/SKILL.md` (local)
+**安装后找不到命令？**
+- 重启你的运行时，让命令或 skills 重新加载
+- 检查文件是否存在于 `~/.claude/commands/gsd/`（全局）或 `./.claude/commands/gsd/`（本地）
+- 对 Codex，检查 skills 是否存在于 `~/.codex/skills/gsd-*/SKILL.md`（全局）或 `./.codex/skills/gsd-*/SKILL.md`（本地）
 
-**Commands not working as expected?**
-- Run `/gsd:help` to verify installation
-- Re-run `npx get-shit-done-cc` to reinstall
+**命令行为不符合预期？**
+- 运行 `/gsd:help` 确认安装成功
+- 重新执行 `npx get-shit-done-cc` 进行重装
 
-**Updating to the latest version?**
+**想更新到最新版本？**
 ```bash
 npx get-shit-done-cc@latest
 ```
 
-**Using Docker or containerized environments?**
+**在 Docker 或容器环境中使用？**
 
-If file reads fail with tilde paths (`~/.claude/...`), set `CLAUDE_CONFIG_DIR` before installing:
+如果使用波浪线路径（`~/.claude/...`）时读取失败，请在安装前设置 `CLAUDE_CONFIG_DIR`：
 ```bash
 CLAUDE_CONFIG_DIR=/home/youruser/.claude npx get-shit-done-cc --global
 ```
-This ensures absolute paths are used instead of `~` which may not expand correctly in containers.
+这样可以确保使用绝对路径，而不是在容器里可能无法正确展开的 `~`。
 
-### Uninstalling
+### 卸载
 
-To remove GSD completely:
+如果你想彻底移除 GSD：
 
 ```bash
-# Global installs
+# 全局安装
 npx get-shit-done-cc --claude --global --uninstall
 npx get-shit-done-cc --opencode --global --uninstall
 npx get-shit-done-cc --gemini --global --uninstall
 npx get-shit-done-cc --codex --global --uninstall
 npx get-shit-done-cc --copilot --global --uninstall
 npx get-shit-done-cc --cursor --global --uninstall
-npx get-shit-done-cc --windsurf --global --uninstall
 npx get-shit-done-cc --antigravity --global --uninstall
 
-# Local installs (current project)
+# 本地安装（当前项目）
 npx get-shit-done-cc --claude --local --uninstall
 npx get-shit-done-cc --opencode --local --uninstall
 npx get-shit-done-cc --gemini --local --uninstall
 npx get-shit-done-cc --codex --local --uninstall
 npx get-shit-done-cc --copilot --local --uninstall
 npx get-shit-done-cc --cursor --local --uninstall
-npx get-shit-done-cc --windsurf --local --uninstall
 npx get-shit-done-cc --antigravity --local --uninstall
 ```
 
-This removes all GSD commands, agents, hooks, and settings while preserving your other configurations.
+这会移除所有 GSD 命令、代理、hooks 和设置，但会保留你其他配置。
 
 ---
 
-## Community Ports
+## 社区移植版本
 
-OpenCode, Gemini CLI, and Codex are now natively supported via `npx get-shit-done-cc`.
+OpenCode、Gemini CLI 和 Codex 现在都已经通过 `npx get-shit-done-cc` 获得原生支持。
 
-These community ports pioneered multi-runtime support:
+这些社区移植版本曾率先探索多运行时支持：
 
 | Project | Platform | Description |
 |---------|----------|-------------|
-| [gsd-opencode](https://github.com/rokicool/gsd-opencode) | OpenCode | Original OpenCode adaptation |
-| gsd-gemini (archived) | Gemini CLI | Original Gemini adaptation by uberfuzzy |
+| [gsd-opencode](https://github.com/rokicool/gsd-opencode) | OpenCode | 最初的 OpenCode 适配版本 |
+| gsd-gemini (archived) | Gemini CLI | uberfuzzy 制作的最初 Gemini 适配版本 |
 
 ---
 
@@ -835,12 +789,12 @@ These community ports pioneered multi-runtime support:
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+MIT License。详情见 [LICENSE](LICENSE)。
 
 ---
 
 <div align="center">
 
-**Claude Code is powerful. GSD makes it reliable.**
+**Claude Code 很强，GSD 让它变得可靠。**
 
 </div>

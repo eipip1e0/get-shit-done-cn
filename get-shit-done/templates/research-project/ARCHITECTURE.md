@@ -1,204 +1,143 @@
-# Architecture Research Template
+# 架构研究模板
 
-Template for `.planning/research/ARCHITECTURE.md` — system structure patterns for the project domain.
+用于 `.planning/research/ARCHITECTURE.md` 的模板 — 项目领域的系统结构模式。
 
 <template>
 
 ```markdown
-# Architecture Research
+# 架构研究
 
-**Domain:** [domain type]
-**Researched:** [date]
-**Confidence:** [HIGH/MEDIUM/LOW]
+**领域：** [domain type]
+**调查日期：** [date]
+**置信度：** [HIGH/MEDIUM/LOW]
 
-## Standard Architecture
+## 标准架构
 
-### System Overview
+### 系统概述
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                        [Layer Name]                          │
+│                        [层名称]                              │
 ├─────────────────────────────────────────────────────────────┤
 │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐        │
-│  │ [Comp]  │  │ [Comp]  │  │ [Comp]  │  │ [Comp]  │        │
+│  │ [组件]  │  │ [组件]  │  │ [组件]  │  │ [组件]  │        │
 │  └────┬────┘  └────┬────┘  └────┬────┘  └────┬────┘        │
 │       │            │            │            │              │
 ├───────┴────────────┴────────────┴────────────┴──────────────┤
-│                        [Layer Name]                          │
+│                        [层名称]                              │
 ├─────────────────────────────────────────────────────────────┤
 │  ┌─────────────────────────────────────────────────────┐    │
-│  │                    [Component]                       │    │
+│  │                    [组件]                             │    │
 │  └─────────────────────────────────────────────────────┘    │
 ├─────────────────────────────────────────────────────────────┤
-│                        [Layer Name]                          │
+│                        [层名称]                              │
 │  ┌──────────┐  ┌──────────┐  ┌──────────┐                   │
 │  │ [Store]  │  │ [Store]  │  │ [Store]  │                   │
 │  └──────────┘  └──────────┘  └──────────┘                   │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Component Responsibilities
+### 组件职责
 
-| Component | Responsibility | Typical Implementation |
-|-----------|----------------|------------------------|
-| [name] | [what it owns] | [how it's usually built] |
-| [name] | [what it owns] | [how it's usually built] |
-| [name] | [what it owns] | [how it's usually built] |
+| 组件 | 职责 | 典型实现 |
+|------|------|---------|
+| [name] | [它负责什么] | [通常如何构建] |
 
-## Recommended Project Structure
+## 推荐的项目结构
 
 ```
 src/
-├── [folder]/           # [purpose]
-│   ├── [subfolder]/    # [purpose]
-│   └── [file].ts       # [purpose]
-├── [folder]/           # [purpose]
-│   ├── [subfolder]/    # [purpose]
-│   └── [file].ts       # [purpose]
-├── [folder]/           # [purpose]
-└── [folder]/           # [purpose]
+├── [folder]/           # [目的]
+│   ├── [subfolder]/    # [目的]
+│   └── [file].ts       # [目的]
+└── [folder]/           # [目的]
 ```
 
-### Structure Rationale
+### 结构理由
 
-- **[folder]/:** [why organized this way]
-- **[folder]/:** [why organized this way]
+- **[folder]/：** [为什么这样组织]
 
-## Architectural Patterns
+## 架构模式
 
-### Pattern 1: [Pattern Name]
+### 模式 1：[模式名称]
 
-**What:** [description]
-**When to use:** [conditions]
-**Trade-offs:** [pros and cons]
+**内容：** [描述]
+**何时使用：** [条件]
+**权衡：** [优缺点]
 
-**Example:**
-```typescript
-// [Brief code example showing the pattern]
-```
+## 数据流
 
-### Pattern 2: [Pattern Name]
-
-**What:** [description]
-**When to use:** [conditions]
-**Trade-offs:** [pros and cons]
-
-**Example:**
-```typescript
-// [Brief code example showing the pattern]
-```
-
-### Pattern 3: [Pattern Name]
-
-**What:** [description]
-**When to use:** [conditions]
-**Trade-offs:** [pros and cons]
-
-## Data Flow
-
-### Request Flow
+### 请求流
 
 ```
-[User Action]
+[用户操作]
     ↓
-[Component] → [Handler] → [Service] → [Data Store]
-    ↓              ↓           ↓            ↓
-[Response] ← [Transform] ← [Query] ← [Database]
+[组件] → [处理器] → [服务] → [数据存储]
+    ↓           ↓           ↓           ↓
+[响应] ← [转换] ← [查询] ← [数据库]
 ```
 
-### State Management
+### 关键数据流
 
-```
-[State Store]
-    ↓ (subscribe)
-[Components] ←→ [Actions] → [Reducers/Mutations] → [State Store]
-```
+1. **[流名称]：** [数据如何移动的描述]
 
-### Key Data Flows
+## 扩展考虑
 
-1. **[Flow name]:** [description of how data moves]
-2. **[Flow name]:** [description of how data moves]
+| 规模 | 架构调整 |
+|------|---------|
+| 0-1k 用户 | [方法 — 通常单体即可] |
+| 1k-100k 用户 | [方法 — 首先优化什么] |
+| 100k+ 用户 | [方法 — 何时考虑拆分] |
 
-## Scaling Considerations
+## 反模式
 
-| Scale | Architecture Adjustments |
-|-------|--------------------------|
-| 0-1k users | [approach — usually monolith is fine] |
-| 1k-100k users | [approach — what to optimize first] |
-| 100k+ users | [approach — when to consider splitting] |
+### 反模式 1：[名称]
 
-### Scaling Priorities
+**人们做什么：** [错误做法]
+**为什么不对：** [导致的问题]
+**改用这个：** [正确方法]
 
-1. **First bottleneck:** [what breaks first, how to fix]
-2. **Second bottleneck:** [what breaks next, how to fix]
+## 集成点
 
-## Anti-Patterns
+### 外部服务
 
-### Anti-Pattern 1: [Name]
+| 服务 | 集成模式 | 注意事项 |
+|------|---------|---------|
+| [service] | [如何连接] | [注意事项] |
 
-**What people do:** [the mistake]
-**Why it's wrong:** [the problem it causes]
-**Do this instead:** [the correct approach]
+## 来源
 
-### Anti-Pattern 2: [Name]
-
-**What people do:** [the mistake]
-**Why it's wrong:** [the problem it causes]
-**Do this instead:** [the correct approach]
-
-## Integration Points
-
-### External Services
-
-| Service | Integration Pattern | Notes |
-|---------|---------------------|-------|
-| [service] | [how to connect] | [gotchas] |
-| [service] | [how to connect] | [gotchas] |
-
-### Internal Boundaries
-
-| Boundary | Communication | Notes |
-|----------|---------------|-------|
-| [module A ↔ module B] | [API/events/direct] | [considerations] |
-
-## Sources
-
-- [Architecture references]
-- [Official documentation]
-- [Case studies]
+- [架构参考]
+- [官方文档]
 
 ---
-*Architecture research for: [domain]*
-*Researched: [date]*
+*[领域] 的架构研究*
+*调查日期：[date]*
 ```
 
 </template>
 
 <guidelines>
 
-**System Overview:**
-- Use ASCII box-drawing diagrams for clarity (├── └── │ ─ for structure visualization only)
-- Show major components and their relationships
-- Don't over-detail — this is conceptual, not implementation
+**系统概述：**
+- 使用 ASCII box-drawing 图表提高清晰度（仅用于结构可视化）
+- 展示主要组件及其关系
+- 不要过度详细 — 这是概念性的
 
-**Project Structure:**
-- Be specific about folder organization
-- Explain the rationale for grouping
-- Match conventions of the chosen stack
+**项目结构：**
+- 具体说明文件夹组织
+- 解释分组的理由
 
-**Patterns:**
-- Include code examples where helpful
-- Explain trade-offs honestly
-- Note when patterns are overkill for small projects
+**模式：**
+- 在有帮助的地方包含代码示例
+- 诚实说明权衡
 
-**Scaling Considerations:**
-- Be realistic — most projects don't need to scale to millions
-- Focus on "what breaks first" not theoretical limits
-- Avoid premature optimization recommendations
+**扩展考虑：**
+- 现实一点 — 大多数项目不需要扩展到百万用户
+- 聚焦 "什么先断裂" 而非理论限制
 
-**Anti-Patterns:**
-- Specific to this domain
-- Include what to do instead
-- Helps prevent common mistakes during implementation
+**反模式：**
+- 针对此领域特定
+- 包含替代方法
 
 </guidelines>

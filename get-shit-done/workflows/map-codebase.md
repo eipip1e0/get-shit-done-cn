@@ -12,17 +12,17 @@ Valid GSD subagent types (use exact names — do not fall back to 'general-purpo
 </available_agent_types>
 
 <philosophy>
-**Why dedicated mapper agents:**
-- Fresh context per domain (no token contamination)
-- Agents write documents directly (no context transfer back to orchestrator)
-- Orchestrator only summarizes what was created (minimal context usage)
-- Faster execution (agents run simultaneously)
+**专用映射 agent 的原因：**
+- 每个领域新鲜上下文（无 token 污染）
+- agent 直接写入文档（无需将上下文传回编排器）
+- 编排器仅汇总创建的内容（最小上下文使用）
+- 更快执行（agent 同时运行）
 
-**Document quality over length:**
-Include enough detail to be useful as reference. Prioritize practical examples (especially code patterns) over arbitrary brevity.
+**文档质量优于长度：**
+包含足够的细节以作为参考有用。 优先实用示例（尤其是代码模式）而非任意简洁。
 
-**Always include file paths:**
-Documents are reference material for Claude when planning/executing. Always include actual file paths formatted with backticks: `src/services/user.ts`.
+**始终包含文件路径：**
+文档是 Claude 在规划/执行时的参考资料。 始终包含用反引号格式化的实际文件路径： `src/services/user.ts`.
 </philosophy>
 
 <process>
@@ -47,7 +47,7 @@ If `codebase_dir_exists` is true:
 ls -la .planning/codebase/
 ```
 
-**If exists:**
+**如果存在：**
 
 ```
 .planning/codebase/ already exists with these documents:
@@ -63,9 +63,9 @@ Wait for user response.
 
 If "Refresh": Delete .planning/codebase/, continue to create_structure
 If "Update": Ask which documents to update, continue to spawn_agents (filtered)
-If "Skip": Exit workflow
+如果"跳过"：退出 workflow
 
-**If doesn't exist:**
+**如果不存在：**
 Continue to create_structure.
 </step>
 

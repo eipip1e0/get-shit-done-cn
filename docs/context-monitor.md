@@ -1,49 +1,49 @@
-# Context Window Monitor
+# Context Window 监控器
 
-A post-tool hook (`PostToolUse` for Claude Code, `AfterTool` for Gemini CLI) that warns the agent when context window usage is high.
+一个 post-tool hook（Claude Code 用 `PostToolUse`，Gemini CLI 用 `AfterTool`），在 context window 使用率过高时警告 agent。
 
-## Problem
+## 问题
 
-The statusline shows context usage to the **user**, but the **agent** has no awareness of context limits. When context runs low, the agent continues working until it hits the wall — potentially mid-task with no state saved.
+Statusline 向 **用户** 显示 context 使用率，但 **agent** 没有对 context 限制的认知。当 context 耗尽时，agent 会继续工作直到撞墙 —— 可能正在任务中途且没有保存状态。
 
-## How It Works
+## 工作原理
 
-1. The statusline hook writes context metrics to `/tmp/claude-ctx-{session_id}.json`
-2. After each tool use, the context monitor reads these metrics
-3. When remaining context drops below thresholds, it injects a warning as `additionalContext`
-4. The agent receives the warning in its conversation and can act accordingly
+1. Statusline hook 将 context 指标写入 `/tmp/claude-ctx-{session_id}.json`
+2. 每次工具使用后，context monitor 读取这些指标
+3. 当剩余 context 低于阈值时，注入警告作为 `additionalContext`
+4. Agent 在对话中收到警告并可以相应行动
 
-## Thresholds
+## 阈值
 
-| Level | Remaining | Agent Behavior |
-|-------|-----------|----------------|
-| Normal | > 35% | No warning |
-| WARNING | <= 35% | Wrap up current task, avoid starting new complex work |
-| CRITICAL | <= 25% | Stop immediately, save state (`/gsd:pause-work`) |
+| 级别 | 剩余 | Agent 行为 |
+|------|------|-----------|
+| 正常 | > 35% | 无警告 |
+| WARNING | <= 35% | 收尾当前任务，避免开始新的复杂工作 |
+| CRITICAL | <= 25% | 立即停止，保存状态（`/gsd:pause-work`） |
 
-## Debounce
+## 防抖
 
-To avoid spamming the agent with repeated warnings:
-- First warning always fires immediately
-- Subsequent warnings require 5 tool uses between them
-- Severity escalation (WARNING -> CRITICAL) bypasses debounce
+为避免重复警告骚扰 agent：
+- 第一次警告立即触发
+- 后续警告之间需要 5 次工具使用
+- 严重程度升级（WARNING → CRITICAL）绕过防抖
 
-## Architecture
+## 架构
 
 ```
-Statusline Hook (gsd-statusline.js)
-    | writes
+Statusline Hook（gsd-statusline.js）
+    | 写入
     v
 /tmp/claude-ctx-{session_id}.json
-    ^ reads
+    ^ 读取
     |
-Context Monitor (gsd-context-monitor.js, PostToolUse/AfterTool)
-    | injects
+Context Monitor（gsd-context-monitor.js，PostToolUse/AfterTool）
+    | 注入
     v
-additionalContext -> Agent sees warning
+additionalContext → Agent 看到警告
 ```
 
-The bridge file is a simple JSON object:
+桥接文件是一个简单的 JSON 对象：
 
 ```json
 {
@@ -54,18 +54,18 @@ The bridge file is a simple JSON object:
 }
 ```
 
-## Integration with GSD
+## 与 GSD 的集成
 
-GSD's `/gsd:pause-work` command saves execution state. The WARNING message suggests using it. The CRITICAL message instructs immediate state save.
+GSD 的 `/gsd:pause-work` 命令保存执行状态。WARNING 消息建议使用它。CRITICAL 消息指示立即保存状态。
 
-## Setup
+## 设置
 
-Both hooks are automatically registered during `npx get-shit-done-cc` installation:
+两个 hooks 在 `npx get-shit-done-cc` 安装期间自动注册：
 
-- **Statusline** (writes bridge file): Registered as `statusLine` in settings.json
-- **Context Monitor** (reads bridge file): Registered as `PostToolUse` hook in settings.json (`AfterTool` for Gemini)
+- **Statusline**（写入桥接文件）：在 settings.json 中注册为 `statusLine`
+- **Context Monitor**（读取桥接文件）：在 settings.json 中注册为 `PostToolUse` hook（Gemini 为 `AfterTool`）
 
-Manual registration in `~/.claude/settings.json` (Claude Code):
+在 `~/.claude/settings.json` 中手动注册（Claude Code）：
 
 ```json
 {
@@ -88,7 +88,7 @@ Manual registration in `~/.claude/settings.json` (Claude Code):
 }
 ```
 
-For Gemini CLI (`~/.gemini/settings.json`), use `AfterTool` instead of `PostToolUse`:
+对于 Gemini CLI（`~/.gemini/settings.json`），使用 `AfterTool` 替代 `PostToolUse`：
 
 ```json
 {
@@ -107,9 +107,9 @@ For Gemini CLI (`~/.gemini/settings.json`), use `AfterTool` instead of `PostTool
 }
 ```
 
-## Safety
+## 安全性
 
-- The hook wraps everything in try/catch and exits silently on error
-- It never blocks tool execution — a broken monitor should not break the agent's workflow
-- Stale metrics (older than 60s) are ignored
-- Missing bridge files are handled gracefully (subagents, fresh sessions)
+- Hook 将所有内容包裹在 try/catch 中，出错时静默退出
+- 它从不阻止工具执行 —— 监控器故障不应中断 agent 的 workflow
+- 过期指标（超过 60 秒）被忽略
+- 缺失的桥接文件被优雅处理（subagent、新会话）

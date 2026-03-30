@@ -1,307 +1,169 @@
-# Coding Conventions Template
+# 编码规范模板
 
-Template for `.planning/codebase/CONVENTIONS.md` - captures coding style and patterns.
+用于 `.planning/codebase/CONVENTIONS.md` 的模板 — 捕获编码风格和模式。
 
-**Purpose:** Document how code is written in this codebase. Prescriptive guide for Claude to match existing style.
+**目的：** 记录此 codebase 中代码的编写方式。Claude 匹配现有风格的规范性指南。
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
-# Coding Conventions
+# 编码规范
 
-**Analysis Date:** [YYYY-MM-DD]
+**分析日期：** [YYYY-MM-DD]
 
-## Naming Patterns
+## 命名模式
 
-**Files:**
-- [Pattern: e.g., "kebab-case for all files"]
-- [Test files: e.g., "*.test.ts alongside source"]
-- [Components: e.g., "PascalCase.tsx for React components"]
+**文件：**
+- [模式：例如 "所有文件使用 kebab-case"]
+- [测试文件：例如 "源文件旁的 *.test.ts"]
+- [组件：例如 "React 组件用 PascalCase.tsx"]
 
-**Functions:**
-- [Pattern: e.g., "camelCase for all functions"]
-- [Async: e.g., "no special prefix for async functions"]
-- [Handlers: e.g., "handleEventName for event handlers"]
+**函数：**
+- [模式：例如 "所有函数用 camelCase"]
+- [异步：例如 "异步函数无特殊前缀"]
+- [处理器：例如 "事件处理器用 handleEventName"]
 
-**Variables:**
-- [Pattern: e.g., "camelCase for variables"]
-- [Constants: e.g., "UPPER_SNAKE_CASE for constants"]
-- [Private: e.g., "_prefix for private members" or "no prefix"]
+**变量：**
+- [模式：例如 "变量用 camelCase"]
+- [常量：例如 "常量用 UPPER_SNAKE_CASE"]
+- [私有：例如 "私有成员用 _前缀" 或 "无前缀"]
 
-**Types:**
-- [Interfaces: e.g., "PascalCase, no I prefix"]
-- [Types: e.g., "PascalCase for type aliases"]
-- [Enums: e.g., "PascalCase for enum name, UPPER_CASE for values"]
+**类型：**
+- [接口：例如 "PascalCase，无 I 前缀"]
+- [类型：例如 "类型别名用 PascalCase"]
+- [枚举：例如 "枚举名用 PascalCase，值用 UPPER_CASE"]
 
-## Code Style
+## 代码风格
 
-**Formatting:**
-- [Tool: e.g., "Prettier with config in .prettierrc"]
-- [Line length: e.g., "100 characters max"]
-- [Quotes: e.g., "single quotes for strings"]
-- [Semicolons: e.g., "required" or "omitted"]
+**格式化：**
+- [工具：例如 "Prettier，配置在 .prettierrc"]
+- [行长度：例如 "最大 100 字符"]
+- [引号：例如 "字符串使用单引号"]
+- [分号：例如 "必需" 或 "省略"]
 
-**Linting:**
-- [Tool: e.g., "ESLint with eslint.config.js"]
-- [Rules: e.g., "extends airbnb-base, no console in production"]
-- [Run: e.g., "npm run lint"]
+**Linting：**
+- [工具：例如 "ESLint，配置在 eslint.config.js"]
+- [规则：例如 "extends airbnb-base，生产环境无 console"]
+- [运行：例如 "npm run lint"]
 
-## Import Organization
+## 导入组织
 
-**Order:**
-1. [e.g., "External packages (react, express, etc.)"]
-2. [e.g., "Internal modules (@/lib, @/components)"]
-3. [e.g., "Relative imports (., ..)"]
-4. [e.g., "Type imports (import type {})"]
+**顺序：**
+1. [例如 "外部包（react, express 等）"]
+2. [例如 "内部模块（@/lib, @/components）"]
+3. [例如 "相对导入（., ..）"]
+4. [例如 "类型导入（import type {}）"]
 
-**Grouping:**
-- [Blank lines: e.g., "blank line between groups"]
-- [Sorting: e.g., "alphabetical within each group"]
+**分组：**
+- [空行：例如 "组之间空行"]
+- [排序：例如 "每组内按字母排序"]
 
-**Path Aliases:**
-- [Aliases used: e.g., "@/ for src/, @components/ for src/components/"]
+**路径别名：**
+- [使用的别名：例如 "@/ 映射到 src/，@components/ 映射到 src/components/"]
 
-## Error Handling
+## 错误处理
 
-**Patterns:**
-- [Strategy: e.g., "throw errors, catch at boundaries"]
-- [Custom errors: e.g., "extend Error class, named *Error"]
-- [Async: e.g., "use try/catch, no .catch() chains"]
+**模式：**
+- [策略：例如 "抛出错误，在边界捕获"]
+- [自定义错误：例如 "扩展 Error 类，命名为 *Error"]
+- [异步：例如 "使用 try/catch，不用 .catch() 链"]
 
-**Error Types:**
-- [When to throw: e.g., "invalid input, missing dependencies"]
-- [When to return: e.g., "expected failures return Result<T, E>"]
-- [Logging: e.g., "log error with context before throwing"]
+**错误类型：**
+- [何时抛出：例如 "无效输入、缺少依赖"]
+- [何时返回：例如 "预期失败返回 Result<T, E>"]
+- [日志：例如 "抛出前带上下文记录错误"]
 
-## Logging
+## 日志
 
-**Framework:**
-- [Tool: e.g., "console.log, pino, winston"]
-- [Levels: e.g., "debug, info, warn, error"]
+**框架：**
+- [工具：例如 "console.log、pino、winston"]
+- [级别：例如 "debug、info、warn、error"]
 
-**Patterns:**
-- [Format: e.g., "structured logging with context object"]
-- [When: e.g., "log state transitions, external calls"]
-- [Where: e.g., "log at service boundaries, not in utils"]
+**模式：**
+- [格式：例如 "带上下文对象的结构化日志"]
+- [何时：例如 "记录状态转换、外部调用"]
+- [哪里：例如 "在 service 边界记录，不在 utils 中"]
 
-## Comments
+## 注释
 
-**When to Comment:**
-- [e.g., "explain why, not what"]
-- [e.g., "document business logic, algorithms, edge cases"]
-- [e.g., "avoid obvious comments like // increment counter"]
+**何时注释：**
+- [例如 "解释为什么，不是什么"]
+- [例如 "记录业务逻辑、算法、边界情况"]
+- [例如 "避免明显的注释如 // increment counter"]
 
-**JSDoc/TSDoc:**
-- [Usage: e.g., "required for public APIs, optional for internal"]
-- [Format: e.g., "use @param, @returns, @throws tags"]
+**JSDoc/TSDoc：**
+- [用法：例如 "公共 API 必需，内部可选"]
+- [格式：例如 "使用 @param、@returns、@throws 标签"]
 
-**TODO Comments:**
-- [Pattern: e.g., "// TODO(username): description"]
-- [Tracking: e.g., "link to issue number if available"]
+**TODO 注释：**
+- [模式：例如 "// TODO(username): 描述"]
+- [追踪：例如 "如有 issue 编号则链接"]
 
-## Function Design
+## 函数设计
 
-**Size:**
-- [e.g., "keep under 50 lines, extract helpers"]
+**大小：**
+- [例如 "保持在 50 行以内，提取 helpers"]
 
-**Parameters:**
-- [e.g., "max 3 parameters, use object for more"]
-- [e.g., "destructure objects in parameter list"]
+**参数：**
+- [例如 "最多 3 个参数，更多时使用对象"]
+- [例如 "在参数列表中解构对象"]
 
-**Return Values:**
-- [e.g., "explicit returns, no implicit undefined"]
-- [e.g., "return early for guard clauses"]
+**返回值：**
+- [例如 "显式返回，无隐式 undefined"]
+- [例如 "guard clauses 提前返回"]
 
-## Module Design
+## 模块设计
 
-**Exports:**
-- [e.g., "named exports preferred, default exports for React components"]
-- [e.g., "export from index.ts for public API"]
+**导出：**
+- [例如 "优先命名导出，React 组件用默认导出"]
+- [例如 "从 index.ts 导出公共 API"]
 
-**Barrel Files:**
-- [e.g., "use index.ts to re-export public API"]
-- [e.g., "avoid circular dependencies"]
-
----
-
-*Convention analysis: [date]*
-*Update when patterns change*
-```
-
-<good_examples>
-```markdown
-# Coding Conventions
-
-**Analysis Date:** 2025-01-20
-
-## Naming Patterns
-
-**Files:**
-- kebab-case for all files (command-handler.ts, user-service.ts)
-- *.test.ts alongside source files
-- index.ts for barrel exports
-
-**Functions:**
-- camelCase for all functions
-- No special prefix for async functions
-- handleEventName for event handlers (handleClick, handleSubmit)
-
-**Variables:**
-- camelCase for variables
-- UPPER_SNAKE_CASE for constants (MAX_RETRIES, API_BASE_URL)
-- No underscore prefix (no private marker in TS)
-
-**Types:**
-- PascalCase for interfaces, no I prefix (User, not IUser)
-- PascalCase for type aliases (UserConfig, ResponseData)
-- PascalCase for enum names, UPPER_CASE for values (Status.PENDING)
-
-## Code Style
-
-**Formatting:**
-- Prettier with .prettierrc
-- 100 character line length
-- Single quotes for strings
-- Semicolons required
-- 2 space indentation
-
-**Linting:**
-- ESLint with eslint.config.js
-- Extends @typescript-eslint/recommended
-- No console.log in production code (use logger)
-- Run: npm run lint
-
-## Import Organization
-
-**Order:**
-1. External packages (react, express, commander)
-2. Internal modules (@/lib, @/services)
-3. Relative imports (./utils, ../types)
-4. Type imports (import type { User })
-
-**Grouping:**
-- Blank line between groups
-- Alphabetical within each group
-- Type imports last within each group
-
-**Path Aliases:**
-- @/ maps to src/
-- No other aliases defined
-
-## Error Handling
-
-**Patterns:**
-- Throw errors, catch at boundaries (route handlers, main functions)
-- Extend Error class for custom errors (ValidationError, NotFoundError)
-- Async functions use try/catch, no .catch() chains
-
-**Error Types:**
-- Throw on invalid input, missing dependencies, invariant violations
-- Log error with context before throwing: logger.error({ err, userId }, 'Failed to process')
-- Include cause in error message: new Error('Failed to X', { cause: originalError })
-
-## Logging
-
-**Framework:**
-- pino logger instance exported from lib/logger.ts
-- Levels: debug, info, warn, error (no trace)
-
-**Patterns:**
-- Structured logging with context: logger.info({ userId, action }, 'User action')
-- Log at service boundaries, not in utility functions
-- Log state transitions, external API calls, errors
-- No console.log in committed code
-
-## Comments
-
-**When to Comment:**
-- Explain why, not what: // Retry 3 times because API has transient failures
-- Document business rules: // Users must verify email within 24 hours
-- Explain non-obvious algorithms or workarounds
-- Avoid obvious comments: // set count to 0
-
-**JSDoc/TSDoc:**
-- Required for public API functions
-- Optional for internal functions if signature is self-explanatory
-- Use @param, @returns, @throws tags
-
-**TODO Comments:**
-- Format: // TODO: description (no username, using git blame)
-- Link to issue if exists: // TODO: Fix race condition (issue #123)
-
-## Function Design
-
-**Size:**
-- Keep under 50 lines
-- Extract helpers for complex logic
-- One level of abstraction per function
-
-**Parameters:**
-- Max 3 parameters
-- Use options object for 4+ parameters: function create(options: CreateOptions)
-- Destructure in parameter list: function process({ id, name }: ProcessParams)
-
-**Return Values:**
-- Explicit return statements
-- Return early for guard clauses
-- Use Result<T, E> type for expected failures
-
-## Module Design
-
-**Exports:**
-- Named exports preferred
-- Default exports only for React components
-- Export public API from index.ts barrel files
-
-**Barrel Files:**
-- index.ts re-exports public API
-- Keep internal helpers private (don't export from index)
-- Avoid circular dependencies (import from specific files if needed)
+**桶文件（Barrel Files）：**
+- [例如 "使用 index.ts 重新导出公共 API"]
+- [例如 "避免循环依赖"]
 
 ---
-
-*Convention analysis: 2025-01-20*
-*Update when patterns change*
+*规范分析：[date]*
+*模式变更时更新*
 ```
-</good_examples>
 
 <guidelines>
-**What belongs in CONVENTIONS.md:**
-- Naming patterns observed in the codebase
-- Formatting rules (Prettier config, linting rules)
-- Import organization patterns
-- Error handling strategy
-- Logging approach
-- Comment conventions
-- Function and module design patterns
+**CONVENTIONS.md 中包含什么：**
+- 在 codebase 中观察到的命名模式
+- 格式化规则（Prettier 配置、linting 规则）
+- 导入组织模式
+- 错误处理策略
+- 日志方法
+- 注释约定
+- 函数和模块设计模式
 
-**What does NOT belong here:**
-- Architecture decisions (that's ARCHITECTURE.md)
-- Technology choices (that's STACK.md)
-- Test patterns (that's TESTING.md)
-- File organization (that's STRUCTURE.md)
+**不包含：**
+- 架构决策（那是 ARCHITECTURE.md）
+- 技术选择（那是 STACK.md）
+- 测试模式（那是 TESTING.md）
+- 文件组织（那是 STRUCTURE.md）
 
-**When filling this template:**
-- Check .prettierrc, .eslintrc, or similar config files
-- Examine 5-10 representative source files for patterns
-- Look for consistency: if 80%+ follows a pattern, document it
-- Be prescriptive: "Use X" not "Sometimes Y is used"
-- Note deviations: "Legacy code uses Y, new code should use X"
-- Keep under ~150 lines total
+**填充此模板时：**
+- 检查 .prettierrc、.eslintrc 或类似配置文件
+- 检查 5-10 个代表性的源文件以识别模式
+- 注意一致性：如果 80%+ 遵循某模式，记录它
+- 规范性：使用 "使用 X" 而非 "有时使用 Y"
+- 注意偏差：遗留代码使用 Y，新代码应使用 X
+- 保持总共约 150 行以内
 
-**Useful for phase planning when:**
-- Writing new code (match existing style)
-- Adding features (follow naming patterns)
-- Refactoring (apply consistent conventions)
-- Code review (check against documented patterns)
-- Onboarding (understand style expectations)
+**在 phase planning 时有用：**
+- 编写新代码（匹配现有风格）
+- 添加功能（遵循命名模式）
+- 重构（应用一致的规范）
+- 代码审查（对照文档化模式）
+- 引导（理解风格期望）
 
-**Analysis approach:**
-- Scan src/ directory for file naming patterns
-- Check package.json scripts for lint/format commands
-- Read 5-10 files to identify function naming, error handling
-- Look for config files (.prettierrc, eslint.config.js)
-- Note patterns in imports, comments, function signatures
+**分析方法：**
+- 扫描 src/ 目录的文件命名模式
+- 检查 package.json 的 lint/format 脚本
+- 读取 5-10 个文件以识别函数命名、错误处理
+- 查找配置文件（.prettierrc、eslint.config.js）
+- 注意导入、注释、函数签名中的模式
 </guidelines>

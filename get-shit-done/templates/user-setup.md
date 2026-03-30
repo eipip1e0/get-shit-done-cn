@@ -1,294 +1,294 @@
-# User Setup Template
+# User Setup 模板
 
-Template for `.planning/phases/XX-name/{phase}-USER-SETUP.md` - human-required configuration that Claude cannot automate.
+用于 `.planning/phases/XX-name/{phase}-USER-SETUP.md` 的模板 — Claude 无法自动化的人工必需配置。
 
-**Purpose:** Document setup tasks that literally require human action - account creation, dashboard configuration, secret retrieval. Claude automates everything possible; this file captures only what remains.
+**目的：** 记录字面上需要人工操作的设置任务 — 账户创建、dashboard 配置、密钥获取。Claude 自动化一切可能的内容；此文件仅捕获剩余部分。
 
 ---
 
-## File Template
+## 文件模板
 
 ```markdown
-# Phase {X}: User Setup Required
+# Phase {X}：需要 User Setup
 
-**Generated:** [YYYY-MM-DD]
-**Phase:** {phase-name}
-**Status:** Incomplete
+**生成时间：** [YYYY-MM-DD]
+**Phase：** {phase-name}
+**状态：** 未完成
 
-Complete these items for the integration to function. Claude automated everything possible; these items require human access to external dashboards/accounts.
+完成这些项目以使集成正常工作。Claude 自动化了所有可能的内容；这些项目需要人工访问外部 dashboards/accounts。
 
-## Environment Variables
+## 环境变量
 
-| Status | Variable | Source | Add to |
-|--------|----------|--------|--------|
-| [ ] | `ENV_VAR_NAME` | [Service Dashboard → Path → To → Value] | `.env.local` |
-| [ ] | `ANOTHER_VAR` | [Service Dashboard → Path → To → Value] | `.env.local` |
+| 状态 | 变量 | 来源 | 添加到 |
+|------|------|------|--------|
+| [ ] | `ENV_VAR_NAME` | [服务 Dashboard → 路径 → 到 → 值] | `.env.local` |
+| [ ] | `ANOTHER_VAR` | [服务 Dashboard → 路径 → 到 → 值] | `.env.local` |
 
-## Account Setup
+## 账户设置
 
-[Only if new account creation is required]
+[仅在需要创建新账户时]
 
-- [ ] **Create [Service] account**
-  - URL: [signup URL]
-  - Skip if: Already have account
+- [ ] **创建 [Service] 账户**
+  - URL：[注册 URL]
+  - 如果已有账户则跳过
 
-## Dashboard Configuration
+## Dashboard 配置
 
-[Only if dashboard configuration is required]
+[仅在需要 dashboard 配置时]
 
-- [ ] **[Configuration task]**
-  - Location: [Service Dashboard → Path → To → Setting]
-  - Set to: [Required value or configuration]
-  - Notes: [Any important details]
+- [ ] **[配置任务]**
+  - 位置：[Service Dashboard → 路径 → 到 → 设置]
+  - 设置为：[所需值或配置]
+  - 备注：[任何重要细节]
 
-## Verification
+## 验证
 
-After completing setup, verify with:
+完成设置后，用以下命令验证：
 
 ```bash
-# [Verification commands]
+# [验证命令]
 ```
 
-Expected results:
-- [What success looks like]
+预期结果：
+- [成功的样子]
 
 ---
 
-**Once all items complete:** Mark status as "Complete" at top of file.
+**所有项目完成后：** 将文件顶部的状态标记为 "Complete"。
 ```
 
 ---
 
-## When to Generate
+## 何时生成
 
-Generate `{phase}-USER-SETUP.md` when plan frontmatter contains `user_setup` field.
+当 plan frontmatter 包含 `user_setup` 字段时生成 `{phase}-USER-SETUP.md`。
 
-**Trigger:** `user_setup` exists in PLAN.md frontmatter and has items.
+**触发条件：** PLAN.md frontmatter 中存在 `user_setup` 且有项目。
 
-**Location:** Same directory as PLAN.md and SUMMARY.md.
+**位置：** 与 PLAN.md 和 SUMMARY.md 在同一目录。
 
-**Timing:** Generated during execute-plan.md after tasks complete, before SUMMARY.md creation.
+**时间：** 在 execute-plan.md 中 tasks 完成后、SUMMARY.md 创建前生成。
 
 ---
 
 ## Frontmatter Schema
 
-In PLAN.md, `user_setup` declares human-required configuration:
+在 PLAN.md 中，`user_setup` 声明人工必需的配置：
 
 ```yaml
 user_setup:
   - service: stripe
-    why: "Payment processing requires API keys"
+    why: "支付处理需要 API 密钥"
     env_vars:
       - name: STRIPE_SECRET_KEY
         source: "Stripe Dashboard → Developers → API keys → Secret key"
       - name: STRIPE_WEBHOOK_SECRET
         source: "Stripe Dashboard → Developers → Webhooks → Signing secret"
     dashboard_config:
-      - task: "Create webhook endpoint"
+      - task: "创建 webhook endpoint"
         location: "Stripe Dashboard → Developers → Webhooks → Add endpoint"
         details: "URL: https://[your-domain]/api/webhooks/stripe, Events: checkout.session.completed, customer.subscription.*"
     local_dev:
-      - "Run: stripe listen --forward-to localhost:3000/api/webhooks/stripe"
-      - "Use the webhook secret from CLI output for local testing"
+      - "运行：stripe listen --forward-to localhost:3000/api/webhooks/stripe"
+      - "使用 CLI 输出中的 webhook secret 进行本地测试"
 ```
 
 ---
 
-## The Automation-First Rule
+## 自动化优先规则
 
-**USER-SETUP.md contains ONLY what Claude literally cannot do.**
+**USER-SETUP.md 仅包含 Claude 字面无法完成的内容。**
 
-| Claude CAN Do (not in USER-SETUP) | Claude CANNOT Do (→ USER-SETUP) |
-|-----------------------------------|--------------------------------|
-| `npm install stripe` | Create Stripe account |
-| Write webhook handler code | Get API keys from dashboard |
-| Create `.env.local` file structure | Copy actual secret values |
-| Run `stripe listen` | Authenticate Stripe CLI (browser OAuth) |
-| Configure package.json | Access external service dashboards |
-| Write any code | Retrieve secrets from third-party systems |
+| Claude 可以做（不在 USER-SETUP 中） | Claude 无法做（→ USER-SETUP） |
+|------------------------------------|------------------------------|
+| `npm install stripe` | 创建 Stripe 账户 |
+| 编写 webhook handler 代码 | 从 dashboard 获取 API 密钥 |
+| 创建 `.env.local` 文件结构 | 复制实际密钥值 |
+| 运行 `stripe listen` | 认证 Stripe CLI（浏览器 OAuth） |
+| 配置 package.json | 访问外部服务 dashboards |
+| 编写任何代码 | 从第三方系统获取密钥 |
 
-**The test:** "Does this require a human in a browser, accessing an account Claude doesn't have credentials for?"
-- Yes → USER-SETUP.md
-- No → Claude does it automatically
+**判断标准：** "这需要人工在浏览器中操作，访问 Claude 没有凭据的账户吗？"
+- 是 → USER-SETUP.md
+- 否 → Claude 自动完成
 
 ---
 
-## Service-Specific Examples
+## 服务特定示例
 
 <stripe_example>
 ```markdown
-# Phase 10: User Setup Required
+# Phase 10：需要 User Setup
 
-**Generated:** 2025-01-14
-**Phase:** 10-monetization
-**Status:** Incomplete
+**生成时间：** 2025-01-14
+**Phase：** 10-monetization
+**状态：** 未完成
 
-Complete these items for Stripe integration to function.
+完成这些项目以使 Stripe 集成正常工作。
 
-## Environment Variables
+## 环境变量
 
-| Status | Variable | Source | Add to |
-|--------|----------|--------|--------|
+| 状态 | 变量 | 来源 | 添加到 |
+|------|------|------|--------|
 | [ ] | `STRIPE_SECRET_KEY` | Stripe Dashboard → Developers → API keys → Secret key | `.env.local` |
 | [ ] | `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | Stripe Dashboard → Developers → API keys → Publishable key | `.env.local` |
 | [ ] | `STRIPE_WEBHOOK_SECRET` | Stripe Dashboard → Developers → Webhooks → [endpoint] → Signing secret | `.env.local` |
 
-## Account Setup
+## 账户设置
 
-- [ ] **Create Stripe account** (if needed)
-  - URL: https://dashboard.stripe.com/register
-  - Skip if: Already have Stripe account
+- [ ] **创建 Stripe 账户**（如需要）
+  - URL：https://dashboard.stripe.com/register
+  - 如果已有 Stripe 账户则跳过
 
-## Dashboard Configuration
+## Dashboard 配置
 
-- [ ] **Create webhook endpoint**
-  - Location: Stripe Dashboard → Developers → Webhooks → Add endpoint
-  - Endpoint URL: `https://[your-domain]/api/webhooks/stripe`
-  - Events to send:
+- [ ] **创建 webhook endpoint**
+  - 位置：Stripe Dashboard → Developers → Webhooks → Add endpoint
+  - Endpoint URL：`https://[your-domain]/api/webhooks/stripe`
+  - 要发送的事件：
     - `checkout.session.completed`
     - `customer.subscription.created`
     - `customer.subscription.updated`
     - `customer.subscription.deleted`
 
-- [ ] **Create products and prices** (if using subscription tiers)
-  - Location: Stripe Dashboard → Products → Add product
-  - Create each subscription tier
-  - Copy Price IDs to:
+- [ ] **创建产品和价格**（如使用订阅层级）
+  - 位置：Stripe Dashboard → Products → Add product
+  - 创建每个订阅层级
+  - 将 Price IDs 复制到：
     - `STRIPE_STARTER_PRICE_ID`
     - `STRIPE_PRO_PRICE_ID`
 
-## Local Development
+## 本地开发
 
-For local webhook testing:
+本地 webhook 测试：
 ```bash
 stripe listen --forward-to localhost:3000/api/webhooks/stripe
 ```
-Use the webhook signing secret from CLI output (starts with `whsec_`).
+使用 CLI 输出中的 webhook signing secret（以 `whsec_` 开头）。
 
-## Verification
+## 验证
 
-After completing setup:
+完成设置后：
 
 ```bash
-# Check env vars are set
+# 检查环境变量是否设置
 grep STRIPE .env.local
 
-# Verify build passes
+# 验证构建通过
 npm run build
 
-# Test webhook endpoint (should return 400 bad signature, not 500 crash)
+# 测试 webhook endpoint（应返回 400 bad signature，而非 500 崩溃）
 curl -X POST http://localhost:3000/api/webhooks/stripe \
   -H "Content-Type: application/json" \
   -d '{}'
 ```
 
-Expected: Build passes, webhook returns 400 (signature validation working).
+预期：构建通过，webhook 返回 400（签名验证正常工作）。
 
 ---
 
-**Once all items complete:** Mark status as "Complete" at top of file.
+**所有项目完成后：** 将文件顶部的状态标记为 "Complete"。
 ```
 </stripe_example>
 
 <supabase_example>
 ```markdown
-# Phase 2: User Setup Required
+# Phase 2：需要 User Setup
 
-**Generated:** 2025-01-14
-**Phase:** 02-authentication
-**Status:** Incomplete
+**生成时间：** 2025-01-14
+**Phase：** 02-authentication
+**状态：** 未完成
 
-Complete these items for Supabase Auth to function.
+完成这些项目以使 Supabase Auth 正常工作。
 
-## Environment Variables
+## 环境变量
 
-| Status | Variable | Source | Add to |
-|--------|----------|--------|--------|
+| 状态 | 变量 | 来源 | 添加到 |
+|------|------|------|--------|
 | [ ] | `NEXT_PUBLIC_SUPABASE_URL` | Supabase Dashboard → Settings → API → Project URL | `.env.local` |
 | [ ] | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase Dashboard → Settings → API → anon public | `.env.local` |
 | [ ] | `SUPABASE_SERVICE_ROLE_KEY` | Supabase Dashboard → Settings → API → service_role | `.env.local` |
 
-## Account Setup
+## 账户设置
 
-- [ ] **Create Supabase project**
-  - URL: https://supabase.com/dashboard/new
-  - Skip if: Already have project for this app
+- [ ] **创建 Supabase 项目**
+  - URL：https://supabase.com/dashboard/new
+  - 如果此应用已有项目则跳过
 
-## Dashboard Configuration
+## Dashboard 配置
 
-- [ ] **Enable Email Auth**
-  - Location: Supabase Dashboard → Authentication → Providers
-  - Enable: Email provider
-  - Configure: Confirm email (on/off based on preference)
+- [ ] **启用 Email Auth**
+  - 位置：Supabase Dashboard → Authentication → Providers
+  - 启用：Email provider
+  - 配置：确认邮箱（根据偏好开关）
 
-- [ ] **Configure OAuth providers** (if using social login)
-  - Location: Supabase Dashboard → Authentication → Providers
-  - For Google: Add Client ID and Secret from Google Cloud Console
-  - For GitHub: Add Client ID and Secret from GitHub OAuth Apps
+- [ ] **配置 OAuth 提供商**（如使用社交登录）
+  - 位置：Supabase Dashboard → Authentication → Providers
+  - Google：从 Google Cloud Console 添加 Client ID 和 Secret
+  - GitHub：从 GitHub OAuth Apps 添加 Client ID 和 Secret
 
-## Verification
+## 验证
 
-After completing setup:
+完成设置后：
 
 ```bash
-# Check env vars
+# 检查环境变量
 grep SUPABASE .env.local
 
-# Verify connection (run in project directory)
+# 验证连接（在项目目录中运行）
 npx supabase status
 ```
 
 ---
 
-**Once all items complete:** Mark status as "Complete" at top of file.
+**所有项目完成后：** 将文件顶部的状态标记为 "Complete"。
 ```
 </supabase_example>
 
 <sendgrid_example>
 ```markdown
-# Phase 5: User Setup Required
+# Phase 5：需要 User Setup
 
-**Generated:** 2025-01-14
-**Phase:** 05-notifications
-**Status:** Incomplete
+**生成时间：** 2025-01-14
+**Phase：** 05-notifications
+**状态：** 未完成
 
-Complete these items for SendGrid email to function.
+完成这些项目以使 SendGrid 邮件正常工作。
 
-## Environment Variables
+## 环境变量
 
-| Status | Variable | Source | Add to |
-|--------|----------|--------|--------|
+| 状态 | 变量 | 来源 | 添加到 |
+|------|------|------|--------|
 | [ ] | `SENDGRID_API_KEY` | SendGrid Dashboard → Settings → API Keys → Create API Key | `.env.local` |
-| [ ] | `SENDGRID_FROM_EMAIL` | Your verified sender email address | `.env.local` |
+| [ ] | `SENDGRID_FROM_EMAIL` | 你已验证的发件人邮箱地址 | `.env.local` |
 
-## Account Setup
+## 账户设置
 
-- [ ] **Create SendGrid account**
-  - URL: https://signup.sendgrid.com/
-  - Skip if: Already have account
+- [ ] **创建 SendGrid 账户**
+  - URL：https://signup.sendgrid.com/
+  - 如果已有账户则跳过
 
-## Dashboard Configuration
+## Dashboard 配置
 
-- [ ] **Verify sender identity**
-  - Location: SendGrid Dashboard → Settings → Sender Authentication
-  - Option 1: Single Sender Verification (quick, for dev)
-  - Option 2: Domain Authentication (production)
+- [ ] **验证发件人身份**
+  - 位置：SendGrid Dashboard → Settings → Sender Authentication
+  - 选项 1：单个发件人验证（快速，适用于开发）
+  - 选项 2：域名认证（生产环境）
 
-- [ ] **Create API Key**
-  - Location: SendGrid Dashboard → Settings → API Keys → Create API Key
-  - Permission: Restricted Access → Mail Send (Full Access)
-  - Copy key immediately (shown only once)
+- [ ] **创建 API Key**
+  - 位置：SendGrid Dashboard → Settings → API Keys → Create API Key
+  - 权限：Restricted Access → Mail Send (Full Access)
+  - 立即复制密钥（仅显示一次）
 
-## Verification
+## 验证
 
-After completing setup:
+完成设置后：
 
 ```bash
-# Check env var
+# 检查环境变量
 grep SENDGRID .env.local
 
-# Test email sending (replace with your test email)
+# 测试邮件发送（替换为你的测试邮箱）
 curl -X POST http://localhost:3000/api/test-email \
   -H "Content-Type: application/json" \
   -d '{"to": "your@email.com"}'
@@ -296,16 +296,16 @@ curl -X POST http://localhost:3000/api/test-email \
 
 ---
 
-**Once all items complete:** Mark status as "Complete" at top of file.
+**所有项目完成后：** 将文件顶部的状态标记为 "Complete"。
 ```
 </sendgrid_example>
 
 ---
 
-## Guidelines
+## 指南
 
-**Never include:** Actual secret values. Steps Claude can automate (package installs, code changes).
+**绝不包含：** 实际密钥值。Claude 可以自动化的步骤（包安装、代码变更）。
 
-**Naming:** `{phase}-USER-SETUP.md` matches the phase number pattern.
-**Status tracking:** User marks checkboxes and updates status line when complete.
-**Searchability:** `grep -r "USER-SETUP" .planning/` finds all phases with user requirements.
+**命名：** `{phase}-USER-SETUP.md` 匹配 phase 编号模式。
+**状态追踪：** 用户勾选复选框并在完成时更新状态行。
+**可搜索性：** `grep -r "USER-SETUP" .planning/` 查找所有有用户需求的 phases。

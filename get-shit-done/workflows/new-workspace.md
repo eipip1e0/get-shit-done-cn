@@ -1,5 +1,5 @@
 <purpose>
-Create an isolated workspace directory with git repo copies (worktrees or clones) and an independent `.planning/` directory. Supports multi-repo orchestration and single-repo feature branch isolation.
+创建隔离的 workspace 目录，包含 git repo 副本（worktrees 或 clones）和独立的 `.planning/` 目录。 支持多 repo 编排和单 repo feature branch 隔离。
 </purpose>
 
 <required_reading>
@@ -21,13 +21,13 @@ Parse JSON for: `default_workspace_base`, `child_repos`, `child_repo_count`, `wo
 
 ## 2. Parse Arguments
 
-Extract from $ARGUMENTS:
-- `--name` → `WORKSPACE_NAME` (required)
-- `--repos` → `REPO_LIST` (comma-separated paths or names)
-- `--path` → `TARGET_PATH` (defaults to `$default_workspace_base/$WORKSPACE_NAME`)
-- `--strategy` → `STRATEGY` (defaults to `worktree`)
-- `--branch` → `BRANCH_NAME` (defaults to `workspace/$WORKSPACE_NAME`)
-- `--auto` → skip interactive questions
+从 $ARGUMENTS 提取：
+- `--name` → `WORKSPACE_NAME`（必需）
+- `--repos` → `REPO_LIST`（逗号分隔的路径或名称）
+- `--path` → `TARGET_PATH`（默认为 `$default_workspace_base/$WORKSPACE_NAME`）
+- `--strategy` → `STRATEGY`（默认为 `worktree`）
+- `--branch` → `BRANCH_NAME`（默认为 `workspace/$WORKSPACE_NAME`）
+- `--auto` → 跳过交互问题
 
 **If `--name` is missing and not `--auto`:**
 
@@ -99,13 +99,13 @@ Use AskUserQuestion:
   - "Worktree (recommended) — lightweight, shares .git objects with source repo" → `worktree`
   - "Clone — fully independent copy, no connection to source repo" → `clone`
 
-**If `--auto`:** Default to `worktree`.
+**如果 `--auto`：** Default to `worktree`.
 
 ## 5. Validate
 
-Before creating anything, validate:
+创建任何内容之前，验证：
 
-1. **Target path** — must not exist or must be empty:
+1. **目标路径** — 必须不存在或必须为空：
 ```bash
 if [ -d "$TARGET_PATH" ] && [ "$(ls -A "$TARGET_PATH" 2>/dev/null)" ]; then
   echo "Error: Target path already exists and is not empty: $TARGET_PATH"
@@ -114,7 +114,7 @@ if [ -d "$TARGET_PATH" ] && [ "$(ls -A "$TARGET_PATH" 2>/dev/null)" ]; then
 fi
 ```
 
-2. **Source repos exist and are git repos** — for each repo path:
+2. **源 repos 存在且是 git repos** — for each repo path:
 ```bash
 if [ ! -d "$REPO_PATH/.git" ]; then
   echo "Error: Not a git repo: $REPO_PATH"
@@ -122,12 +122,12 @@ if [ ! -d "$REPO_PATH/.git" ]; then
 fi
 ```
 
-3. **Worktree availability** — if strategy is `worktree` and `worktree_available` is false:
+3. **Worktree 可用性** — if strategy is `worktree` and `worktree_available` is false:
 ```
 Error: git is not available. Install git or use --strategy clone.
 ```
 
-Report all validation errors at once, not one at a time.
+一次报告所有验证错误，不要逐个报告。
 
 ## 6. Create Workspace
 
@@ -162,7 +162,7 @@ Track results: which repos succeeded, which failed, what branch was used.
 
 ## 7. Write WORKSPACE.md
 
-Write the workspace manifest at `$TARGET_PATH/WORKSPACE.md`:
+在以下位置写入 workspace 清单 `$TARGET_PATH/WORKSPACE.md`:
 
 ```markdown
 # Workspace: $WORKSPACE_NAME
@@ -190,7 +190,7 @@ mkdir -p "$TARGET_PATH/.planning"
 
 ## 9. Report and Next Steps
 
-**If all repos succeeded:**
+**如果所有 repos 成功：**
 
 ```
 Workspace created: $TARGET_PATH
@@ -204,7 +204,7 @@ Next steps:
   /gsd:new-project    # Initialize GSD in the workspace
 ```
 
-**If some repos failed:**
+**如果部分 repos 失败：**
 
 ```
 Workspace created with $SUCCESS_COUNT of $TOTAL_COUNT repos: $TARGET_PATH
@@ -217,14 +217,14 @@ Next steps:
   /gsd:new-project    # Initialize GSD in the workspace
 ```
 
-**Offer to initialize GSD (if not `--auto`):**
+**提供初始化 GSD（如果非 `--auto`）：**
 
 Use AskUserQuestion:
 - header: "Initialize GSD"
-- question: "Would you like to initialize a GSD project in the new workspace?"
+- question: "你想在新 workspace 中初始化 GSD 项目吗？"
 - options:
-  - "Yes — run /gsd:new-project" → tell user to `cd $TARGET_PATH` first, then run `/gsd:new-project`
-  - "No — I'll set it up later" → done
+  - "是 — 运行 /gsd:new-project" → tell user to `cd $TARGET_PATH` first, then run `/gsd:new-project`
+  - "不 — 我稍后设置" → done
 
 </process>
 
